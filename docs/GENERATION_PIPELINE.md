@@ -154,6 +154,40 @@ checks that review metadata still matches the immutable candidate manifests.
 `ready_for_background_generation` requires accepted masks; `source_pools_ready`
 requires both accepted masks and backgrounds. It does not load a model,
 change review decisions, or release production.
+
+If an accepted foreground changes after segmentation, repair the selected masks
+instead of rerunning the original segmentation command against existing output:
+
+```bash
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage segment --gpu 0 --repair-existing
+```
+
+Repair preserves accepted masks and their review rows only when source pixels,
+SAM3 text prompts, stored file hashes, and automatic geometry remain valid.
+New masks remain pending visual review. Each newly generated mask has a
+`segmented_foregrounds/review_sheets/<candidate_id>.jpg` preview showing its
+source, mask overlay, and cutout on white. The completion message reports the
+reused and new mask counts. For the current pilot the selected phone is
+`fg_c14_0069`; the old phone mask belongs to `fg_c14_0131`. The expected repair
+is 15 reused masks and one new phone mask. Keep the accepted controlled saw
+`fg_c08_control_0008`; its tabletop projection is already in the composition
+configuration.
+
+Review the new phone preview and full-resolution mask/RGBA before setting its
+`mask_correct=yes` and `review_status=accepted` in the mask review CSV. Rerun
+`--stage audit`; `segmented_sources_current` and `source_pools_ready` must both
+be true before the composition preflight and launch:
+
+```bash
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage compose --gpu 0 --preflight-only &&
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage compose --gpu 0
+```
+
+Run each GPU command manually on an available physical GPU after committing
+the pipeline changes. Review the resulting 16 images for identity, support
+contact, scale, perspective, and mask-derived boxes. This pilot does not unlock
+production or authorize detector training.
+
 Background and foreground generation use separate stage locks, atomically write
 images, and reuse partial images only when their embedded generation fingerprint
 matches the exact config, model, seed, prompt, and inference parameters. They can

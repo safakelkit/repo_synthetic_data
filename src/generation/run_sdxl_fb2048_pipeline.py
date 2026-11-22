@@ -1047,6 +1047,30 @@ def segmented_source_matches(record: dict[str, Any], source_row: dict[str, Any])
     return bool(np.array_equal(prior_rgb, current_rgb))
 
 
+def save_mask_review_preview(rgb: Image.Image, mask: np.ndarray, path: Path) -> None:
+    """Show the source, mask overlay, and retained cutout without accepting it."""
+    pixels = np.asarray(rgb.convert("RGB"))
+    selected = mask > 0
+    overlay = pixels.copy()
+    overlay[selected] = (pixels[selected] * 0.55 + np.array([255, 0, 0]) * 0.45).astype(np.uint8)
+    cutout = np.full_like(pixels, 255)
+    cutout[selected] = pixels[selected]
+    panel_size = 384
+    sheet = Image.new("RGB", (panel_size * 3, panel_size + 48), "white")
+    draw = ImageDraw.Draw(sheet)
+    panels = (("Source", rgb), ("SAM3 mask overlay", Image.fromarray(overlay)),
+              ("Cutout on white", Image.fromarray(cutout)))
+    for index, (label, panel) in enumerate(panels):
+        panel = panel.copy()
+        panel.thumbnail((panel_size, panel_size), Image.Resampling.LANCZOS)
+        sheet.paste(panel, (index * panel_size + (panel_size - panel.width) // 2,
+                           24 + (panel_size - panel.height) // 2))
+        draw.text((index * panel_size + 8, 6), label, fill="black")
+    draw.text((8, panel_size + 28), path.stem, fill="black")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path, quality=92)
+
+
 def segment_foregrounds(
     config: dict[str, Any], counts: dict[str, int], root: Path, gpu: int,
     repair_existing: bool = False,
@@ -1139,6 +1163,8 @@ def segment_foregrounds(
         Image.fromarray(mask * 255).save(mask_path)
         rgba = np.dstack((np.asarray(rgb), mask * 255)).astype(np.uint8)
         Image.fromarray(rgba).save(rgba_path)
+        preview_path = output / "review_sheets" / f"{candidate_id}.jpg"
+        save_mask_review_preview(rgb, mask, preview_path)
         records.append({"candidate_id": candidate_id, "class_id": int(row["class_id"]),
                         "class_name": row["class_name"], "source_path": row["image_path"],
                         "source_sha256": row["sha256"],
@@ -1150,6 +1176,7 @@ def segment_foregrounds(
                         "sam_text_prompt": text_prompts[int(row["class_id"])],
                         "mask_area_ratio": area_ratio, "automatic_geometry_valid": valid})
         print(f"[segment {index + 1}/{len(accepted)}] {candidate_id} valid={valid}", flush=True)
+        print(f"  Mask review preview: {preview_path}", flush=True)
     del model, processor
     release(None)
     write_json(output / "manifest.json", {"status": "pending_mask_review", "git": git_state(),
@@ -1167,6 +1194,9 @@ def segment_foregrounds(
             writer = csv.DictWriter(handle, fieldnames=REVIEW_FIELDS)
             writer.writeheader(); writer.writerows(current_reviews)
         temporary.replace(output / "review.csv")
+    print(f"Segmentation complete. Reviewed masks reused: {len(reused_ids)}; "
+          f"new masks pending visual review: {len(records) - len(reused_ids)}. "
+          f"Review file: {output / 'review.csv'}", flush=True)
 
 
 def target_controls(mask: Image.Image, padding: int) -> tuple[Image.Image, Image.Image]:

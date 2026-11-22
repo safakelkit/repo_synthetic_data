@@ -6,6 +6,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
 
 from PIL import Image
 
@@ -107,6 +109,84 @@ class PipelineStructureTests(unittest.TestCase):
             self.assertTrue(self.fb.segmented_source_matches(record, source_row))
             Image.new("RGB", (8, 8), (110, 120, 140)).save(source)
             self.assertFalse(self.fb.segmented_source_matches(record, source_row))
+
+    def test_segment_repair_preserves_fifteen_reviews_and_leaves_new_phone_pending(self) -> None:
+        import numpy as np
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "segmented_foregrounds"
+            (output / "rgba").mkdir(parents=True)
+            (output / "masks").mkdir()
+            selected, previous = [], []
+            mask = np.zeros((32, 32), dtype=np.uint8)
+            mask[8:24, 8:24] = 1
+            for class_id in range(16):
+                old_id = f"fg_c{class_id:02d}_old"
+                candidate_id = "fg_c14_new" if class_id == 14 else old_id
+                image_path = root / f"{candidate_id}.png"
+                rgb = Image.new("RGB", (32, 32), (class_id * 12, 80, 140))
+                rgb.save(image_path)
+                selected.append({"candidate_id": candidate_id, "class_id": class_id,
+                                 "class_name": f"Class {class_id}", "image_path": str(image_path),
+                                 "sha256": self.fb.sha256(image_path)})
+                rgba_path, mask_path = output / "rgba" / f"{old_id}.png", output / "masks" / f"{old_id}.png"
+                Image.fromarray(np.dstack((np.asarray(rgb), mask * 255))).save(rgba_path)
+                Image.fromarray(mask * 255).save(mask_path)
+                previous.append({"candidate_id": old_id, "class_id": class_id,
+                                 "class_name": f"Class {class_id}", "image_path": str(rgba_path),
+                                 "source_path": str(image_path), "source_sha256": self.fb.sha256(image_path),
+                                 "rgba_path": str(rgba_path), "mask_path": str(mask_path),
+                                 "rgba_sha256": self.fb.sha256(rgba_path), "mask_sha256": self.fb.sha256(mask_path),
+                                 "automatic_geometry_valid": True,
+                                 "sam_text_prompt": self.config["segmentation"]["class_text_prompts"][class_id]})
+            manifest_path, review_path = output / "manifest.json", output / "review.csv"
+            manifest_path.write_text(json.dumps({"records": previous}), encoding="utf-8")
+            self.fb.write_review(review_path, previous, "mask_and_rgba")
+            with review_path.open(newline="", encoding="utf-8") as handle:
+                prior_reviews = list(csv.DictReader(handle))
+            for row in prior_reviews:
+                row.update(review_status="accepted", mask_correct="yes", review_reason="prior_visual_review")
+            with review_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=self.fb.REVIEW_FIELDS)
+                writer.writeheader(); writer.writerows(prior_reviews)
+
+            processor = MagicMock()
+            processor.return_value.to.return_value = inputs = MagicMock()
+            inputs.get.return_value = self.fb.torch.tensor([[32, 32]])
+            processor.post_process_instance_segmentation.return_value = [
+                {"masks": np.array([mask]), "scores": [0.99]},
+            ]
+            model = MagicMock()
+            sam_model, sam_processor = MagicMock(), MagicMock()
+            sam_model.from_pretrained.return_value.to.return_value.eval.return_value = model
+            sam_processor.from_pretrained.return_value = processor
+            config = dict(self.config, _config_sha256="test-config", _models_sha256="test-models")
+            with (patch.dict("sys.modules", {"transformers": SimpleNamespace(
+                    Sam3Model=sam_model, Sam3Processor=sam_processor)}),
+                  patch.object(self.fb, "REPO_ROOT", root),
+                  patch.object(self.fb, "accepted_records", side_effect=[selected, previous]),
+                  patch.object(self.fb, "git_state", return_value={"revision": "test", "dirty": False}),
+                  patch.object(self.fb.torch.cuda, "is_available", return_value=True),
+                  patch.object(self.fb.torch.cuda, "device_count", return_value=1),
+                  patch.object(self.fb, "release")):
+                self.fb.segment_foregrounds(config, {"accepted_foregrounds_per_class": 1}, root, 0, True)
+
+            model.assert_called_once()
+            with review_path.open(newline="", encoding="utf-8") as handle:
+                reviews = {row["candidate_id"]: row for row in csv.DictReader(handle)}
+            self.assertEqual(16, len(reviews))
+            self.assertNotIn("fg_c14_old", reviews)
+            self.assertEqual("pending", reviews["fg_c14_new"]["review_status"])
+            self.assertEqual("", reviews["fg_c14_new"]["mask_correct"])
+            for old_review, record in zip(prior_reviews, previous):
+                if old_review["class_id"] == "14":
+                    continue
+                self.assertEqual(old_review, reviews[old_review["candidate_id"]])
+                self.assertEqual(record["mask_sha256"], self.fb.sha256(Path(record["mask_path"])))
+                self.assertEqual(record["rgba_sha256"], self.fb.sha256(Path(record["rgba_path"])))
+            with Image.open(output / "review_sheets/fg_c14_new.jpg") as preview:
+                self.assertEqual((1152, 432), preview.size)
 
     def test_tabletop_projection_preserves_alpha_and_foreshortens_saw(self) -> None:
         source = Image.new("RGBA", (100, 80), (120, 120, 120, 255))
