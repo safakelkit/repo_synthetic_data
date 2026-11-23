@@ -1254,6 +1254,108 @@ def write_nested_manifests(output: Path, records: list[dict[str, Any]], prefixes
         })
 
 
+def final_output(config: dict[str, Any], root: Path) -> Path:
+    return root / config.get("_placement_plan", {}).get("output_name", "final")
+
+
+def load_placement_plan(path: Path) -> dict[str, Any]:
+    plan = load_yaml(path)
+    name = plan.get("output_name", "")
+    if not name.startswith("final_") or Path(name).name != name or "/" in name or "\\" in name:
+        raise ValueError("Placement output_name must be a single directory starting with final_")
+    rows = plan.get("placements", [])
+    if len(rows) != CLASS_COUNT or {r["class_id"] for r in rows} != set(range(CLASS_COUNT)):
+        raise ValueError("Placement plan requires exactly one entry for every class")
+    for row in rows:
+        x1, y1, x2, y2 = row["support_xyxy"]
+        if not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
+            raise ValueError("Invalid placement support rectangle")
+        if (row["mode"] not in {"flat", "upright", "seated"}
+                or not 0 < row["width_fraction"] < 1
+                or not 0 < row["height_fraction"] <= 1
+                or not 0 < row["projection"] <= 1):
+            raise ValueError("Invalid placement mode, scale or projection")
+    return plan
+
+
+def planned_composite(
+    config: dict[str, Any], background_row: dict[str, Any], segment: dict[str, Any],
+) -> tuple[Image.Image, Image.Image, Image.Image, int, int, tuple[int, int, int, int]]:
+    """Build the exact CPU placement shared by previews and GPU composition."""
+    row = next(r for r in config["_placement_plan"]["placements"]
+               if r["class_id"] == int(segment["class_id"]))
+    for record, id_key, hash_key in ((background_row, "background_id", "sha256"),
+                                     (segment, "foreground_id", "rgba_sha256")):
+        if record["candidate_id"] != row[id_key] or record[hash_key] != row[id_key + "_sha256"]:
+            raise ValueError(f"Placement plan source changed for class {row['class_id']}")
+    require_manifest_hashes([background_row], "image_path", "sha256", "placement background")
+    require_manifest_hashes([segment], "rgba_path", "rgba_sha256", "placement foreground")
+    width, height = map(int, config["output_size"])
+    with Image.open(repo_path(background_row["image_path"])) as im:
+        background = im.convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
+    with Image.open(repo_path(segment["rgba_path"])) as im:
+        foreground = im.convert("RGBA")
+    foreground = foreground.crop(foreground.getchannel("A").getbbox())
+    foreground = foreground.rotate(float(row["rotation"]), Image.Resampling.BICUBIC, expand=True)
+    foreground = foreground.crop(foreground.getchannel("A").getbbox())
+    if row["projection"] < 1:
+        foreground = project_cutout_to_tabletop(foreground, float(row["projection"]))
+    sx1, sy1, sx2, sy2 = support = tuple(round(v * (width if i % 2 == 0 else height))
+                                      for i, v in enumerate(row["support_xyxy"]))
+    # Scale against this reviewed surface, rather than the entire image.
+    max_w = (sx2 - sx1) * float(row["width_fraction"])
+    max_h = ((sy2 - sy1) * 0.8 if row["mode"] == "flat"
+             else height * float(row["height_fraction"]))
+    scale = min(max_w / foreground.width, max_h / foreground.height)
+    target_w, target_h = max(1, round(foreground.width * scale)), max(1, round(foreground.height * scale))
+    foreground = foreground.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    x = (sx1 + sx2 - target_w) // 2
+    y = ((sy1 + sy2 - target_h) // 2 if row["mode"] == "flat"
+         else (sy1 + sy2) // 2 - target_h)
+    if not (sx1 <= x and x + target_w <= sx2 and 0 <= y and y + target_h <= height):
+        raise ValueError("Placement falls outside surface or image")
+    if row["mode"] == "flat" and not (sy1 <= y and y + target_h <= sy2):
+        raise ValueError("Flat object must fit entirely inside reviewed support")
+    foreground = color_match_foreground(foreground, background, x, y,
+                                        float(config["harmonization"]["foreground_color_match_strength"]))
+    settings = dict(config["composition"])
+    settings["flat_lay_class_ids"] = [row["class_id"]] if row["mode"] == "flat" else []
+    initial = add_contact_shadow(background, foreground, x, y, row["class_id"], settings).convert("RGBA")
+    initial.alpha_composite(foreground, dest=(x, y))
+    mask = Image.new("L", (width, height), 0)
+    mask.paste(foreground.getchannel("A"), (x, y))
+    return initial.convert("RGB"), mask, foreground, x, y, support
+
+
+def placement_preview(config: dict[str, Any], root: Path) -> None:
+    if "_placement_plan" not in config:
+        raise ValueError("placement-preview requires --placement-plan")
+    require_segmented_source_alignment(config, root)
+    checks = config["quality_gates"]["required_manual_checks"]
+    backgrounds = accepted_records(root / "backgrounds/manifest.json", root / "backgrounds/review.csv", checks["backgrounds"])
+    segments = accepted_records(root / "segmented_foregrounds/manifest.json", root / "segmented_foregrounds/review.csv", checks["segmented_foregrounds"])
+    directory = root / (config["_placement_plan"]["output_name"] + "_preview")
+    directory.mkdir(exist_ok=True)
+    sheet = Image.new("RGB", (2048, 2176), "white")
+    records = []
+    for segment in sorted(segments, key=lambda r: int(r["class_id"])):
+        class_id = int(segment["class_id"])
+        background = next(r for r in backgrounds if int(r["class_id"]) == class_id)
+        initial, mask, _, _, _, support = planned_composite(config, background, segment)
+        name = f"c{class_id:02d}.png"
+        initial.save(directory / name)
+        annotated = initial.copy()
+        ImageDraw.Draw(annotated).rectangle(mask.getbbox(), outline="red", width=2)
+        annotated.thumbnail((512, 512))
+        left, top = class_id % 4 * 512, class_id // 4 * 544
+        sheet.paste(annotated, (left, top))
+        ImageDraw.Draw(sheet).text((left + 8, top + 516), f"{class_id}: {segment['class_name']}", fill="black")
+        records.append({"class_id": class_id, "bbox_xyxy": mask.getbbox(), "support_xyxy": support})
+    sheet.save(directory / "contact_sheet.jpg")
+    write_json(directory / "placements.json", {"status": "cpu_placement_preview_not_final", "placement_plan_sha256": config["_placement_plan_sha256"], "records": records})
+    print(f"CPU placement preview (no diffusion): {directory}")
+
+
 def compose(config: dict[str, Any], scenes: dict[str, Any], counts: dict[str, int], root: Path, gpu: int) -> None:
     checks = config["quality_gates"]["required_manual_checks"]
     backgrounds = accepted_records(
@@ -1304,7 +1406,9 @@ def compose(config: dict[str, Any], scenes: dict[str, Any], counts: dict[str, in
         }
         if wrong:
             raise ValueError(f"Production requires 32 accepted backgrounds per class-scene pair: {wrong}")
-    output = root / "final"
+    if "_placement_plan" in config:
+        placement_preview(config, root)
+    output = final_output(config, root)
     require_launch_ready(gpu, output)
     for directory in (output / "images", output / "labels", output / "masks", output / "controls"):
         directory.mkdir(parents=True, exist_ok=True)
@@ -1341,52 +1445,57 @@ def compose(config: dict[str, Any], scenes: dict[str, Any], counts: dict[str, in
         class_id = int(foreground_row["class_id"])
         background_row = background_pools[class_id].pop(0)
         segment = segment_by_id[foreground_row["candidate_id"]]
-        with Image.open(repo_path(background_row["image_path"])).convert("RGB") as item:
-            background = item.resize((width, height), Image.Resampling.LANCZOS)
-        with Image.open(repo_path(segment["rgba_path"])).convert("RGBA") as item:
-            foreground = item.copy()
-        bbox = foreground.getchannel("A").getbbox()
-        if bbox is None:
-            raise ValueError(f"Empty accepted alpha: {segment['rgba_path']}")
-        foreground = foreground.crop(bbox)
-        rotation = float(settings["class_rotation_degrees"].get(class_id, 0))
-        if rotation:
-            foreground = foreground.rotate(rotation, Image.Resampling.BICUBIC, expand=True)
-            rotated_bbox = foreground.getchannel("A").getbbox()
-            if rotated_bbox is None:
-                raise ValueError(f"Empty rotated alpha: {segment['rgba_path']}")
-            foreground = foreground.crop(rotated_bbox)
-        projection = settings.get("class_tabletop_projection_height_fraction", {}).get(class_id)
-        if projection is not None:
-            foreground = project_cutout_to_tabletop(foreground, float(projection))
-        low, high = map(float, size_ranges[class_id])
-        target_h = round(height * rng.uniform(low, high))
-        target_w = max(1, round(foreground.width * target_h / foreground.height))
-        sx1, sy1, sx2, sy2 = reviewed_support_bbox(background_row, width, height)
-        support_margin = round((sx2 - sx1) * float(settings["support_edge_margin_fraction"]))
-        class_maximum_width = round(
-            width * float(settings["class_object_max_width_fraction"][class_id])
-        )
-        maximum_width = max(1, min(sx2 - sx1 - 2 * support_margin, class_maximum_width))
-        if target_w > maximum_width:
-            target_w = maximum_width
-            target_h = max(1, round(foreground.height * target_w / foreground.width))
-        foreground = foreground.resize((target_w, target_h), Image.Resampling.LANCZOS)
         scene_name = background_row["scene_name"]
-        minimum_x = sx1 + support_margin
-        maximum_x = max(minimum_x, sx2 - support_margin - target_w)
-        x = rng.randint(minimum_x, maximum_x)
-        contact_y = rng.randint(sy1, sy2)
-        y = contact_y - target_h
-        x, y = min(max(x, 0), width-target_w), min(max(y, 0), height-target_h)
-        foreground = color_match_foreground(
-            foreground, background, x, y,
-            float(harmonization["foreground_color_match_strength"]),
-        )
-        background = add_contact_shadow(background, foreground, x, y, class_id, settings)
-        canvas = background.convert("RGBA"); canvas.alpha_composite(foreground, dest=(x, y))
-        initial = canvas.convert("RGB")
-        mask_canvas = Image.new("L", (width, height), 0); mask_canvas.paste(foreground.getchannel("A"), (x, y))
+        if "_placement_plan" in config:
+            initial, mask_canvas, foreground, x, y, support = planned_composite(config, background_row, segment)
+            sx1, sy1, sx2, sy2 = support
+        else:
+            with Image.open(repo_path(background_row["image_path"])).convert("RGB") as item:
+                background = item.resize((width, height), Image.Resampling.LANCZOS)
+            with Image.open(repo_path(segment["rgba_path"])).convert("RGBA") as item:
+                foreground = item.copy()
+            bbox = foreground.getchannel("A").getbbox()
+            if bbox is None:
+                raise ValueError(f"Empty accepted alpha: {segment['rgba_path']}")
+            foreground = foreground.crop(bbox)
+            rotation = float(settings["class_rotation_degrees"].get(class_id, 0))
+            if rotation:
+                foreground = foreground.rotate(rotation, Image.Resampling.BICUBIC, expand=True)
+                rotated_bbox = foreground.getchannel("A").getbbox()
+                if rotated_bbox is None:
+                    raise ValueError(f"Empty rotated alpha: {segment['rgba_path']}")
+                foreground = foreground.crop(rotated_bbox)
+            projection = settings.get("class_tabletop_projection_height_fraction", {}).get(class_id)
+            if projection is not None:
+                foreground = project_cutout_to_tabletop(foreground, float(projection))
+            low, high = map(float, size_ranges[class_id])
+            target_h = round(height * rng.uniform(low, high))
+            target_w = max(1, round(foreground.width * target_h / foreground.height))
+            sx1, sy1, sx2, sy2 = reviewed_support_bbox(background_row, width, height)
+            support_margin = round((sx2 - sx1) * float(settings["support_edge_margin_fraction"]))
+            class_maximum_width = round(
+                width * float(settings["class_object_max_width_fraction"][class_id])
+            )
+            maximum_width = max(1, min(sx2 - sx1 - 2 * support_margin, class_maximum_width))
+            if target_w > maximum_width:
+                target_w = maximum_width
+                target_h = max(1, round(foreground.height * target_w / foreground.width))
+            foreground = foreground.resize((target_w, target_h), Image.Resampling.LANCZOS)
+            scene_name = background_row["scene_name"]
+            minimum_x = sx1 + support_margin
+            maximum_x = max(minimum_x, sx2 - support_margin - target_w)
+            x = rng.randint(minimum_x, maximum_x)
+            contact_y = rng.randint(sy1, sy2)
+            y = contact_y - target_h
+            x, y = min(max(x, 0), width-target_w), min(max(y, 0), height-target_h)
+            foreground = color_match_foreground(
+                foreground, background, x, y,
+                float(harmonization["foreground_color_match_strength"]),
+            )
+            background = add_contact_shadow(background, foreground, x, y, class_id, settings)
+            canvas = background.convert("RGBA"); canvas.alpha_composite(foreground, dest=(x, y))
+            initial = canvas.convert("RGB")
+            mask_canvas = Image.new("L", (width, height), 0); mask_canvas.paste(foreground.getchannel("A"), (x, y))
         inpaint, canny = target_controls(mask_canvas, int(harmonization["mask_padding_px"]))
         prompt = harmonization["prompt_template"].format(
             target=class_prompts[class_id], scene=scene_name.replace("_", " "))
@@ -1401,9 +1510,9 @@ def compose(config: dict[str, Any], scenes: dict[str, Any], counts: dict[str, in
         ).images[0]
         # Restore the color-matched accepted object exactly after diffusion;
         # only its generated-background neighborhood was allowed to change.
-        result_canvas = add_contact_shadow(result, foreground, x, y, class_id, settings).convert("RGBA")
-        result_canvas.alpha_composite(foreground, dest=(x, y))
-        result = result_canvas.convert("RGB")
+        # SDXL's VAE can alter unmasked pixels too. Keep the original scene
+        # outside the actual inpaint region and apply the contact shadow once.
+        result = Image.composite(result.convert("RGB"), initial, inpaint)
         final_bbox = mask_canvas.getbbox()
         if final_bbox is None:
             raise ValueError("Final retained mask is empty")
@@ -1440,7 +1549,8 @@ def compose(config: dict[str, Any], scenes: dict[str, Any], counts: dict[str, in
     write_json(output / "manifest.json", {"status": "generated_pending_final_review",
                "training_use_forbidden": True, "target_test_used": False, "git": git_state(),
                "config_sha256": config["_config_sha256"], "models_sha256": config["_models_sha256"],
-               "script_sha256": sha256(Path(__file__).resolve()), "records": records})
+               "script_sha256": sha256(Path(__file__).resolve()),
+               "placement_plan_sha256": config.get("_placement_plan_sha256"), "records": records})
     write_review(output / "review.csv", records, "final_identity_contact_realism_annotation")
     write_nested_manifests(output, records, config["production"]["nested_prefixes"] if counts["final"] == 2048 else [])
 
@@ -1448,7 +1558,10 @@ def compose(config: dict[str, Any], scenes: dict[str, Any], counts: dict[str, in
 def finalize_review(config: dict[str, Any], counts: dict[str, int], root: Path) -> None:
     if git_state()["dirty"]:
         raise RuntimeError("Commit the reviewed pipeline before finalization")
-    output = root / "final"
+    output = final_output(config, root)
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("placement_plan_sha256") != config.get("_placement_plan_sha256"):
+        raise ValueError("Final placement plan differs from generated manifest")
     release_path = output / "release_manifest.json"
     if release_path.exists():
         raise FileExistsError(f"Final review is already finalized: {release_path}")
@@ -1487,6 +1600,7 @@ def finalize_review(config: dict[str, Any], counts: dict[str, int], root: Path) 
         "training_use_forbidden": bool(config["training_use_forbidden"]),
         "config_sha256": config["_config_sha256"],
         "models_sha256": config["_models_sha256"],
+        "placement_plan_sha256": config.get("_placement_plan_sha256"),
         "records": accepted,
     })
 
@@ -1499,6 +1613,10 @@ def runtime_preflight(
         raise RuntimeError("Commit the pipeline before runtime preflight")
     if stage == "compose":
         require_segmented_source_alignment(config, root)
+        if final_output(config, root).exists():
+            raise FileExistsError(f"Refusing existing composition output: {final_output(config, root)}")
+        if "_placement_plan" in config:
+            placement_preview(config, root)
     if not torch.cuda.is_available() or not 0 <= gpu < torch.cuda.device_count():
         raise RuntimeError(f"Logical CUDA device {gpu} is unavailable")
     models = load_yaml(repo_path(config["models_config"]))
@@ -1529,8 +1647,9 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--mode", choices=("pilot", "production"), default="pilot")
     parser.add_argument(
-        "--stage", choices=("backgrounds", "foregrounds", "audit", "segment", "compose", "finalize"), required=True,
+        "--stage", choices=("backgrounds", "foregrounds", "audit", "segment", "compose", "placement-preview", "finalize"), required=True,
     )
+    parser.add_argument("--placement-plan", type=Path, help="Source-bound pilot placement plan; writes a separate final directory")
     parser.add_argument("--gpu", type=int, default=0)
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--repair-existing", action="store_true",
@@ -1545,6 +1664,16 @@ def main() -> None:
     scenes = load_yaml(repo_path(config["scene_policy"]))
     counts = validate_config(config, scenes, args.mode)
     root = repo_path(config["output_root"]) / args.mode
+    if args.placement_plan:
+        if args.mode != "pilot" or args.stage not in {"compose", "placement-preview", "finalize"}:
+            parser.error("--placement-plan is only valid for pilot compose, placement-preview or finalize")
+        config["_placement_plan"] = load_placement_plan(repo_path(args.placement_plan))
+        config["_placement_plan_sha256"] = sha256(repo_path(args.placement_plan))
+    if args.stage == "placement-preview":
+        if args.preflight_only:
+            parser.error("placement-preview is already CPU-only; omit --preflight-only")
+        placement_preview(config, root)
+        return
     if args.stage == "audit":
         print(json.dumps(audit_source_reviews(config, counts, root), indent=2))
         return

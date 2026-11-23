@@ -188,6 +188,50 @@ class PipelineStructureTests(unittest.TestCase):
             with Image.open(output / "review_sheets/fg_c14_new.jpg") as preview:
                 self.assertEqual((1152, 432), preview.size)
 
+    def test_planned_placement_fits_flat_object_and_anchors_upright_base(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bg_path, fg_path = root / "bg.png", root / "fg.png"
+            Image.new("RGB", (200, 200), "gray").save(bg_path)
+            Image.new("RGBA", (100, 180), (200, 10, 20, 255)).save(fg_path)
+            bg = {"candidate_id": "bg", "image_path": str(bg_path), "sha256": self.fb.sha256(bg_path)}
+            fg = {"candidate_id": "fg", "class_id": 0, "rgba_path": str(fg_path), "rgba_sha256": self.fb.sha256(fg_path)}
+            row = {"class_id": 0, "background_id": "bg", "background_id_sha256": bg["sha256"],
+                   "foreground_id": "fg", "foreground_id_sha256": fg["rgba_sha256"],
+                   "support_xyxy": [.2, .6, .8, .8], "mode": "flat", "rotation": 0,
+                   "projection": 1, "width_fraction": .7, "height_fraction": .4}
+            config = dict(self.config, output_size=[200, 200], _placement_plan={"placements": [row]})
+            _, mask, _, _, _, support = self.fb.planned_composite(config, bg, fg)
+            x1, y1, x2, y2 = mask.getbbox()
+            self.assertTrue(support[0] <= x1 < x2 <= support[2])
+            self.assertTrue(support[1] <= y1 < y2 <= support[3])
+            row["mode"] = "upright"
+            _, mask, _, _, _, support = self.fb.planned_composite(config, bg, fg)
+            self.assertEqual((support[1] + support[3]) // 2, mask.getbbox()[3])
+            row["foreground_id_sha256"] = "stale"
+            with self.assertRaisesRegex(ValueError, "source changed"):
+                self.fb.planned_composite(config, bg, fg)
+            row["foreground_id_sha256"] = fg["rgba_sha256"]
+            Image.new("RGBA", (100, 180), "blue").save(fg_path)
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                self.fb.planned_composite(config, bg, fg)
+
+    def test_placement_plan_rejects_traversal_and_missing_classes(self) -> None:
+        source = REPO_ROOT / "configs/generation/fb2048_pilot_placement_v3.yaml"
+        plan = self.fb.load_placement_plan(source)
+        self.assertEqual("final_placement_v3", self.fb.final_output({"_placement_plan": plan}, Path("pilot")).name)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            plan["output_name"] = "final_../other"
+            path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError, "output_name"):
+                self.fb.load_placement_plan(path)
+            plan["output_name"] = "final_test"
+            plan["placements"].pop()
+            path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError, "every class"):
+                self.fb.load_placement_plan(path)
+
     def test_tabletop_projection_preserves_alpha_and_foreshortens_saw(self) -> None:
         source = Image.new("RGBA", (100, 80), (120, 120, 120, 255))
         projected = self.fb.project_cutout_to_tabletop(source, 0.35)

@@ -179,9 +179,41 @@ Review the new phone preview and full-resolution mask/RGBA before setting its
 be true before the composition preflight and launch:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage compose --gpu 0 --preflight-only &&
-CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage compose --gpu 0
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage compose --gpu 0 --placement-plan configs/generation/fb2048_pilot_placement_v3.yaml --preflight-only &&
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py --stage compose --gpu 0 --placement-plan configs/generation/fb2048_pilot_placement_v3.yaml
 ```
+
+The original composition attempt contains only eight images (classes 0–7),
+without a completion manifest or review CSV. Its terminal failure cause has not
+been established. Preserve it as incomplete; do not finalize it or use it for
+training. Visual review found floating matches/cigarettes, edge-crossing tools,
+and an unsupported upright pliers pose.
+
+The replacement pilot uses `configs/generation/fb2048_pilot_placement_v3.yaml`.
+It binds each of the 16 placements to the exact accepted background and cutout
+hashes, with newly inspected support rectangles, surface-relative size limits,
+rotation and foreshortening. Flat silhouettes must fit wholly inside the
+surface rectangle; upright/seated objects anchor their base inside it. This is
+a pilot-specific placement plan, not a validated production geometry policy.
+Scene pixels outside the actual harmonization mask are restored exactly, and
+the initial contact shadow is applied only once.
+
+Inspect the same placement code without loading a GPU model:
+
+```bash
+../env_sam3/bin/python src/generation/run_sdxl_fb2048_pipeline.py \
+  --stage placement-preview \
+  --placement-plan configs/generation/fb2048_pilot_placement_v3.yaml
+```
+
+The 16 CPU composites and `contact_sheet.jpg` are under
+`pilot/final_placement_v3_preview/`. These are pre-diffusion previews, not
+accepted final images. The GPU commands above write `pilot/final_placement_v3/`
+and refuse to overwrite an existing output. Source masks and the old `final/`
+are retained. To finalize the replacement after all final reviews pass, also
+supply the identical `--placement-plan` to `--stage finalize`; its hash must
+match the generated manifest. Keep a terminal log on the next GPU run to
+diagnose any interruption.
 
 Run each GPU command manually on an available physical GPU after committing
 the pipeline changes. Review the resulting 16 images for identity, support
