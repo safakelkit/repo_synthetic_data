@@ -397,6 +397,12 @@ This file records decisions that Codex must preserve unless the researcher expli
   all-class pilot composition have now run. The current pools have 64
   backgrounds, 164 foregrounds and 16 accepted masks. Earlier pending states
   above describe their dated historical stages.
+- **Later source-pool update (2026-11-24):** Background expansion reached 192
+  candidates; final assistant source screening accepted 80 and rejected 112,
+  with no pending decisions. This does not expand the accepted final pilot.
+  The 128-image class-scene allocation has 75 eligible slots and 53 shortages;
+  the thin legacy Saw support is excluded until re-review. Evidence is in
+  `reviews/background_review_20261124.json`.
 - **Geometry/appearance:** Do not regenerate topology around approved blades
   or frame holes. The four repair rows use existing LAB color adjustment and
   contact shadow; Shaver/Hammer use square crops of their generated plates.

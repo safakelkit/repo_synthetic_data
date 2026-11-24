@@ -1,5 +1,38 @@
 # Experiment Log
 
+## 2026-11-24 — Final background screening for the 128-image diversity pilot
+
+- Completed all 152 previously pending decisions: 64 accepted and 88 rejected.
+  Complete 192-image pool: 80 accepted / 112 rejected / 0 pending. The latest
+  128-image extension contributes 48 accepts and 80 rejects. All prior 16
+  accepted rows and prior non-pending decisions remain exactly unchanged.
+- Review used all pending scene sheets plus native-resolution support and
+  suspicious-object crops. New accepted support boxes pass the composer gate.
+  Rejections include unsuitable/occluded supports, uncertain target contamination
+  and blur; support rejection does not imply that the entire image is unusable
+  under every possible placement method. This is assistant source screening,
+  not researcher production approval or final-composite acceptance.
+- Manual inspection found a small person at the window in `bg_c04_retry_0007`
+  despite a negative automatic screen. A laptop-like device in
+  `bg_c07_retry_0009` and other uncertain target-like objects were rejected.
+  Automatic detector metadata was preserved rather than overwritten.
+- The retained Saw source `bg_c08_0001` has a 0.02-high legacy support box,
+  below the generic composer's 0.03 minimum. Its v4 custom placement/release
+  is preserved; exclude it from generic 128-image readiness until re-review.
+- After that exclusion and the 2-per-class-scene cap, 75/128 slots are eligible;
+  53 slots across 35 pairs remain. The earlier five-slot initial estimate below
+  is superseded. Revisit conservative support rejects if placement improves,
+  then generate only measured replacements; no replacement run was launched.
+- Verified all 192 source hashes, manifest/review identity, 64 new accepted
+  support boxes and the unchanged v4 release SHA-256. Evidence and quotas are
+  versioned in `docs/reviews/background_review_20261124.json`; local before/after
+  CSVs, decisions, native-crop sheets and person/device crops are under
+  `pilot/backgrounds/review_sheets/pilot128/final_review/`. The original initial
+  retry estimate is preserved there; active retry requirements now use final quotas.
+- Foreground selection (8 distinct instances/class), new masks and 128 final
+  compositions remain outstanding. Production remains locked; no GPU run,
+  detector training or numerical-result changes occurred.
+
 ## 2026-11-24 — 128-background extension and initial diversity-pilot triage
 
 - The researcher completed `extend_sdxl_fb2048_candidates.py --pool backgrounds

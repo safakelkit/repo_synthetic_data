@@ -15,9 +15,17 @@ The v4 repair copies 12 finals from v3 and rebuilds four deterministically;
 the v3 parent and source pools are required provenance, not cleanup targets.
 Next freeze a scalable geometry/diversity/QC policy before production. The
 128-background extension completed; it is source-pool expansion, not a 128-image
-final release. Initial triage leaves at least five class-scene quota shortages;
-see `backgrounds/review_sheets/pilot128/audit.json` and the active TODO queue.
-Pending candidates still require full-resolution support/target-free review.
+final release. Final assistant background screening is complete: 80 accepted,
+112 rejected, none pending. All 152 former pending rows have recorded decisions
+and accepted new rows have verified support rectangles. Under the 2-per-class-scene
+allocation, 75 slots meet the current support gate and 53 slots across 35 pairs
+need replacement or further support review. The preserved pilot Saw support
+`bg_c08_0001` is too thin for the generic composer and excluded from that quota
+readiness count; do not change its existing v4 provenance. The 16-image default
+source gate is not a 128-image pairing schedule. No 128-image composition ran.
+Evidence: `backgrounds/review_sheets/pilot128/final_review/` and versioned
+`docs/reviews/background_review_20261124.json`. The absence of dHash collisions does not establish
+semantic diversity or final composition correctness.
 
 ## Executed SDXL baseline — preserved
 

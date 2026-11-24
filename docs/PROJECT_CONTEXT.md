@@ -89,7 +89,12 @@ model feasibility is established, but its canonical work remains pending.
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
 2. The current FB2048 pools contain 192 backgrounds and 164 foreground
-   candidates, with 16 accepted sources in each pool and 16 accepted masks.
+   candidates, with 80 accepted backgrounds, 16 accepted foregrounds and 16
+   accepted masks. Background decisions are complete: 112 rejected, none pending.
+   For the 128-image plan, 75 class-scene slots pass the current support gate;
+   53 slots across 35 pairs need replacement or further support review. The
+   preserved Saw background `bg_c08_0001` has a legacy support box below the
+   generic composer minimum; the v4 custom placement remains unchanged.
    `pilot/final_placement_v4/release_manifest.json` records `pilot_accepted`
    after assistant screening of all 16 finals. Twelve finals are inherited
    byte-identically from v3; Scissors, Shaver, Hammer and Saw use deterministic

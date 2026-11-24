@@ -1,0 +1,1746 @@
+{
+  "report": {
+    "date": "2026-11-24",
+    "reviewer": "assistant",
+    "status": "all_152_pending_background_decisions_completed",
+    "method": "All pending scenes inspected on scene sheets; native-resolution crops inspected for accepted support regions and suspicious objects. Conservative rejection if target-free status or a usable clear tabletop patch could not be verified.",
+    "acceptance_scope": "background_source_screening_only_not_final_composite_or_researcher_production_approval",
+    "reviewed_this_pass": 152,
+    "decisions_this_pass": {
+      "rejected": 88,
+      "accepted": 64
+    },
+    "review_counts": {
+      "rejected": 112,
+      "accepted": 80
+    },
+    "extension_128_counts": {
+      "rejected": 80,
+      "accepted": 48
+    },
+    "prior_16_accepted_rows_preserved": true,
+    "all_prior_nonpending_rows_preserved": true,
+    "manifest_sha256": "bb52994a08e54772c49fa5fcbdfe5b772904cc01f3aa1bcf91bda3bf25e0df83",
+    "image_hashes_verified": 192,
+    "release_manifest_sha256_unchanged": "52bb3f5f5d3741fed85410aab92735d5160bcc3f5eff44660dc4d5aeb8c13807",
+    "review_before_sha256": "59b6c764911d607b4cd3c9d7954aba8e5aefb73441def58e3730038adc81f399",
+    "review_after_sha256": "4b3e3f509ea7007f5453e9c08a5b96bb67a82ba59ff5188abdec79c5929e6197",
+    "legacy_pilot_support_failures_under_generic_composer": [
+      "Reviewed support box is too small for bg_c08_0001: (0.04, 0.69, 0.33, 0.71)"
+    ],
+    "new_accepted_support_bbox_checks_passed": true,
+    "quota_total": 128,
+    "usable_quota_slots": 75,
+    "required_minimum_replacements": 53,
+    "deficient_class_scene_pairs": 35,
+    "class_scene_quotas": [
+      {
+        "class_id": 0,
+        "class_name": "Lighter",
+        "scene_name": "cell_desk_area",
+        "accepted": 3,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 3
+      },
+      {
+        "class_id": 0,
+        "class_name": "Lighter",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 0,
+        "class_name": "Lighter",
+        "scene_name": "cell_storage_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 0,
+        "class_name": "Lighter",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 1,
+        "class_name": "Matches",
+        "scene_name": "cell_desk_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 1,
+        "class_name": "Matches",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 1,
+        "class_name": "Matches",
+        "scene_name": "communal_day_room",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 1,
+        "class_name": "Matches",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 2,
+        "class_name": "Scissors",
+        "scene_name": "cell_desk_area",
+        "accepted": 3,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 3
+      },
+      {
+        "class_id": 2,
+        "class_name": "Scissors",
+        "scene_name": "cell_wash_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 2,
+        "class_name": "Scissors",
+        "scene_name": "correctional_workshop",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 2,
+        "class_name": "Scissors",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 3,
+        "class_name": "Pliers",
+        "scene_name": "cell_storage_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 3,
+        "class_name": "Pliers",
+        "scene_name": "correctional_workshop",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 3,
+        "class_name": "Pliers",
+        "scene_name": "maintenance_service_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 3,
+        "class_name": "Pliers",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 4,
+        "class_name": "Knife",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 4,
+        "class_name": "Knife",
+        "scene_name": "communal_day_room",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 4,
+        "class_name": "Knife",
+        "scene_name": "correctional_workshop",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 4,
+        "class_name": "Knife",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 5,
+        "class_name": "Shaver",
+        "scene_name": "cell_desk_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 5,
+        "class_name": "Shaver",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 5,
+        "class_name": "Shaver",
+        "scene_name": "cell_wash_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 5,
+        "class_name": "Shaver",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 6,
+        "class_name": "Hammer",
+        "scene_name": "cell_storage_area",
+        "accepted": 3,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 3
+      },
+      {
+        "class_id": 6,
+        "class_name": "Hammer",
+        "scene_name": "correctional_workshop",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 6,
+        "class_name": "Hammer",
+        "scene_name": "maintenance_service_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 6,
+        "class_name": "Hammer",
+        "scene_name": "property_inspection_station",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 7,
+        "class_name": "Cigarettes",
+        "scene_name": "cell_desk_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 7,
+        "class_name": "Cigarettes",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 7,
+        "class_name": "Cigarettes",
+        "scene_name": "communal_day_room",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 7,
+        "class_name": "Cigarettes",
+        "scene_name": "property_inspection_station",
+        "accepted": 3,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 3
+      },
+      {
+        "class_id": 8,
+        "class_name": "Saw",
+        "scene_name": "cell_storage_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 8,
+        "class_name": "Saw",
+        "scene_name": "correctional_workshop",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 8,
+        "class_name": "Saw",
+        "scene_name": "maintenance_service_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 8,
+        "class_name": "Saw",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 9,
+        "class_name": "Screwdriver",
+        "scene_name": "cell_storage_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 9,
+        "class_name": "Screwdriver",
+        "scene_name": "correctional_workshop",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 9,
+        "class_name": "Screwdriver",
+        "scene_name": "maintenance_service_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 9,
+        "class_name": "Screwdriver",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 10,
+        "class_name": "Wrench",
+        "scene_name": "cell_storage_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 10,
+        "class_name": "Wrench",
+        "scene_name": "correctional_workshop",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 10,
+        "class_name": "Wrench",
+        "scene_name": "maintenance_service_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 10,
+        "class_name": "Wrench",
+        "scene_name": "property_inspection_station",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 11,
+        "class_name": "Aerosol can",
+        "scene_name": "cell_storage_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 11,
+        "class_name": "Aerosol can",
+        "scene_name": "cell_wash_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 11,
+        "class_name": "Aerosol can",
+        "scene_name": "maintenance_service_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 11,
+        "class_name": "Aerosol can",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 12,
+        "class_name": "Battery",
+        "scene_name": "cell_desk_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 12,
+        "class_name": "Battery",
+        "scene_name": "cell_storage_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 12,
+        "class_name": "Battery",
+        "scene_name": "maintenance_service_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 12,
+        "class_name": "Battery",
+        "scene_name": "property_inspection_station",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 13,
+        "class_name": "Alcohol",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 13,
+        "class_name": "Alcohol",
+        "scene_name": "cell_wash_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 13,
+        "class_name": "Alcohol",
+        "scene_name": "communal_day_room",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 13,
+        "class_name": "Alcohol",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 14,
+        "class_name": "Mobile phone",
+        "scene_name": "cell_desk_area",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 14,
+        "class_name": "Mobile phone",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 14,
+        "class_name": "Mobile phone",
+        "scene_name": "communal_day_room",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 14,
+        "class_name": "Mobile phone",
+        "scene_name": "property_inspection_station",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 15,
+        "class_name": "Laptop",
+        "scene_name": "cell_desk_area",
+        "accepted": 1,
+        "quota": 2,
+        "usable_slots": 1,
+        "missing_minimum": 1,
+        "eligible_under_generic_support_gate": 1
+      },
+      {
+        "class_id": 15,
+        "class_name": "Laptop",
+        "scene_name": "cell_sleeping_area",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      },
+      {
+        "class_id": 15,
+        "class_name": "Laptop",
+        "scene_name": "communal_day_room",
+        "accepted": 2,
+        "quota": 2,
+        "usable_slots": 2,
+        "missing_minimum": 0,
+        "eligible_under_generic_support_gate": 2
+      },
+      {
+        "class_id": 15,
+        "class_name": "Laptop",
+        "scene_name": "property_inspection_station",
+        "accepted": 0,
+        "quota": 2,
+        "usable_slots": 0,
+        "missing_minimum": 2,
+        "eligible_under_generic_support_gate": 0
+      }
+    ],
+    "production_locked": true,
+    "training_use_forbidden": true,
+    "no_gpu_generation_or_128_composition_run": true,
+    "limitations": [
+      "Source acceptance does not prove semantic diversity or correct object scale/perspective in final composites.",
+      "Existing 16 pilot background reviews preserved, not re-screened or reallocated.",
+      "Support-related rejections mean suitability was not established for the current placement method; not all are intrinsically poor images."
+    ],
+    "quota_note": "Conservative readiness excludes preserved bg_c08_0001 until its thin legacy support is re-reviewed or replaced. A replacement shortage is not an instruction to generate blindly; further source review/replacement planning is needed."
+  },
+  "decisions": {
+    "bg_c00_0000": {
+      "decision": "rejected",
+      "reason": "no_clear_foreground_tabletop_or_dry_counter"
+    },
+    "bg_c00_0002": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c00_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.32,
+        0.7,
+        0.48,
+        0.74
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c00_retry_0004": {
+      "decision": "rejected",
+      "reason": "bed_only_no_clear_foreground_tabletop_or_dry_counter"
+    },
+    "bg_c00_retry_0005": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.04,
+        0.55,
+        0.17,
+        0.585
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c00_retry_0007": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.78,
+        0.565,
+        0.92,
+        0.6
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c00_retry_0008": {
+      "decision": "rejected",
+      "reason": "bed_only_occluded_background_surface_not_safe_for_placement"
+    },
+    "bg_c00_retry_0009": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.3,
+        0.62,
+        0.6,
+        0.68
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c00_retry_0010": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c00_retry_0011": {
+      "decision": "rejected",
+      "reason": "clinical_padding_and_only_distant_thin_support_edges"
+    },
+    "bg_c01_0001": {
+      "decision": "rejected",
+      "reason": "chair_occlusion_and_shallow_desk_edges_no_verified_safe_patch"
+    },
+    "bg_c01_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.3,
+        0.74,
+        0.48,
+        0.775
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c01_retry_0004": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.14,
+        0.82,
+        0.28,
+        0.86
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c01_retry_0005": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.49,
+        0.67,
+        0.65,
+        0.705
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c01_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.58,
+        0.625,
+        0.79,
+        0.66
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c01_retry_0007": {
+      "decision": "rejected",
+      "reason": "rear_ledge_too_distant_and_shallow_for_safe_patch"
+    },
+    "bg_c01_retry_0008": {
+      "decision": "rejected",
+      "reason": "bed_and_pillow_only_no_clear_worktop"
+    },
+    "bg_c01_retry_0009": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c01_retry_0010": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.28,
+        0.8,
+        0.6,
+        0.85
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c01_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.5,
+        0.71,
+        0.68,
+        0.745
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_0000": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.04,
+        0.73,
+        0.19,
+        0.765
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_0001": {
+      "decision": "rejected",
+      "reason": "sink_basins_and_faucets_no_clear_dry_placement_patch"
+    },
+    "bg_c02_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.64,
+        0.46,
+        0.79,
+        0.492
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_retry_0004": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.36,
+        0.61,
+        0.55,
+        0.65
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_retry_0005": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.08,
+        0.715,
+        0.25,
+        0.75
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.06,
+        0.69,
+        0.27,
+        0.735
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_retry_0007": {
+      "decision": "rejected",
+      "reason": "cluttered_malformed_equipment_scene_target_free_status_uncertain"
+    },
+    "bg_c02_retry_0008": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.14,
+        0.59,
+        0.4,
+        0.63
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c02_retry_0009": {
+      "decision": "rejected",
+      "reason": "narrow_occupied_counter_cannot_mark_safe_support"
+    },
+    "bg_c02_retry_0010": {
+      "decision": "rejected",
+      "reason": "distant_table_top_too_shallow_for_verified_safe_patch"
+    },
+    "bg_c02_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.4,
+        0.59,
+        0.54,
+        0.63
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c03_0001": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.035,
+        0.66,
+        0.21,
+        0.7
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c03_0003": {
+      "decision": "rejected",
+      "reason": "curtains_occlude_placement_surface"
+    },
+    "bg_c03_retry_0004": {
+      "decision": "rejected",
+      "reason": "only_tiny_distant_occluded_support"
+    },
+    "bg_c03_retry_0006": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c03_retry_0007": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c03_retry_0009": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.66,
+        0.58,
+        0.84,
+        0.615
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c03_retry_0010": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.015,
+        0.72,
+        0.16,
+        0.76
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c04_0000": {
+      "decision": "rejected",
+      "reason": "bed_and_locker_only_no_clear_foreground_worktop"
+    },
+    "bg_c04_0001": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.12,
+        0.58,
+        0.27,
+        0.611
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c04_0002": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.27,
+        0.62,
+        0.54,
+        0.655
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c04_retry_0004": {
+      "decision": "rejected",
+      "reason": "bed_only_no_clear_foreground_worktop"
+    },
+    "bg_c04_retry_0005": {
+      "decision": "rejected",
+      "reason": "folded_cloth_and_table_perspective_leave_no_verified_clear_patch"
+    },
+    "bg_c04_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.39,
+        0.635,
+        0.64,
+        0.68
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c04_retry_0007": {
+      "decision": "rejected",
+      "reason": "visible_small_person_at_far_window_confirmed_in_native_resolution_crop"
+    },
+    "bg_c04_retry_0008": {
+      "decision": "rejected",
+      "reason": "beds_only_no_clear_foreground_worktop"
+    },
+    "bg_c04_retry_0010": {
+      "decision": "rejected",
+      "reason": "distant_table_surface_too_shallow_for_safe_patch"
+    },
+    "bg_c04_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.36,
+        0.63,
+        0.67,
+        0.67
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c05_0000": {
+      "decision": "rejected",
+      "reason": "bed_only_no_clear_foreground_worktop"
+    },
+    "bg_c05_0001": {
+      "decision": "rejected",
+      "reason": "cluttered_office_worktops_no_clear_safe_foreground_patch"
+    },
+    "bg_c05_0003": {
+      "decision": "rejected",
+      "reason": "crowded_lab_worktops_no_verified_clear_target_free_patch"
+    },
+    "bg_c05_retry_0004": {
+      "decision": "rejected",
+      "reason": "small_tool_like_objects_on_worktop_target_free_not_verified"
+    },
+    "bg_c05_retry_0005": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.58,
+        0.74,
+        0.88,
+        0.775
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c05_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.81,
+        0.715,
+        0.98,
+        0.75
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c05_retry_0007": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.04,
+        0.56,
+        0.24,
+        0.595
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c05_retry_0008": {
+      "decision": "rejected",
+      "reason": "beds_and_occluded_cabinets_no_clear_foreground_worktop"
+    },
+    "bg_c05_retry_0009": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.68,
+        0.73,
+        0.82,
+        0.775
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c05_retry_0010": {
+      "decision": "rejected",
+      "reason": "sink_basins_and_objects_occupy_counter_no_safe_dry_patch"
+    },
+    "bg_c05_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.66,
+        0.485,
+        0.84,
+        0.52
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c06_0000": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.56,
+        0.79,
+        0.83,
+        0.84
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c06_0001": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c06_0002": {
+      "decision": "rejected",
+      "reason": "crowded_equipment_and_container_scene_target_free_not_reliably_verifiable"
+    },
+    "bg_c06_retry_0004": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.03,
+        0.58,
+        0.22,
+        0.62
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c06_retry_0005": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c06_retry_0006": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c06_retry_0007": {
+      "decision": "rejected",
+      "reason": "clinical_couch_only_no_clear_foreground_worktop"
+    },
+    "bg_c06_retry_0008": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.28,
+        0.575,
+        0.5,
+        0.61
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c06_retry_0009": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.06,
+        0.73,
+        0.3,
+        0.775
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c06_retry_0010": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c06_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.2,
+        0.75,
+        0.34,
+        0.785
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c07_0000": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c07_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.14,
+        0.7,
+        0.29,
+        0.74
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c07_retry_0004": {
+      "decision": "rejected",
+      "reason": "door_partition_and_beds_occlude_placement_surfaces"
+    },
+    "bg_c07_retry_0005": {
+      "decision": "rejected",
+      "reason": "potential_support_behind_glass_partition_requires_occlusion_not_supported"
+    },
+    "bg_c07_retry_0007": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.31,
+        0.71,
+        0.5,
+        0.75
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c07_retry_0008": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c07_retry_0009": {
+      "decision": "rejected",
+      "reason": "laptop_like_screen_and_base_device_cannot_certify_target_free"
+    },
+    "bg_c07_retry_0010": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c07_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.27,
+        0.83,
+        0.6,
+        0.89
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c08_0000": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c08_0002": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c08_0003": {
+      "decision": "rejected",
+      "reason": "only_distant_sink_cabinet_edges_no_clear_foreground_worktop"
+    },
+    "bg_c08_retry_0004": {
+      "decision": "rejected",
+      "reason": "cabinet_top_visible_only_as_thin_distant_edge"
+    },
+    "bg_c08_retry_0006": {
+      "decision": "rejected",
+      "reason": "equipment_occupies_worktops_target_free_status_uncertain"
+    },
+    "bg_c08_retry_0008": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.4,
+        0.6,
+        0.6,
+        0.66
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c08_retry_0009": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.56,
+        0.515,
+        0.71,
+        0.55
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c08_retry_0010": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.23,
+        0.62,
+        0.41,
+        0.66
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c08_retry_0011": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c09_0002": {
+      "decision": "rejected",
+      "reason": "worktops_behind_glass_partition_require_unmodeled_occlusion"
+    },
+    "bg_c09_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.08,
+        0.54,
+        0.34,
+        0.58
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c09_retry_0005": {
+      "decision": "rejected",
+      "reason": "raised_frames_occupy_near_worktop_no_clear_safe_patch"
+    },
+    "bg_c09_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.04,
+        0.69,
+        0.22,
+        0.735
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c09_retry_0007": {
+      "decision": "rejected",
+      "reason": "papers_and_frame_occupy_near_worktop_no_clear_safe_patch"
+    },
+    "bg_c09_retry_0008": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c09_retry_0009": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.18,
+        0.55,
+        0.39,
+        0.585
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c09_retry_0011": {
+      "decision": "rejected",
+      "reason": "small_phone_like_rectangle_on_table_target_free_not_verified"
+    },
+    "bg_c10_0000": {
+      "decision": "rejected",
+      "reason": "tall_lockers_only_no_clear_foreground_worktop"
+    },
+    "bg_c10_0001": {
+      "decision": "rejected",
+      "reason": "only_thin_distant_wall_ledges_and_tables_no_safe_foreground_depth"
+    },
+    "bg_c10_retry_0005": {
+      "decision": "rejected",
+      "reason": "heavy_global_blur_not_acceptable_clean_source"
+    },
+    "bg_c10_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.27,
+        0.59,
+        0.45,
+        0.625
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c10_retry_0008": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.39,
+        0.57,
+        0.59,
+        0.605
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c10_retry_0009": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c10_retry_0010": {
+      "decision": "rejected",
+      "reason": "cluttered_workshop_with_small_tool_like_objects_target_free_uncertain"
+    },
+    "bg_c10_retry_0011": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c11_0001": {
+      "decision": "rejected",
+      "reason": "basin_rims_and_apron_no_clear_flat_dry_support"
+    },
+    "bg_c11_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.03,
+        0.57,
+        0.2,
+        0.605
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c11_retry_0004": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.66,
+        0.715,
+        0.85,
+        0.76
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c11_retry_0005": {
+      "decision": "rejected",
+      "reason": "basin_only_no_clear_dry_flat_counter"
+    },
+    "bg_c11_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.61,
+        0.77,
+        0.79,
+        0.82
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c11_retry_0007": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.58,
+        0.605,
+        0.71,
+        0.64
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c11_retry_0009": {
+      "decision": "rejected",
+      "reason": "sink_basins_dominate_no_clear_dry_support_patch"
+    },
+    "bg_c11_retry_0010": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c11_retry_0011": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c12_0001": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.05,
+        0.78,
+        0.27,
+        0.85
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c12_0002": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.78,
+        0.635,
+        0.96,
+        0.675
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c12_0003": {
+      "decision": "rejected",
+      "reason": "glass_cabinets_and_clutter_no_clear_unoccluded_worktop"
+    },
+    "bg_c12_retry_0004": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c12_retry_0006": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c12_retry_0007": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.76,
+        0.735,
+        0.94,
+        0.775
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c12_retry_0008": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.29,
+        0.56,
+        0.44,
+        0.605
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c12_retry_0010": {
+      "decision": "rejected",
+      "reason": "heavy_blur_vignette_unreliable_clean_geometry"
+    },
+    "bg_c12_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.1,
+        0.59,
+        0.29,
+        0.63
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c13_0000": {
+      "decision": "rejected",
+      "reason": "plant_and_bed_occlude_near_ledge_no_safe_patch"
+    },
+    "bg_c13_0001": {
+      "decision": "rejected",
+      "reason": "sink_bowl_and_thin_rim_no_safe_dry_patch"
+    },
+    "bg_c13_0002": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.55,
+        0.595,
+        0.78,
+        0.635
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c13_retry_0004": {
+      "decision": "rejected",
+      "reason": "bed_only_no_clear_foreground_worktop"
+    },
+    "bg_c13_retry_0005": {
+      "decision": "rejected",
+      "reason": "basins_only_no_clear_dry_counter"
+    },
+    "bg_c13_retry_0007": {
+      "decision": "rejected",
+      "reason": "raised_tray_occupies_near_worktop"
+    },
+    "bg_c13_retry_0008": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c13_retry_0009": {
+      "decision": "rejected",
+      "reason": "basins_and_thin_rims_no_clear_dry_placement_patch"
+    },
+    "bg_c13_retry_0010": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.64,
+        0.6,
+        0.88,
+        0.64
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c13_retry_0011": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.68,
+        0.52,
+        0.88,
+        0.56
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c14_0000": {
+      "decision": "rejected",
+      "reason": "beds_only_no_clear_foreground_worktop"
+    },
+    "bg_c14_0002": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c14_0003": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.25,
+        0.525,
+        0.43,
+        0.56
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c14_retry_0004": {
+      "decision": "rejected",
+      "reason": "small_counter_occupied_by_cup_and_papers_no_safe_patch"
+    },
+    "bg_c14_retry_0005": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.08,
+        0.615,
+        0.3,
+        0.655
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c14_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.73,
+        0.64,
+        0.93,
+        0.675
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c14_retry_0007": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.48,
+        0.94,
+        0.65,
+        0.975
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c14_retry_0008": {
+      "decision": "rejected",
+      "reason": "bed_only_no_clear_foreground_worktop"
+    },
+    "bg_c14_retry_0009": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c14_retry_0010": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.42,
+        0.66,
+        0.6,
+        0.72
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c14_retry_0011": {
+      "decision": "rejected",
+      "reason": "dark_laptop_like_object_in_background_target_free_not_verified"
+    },
+    "bg_c15_0000": {
+      "decision": "rejected",
+      "reason": "bedside_stand_too_narrow_and_cabinet_top_occupied_by_appliance"
+    },
+    "bg_c15_0001": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.17,
+        0.63,
+        0.38,
+        0.67
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c15_retry_0004": {
+      "decision": "rejected",
+      "reason": "clinical_couches_and_tiny_side_table_no_usable_laptop_support"
+    },
+    "bg_c15_retry_0006": {
+      "decision": "accepted",
+      "support_xyxy": [
+        0.01,
+        0.74,
+        0.17,
+        0.775
+      ],
+      "surface_kind": "tabletop",
+      "reason": "clear_single_scene_no_visible_people_or_project_targets_and_clear_safe_support"
+    },
+    "bg_c15_retry_0007": {
+      "decision": "rejected",
+      "reason": "cluttered_equipment_workshop_target_free_status_uncertain"
+    },
+    "bg_c15_retry_0008": {
+      "decision": "rejected",
+      "reason": "beds_on_cabinets_no_clear_empty_foreground_worktop"
+    },
+    "bg_c15_retry_0009": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c15_retry_0010": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    },
+    "bg_c15_retry_0011": {
+      "decision": "rejected",
+      "reason": "no_verified_clear_tabletop_patch_after_native_resolution_surface_check"
+    }
+  }
+}

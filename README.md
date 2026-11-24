@@ -21,7 +21,10 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
   Battery. Qwen remains pending.
 - The SDXL-FB2048 follow-up has an assistant-reviewed, finalized 16-image
   `final_placement_v4` pilot. Current pools contain 192 backgrounds and 164
-  foreground candidates; 16 sources per pool and all 16 masks are accepted.
+  foreground candidates; 80 backgrounds, 16 foregrounds and 16 masks are accepted.
+  Background screening is complete (112 rejected, none pending). The 128-image
+  class-scene allocation has 75 eligible slots and 53 shortages across 35 pairs;
+  one preserved pilot support box needs re-review before general composition.
   Twelve final images are unchanged from v3; four use deterministic geometry
   repair. Production remains locked and no FB2048 detector has been trained.
   Next freeze a scalable placement/diversity/QC policy before production.
