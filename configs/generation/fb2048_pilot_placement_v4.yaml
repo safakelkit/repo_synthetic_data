@@ -1,0 +1,276 @@
+output_name: final_placement_v4
+status: assistant_reviewed_source_surfaces_requires_final_visual_review
+placements:
+- class_id: 0
+  background_id: bg_c00_0001
+  background_id_sha256: 4a7a29371b3ac8976d781884d362880927a6e4d2928114919d1bdd83a78bed1c
+  foreground_id: fg_c00_0098
+  foreground_id_sha256: 7e927e307ce1bf32a90c95d4365784e5cb5ed531356c13f30fa55575ab6e921b
+  support_xyxy:
+  - 0.43
+  - 0.75
+  - 0.62
+  - 0.88
+  mode: upright
+  width_fraction: 0.22
+  height_fraction: 0.08
+  rotation: 0
+  projection: 1
+- class_id: 1
+  background_id: bg_c01_0000
+  background_id_sha256: c10413c846c777de18680b5b346fe72e32b66812603cd76c7de21f48dc84754b
+  foreground_id: fg_c01_0092
+  foreground_id_sha256: add8cf774943545177b1e289833b35631861e9019f96705a739fb9bb633cbfd8
+  support_xyxy:
+  - 0.12
+  - 0.7
+  - 0.28
+  - 0.73
+  mode: flat
+  width_fraction: 0.38
+  height_fraction: 0.08
+  rotation: 0
+  projection: 0.65
+- class_id: 2
+  background_id: bg_c02_0002
+  background_id_sha256: 552f1629ab70d7c9058b3a254882534f8b7afaba7fc553a4305b1e2a5f935a1f
+  foreground_id: fg_c02_control_0002
+  foreground_id_sha256: 668b24cefb0ba50a32cf188193797c54cf5c46c1248176a1f8f6fe82a6008247
+  support_xyxy:
+  - 0.16
+  - 0.515
+  - 0.4
+  - 0.56
+  mode: flat
+  width_fraction: 0.55
+  height_fraction: 0.08
+  rotation: 90
+  projection: 0.65
+  minimum_bbox_px:
+  - 70
+  - 30
+- class_id: 3
+  background_id: bg_c03_0000
+  background_id_sha256: 2ab298eddf75a8cb7e5026a5b23452c02df641e1a961f7a91870268f1bfb0545
+  foreground_id: fg_c03_control_0001
+  foreground_id_sha256: 25ee0d5201921d2596972d5ad230886a2dd1a380f64b396e2e1d35df8a09b3f2
+  support_xyxy:
+  - 0.27
+  - 0.65
+  - 0.47
+  - 0.69
+  mode: flat
+  width_fraction: 0.5
+  height_fraction: 0.1
+  rotation: 90
+  projection: 0.4
+- class_id: 4
+  background_id: bg_c04_0003
+  background_id_sha256: d3f2348f7774704fdf69d3cb0cfd0adf63c79c4230be0bfe3ab8e126426e4686
+  foreground_id: fg_c04_0090
+  foreground_id_sha256: a00aad2058922e2f6c60bd5105751751b839e10cfc283ad458505582a44d8ea7
+  support_xyxy:
+  - 0.04
+  - 0.63
+  - 0.19
+  - 0.685
+  mode: flat
+  width_fraction: 0.75
+  height_fraction: 0.08
+  rotation: 0
+  projection: 0.65
+- class_id: 5
+  background_id: bg_c05_0002
+  background_id_sha256: 940fe190a31eff2889ebb9b5aa42fcd9dc256daf4d249df48f7a89a375cb60c0
+  foreground_id: fg_c05_0088
+  foreground_id_sha256: ae4e799ae47e368ff8c2d76773885626485169947359183996b430c323ccb840
+  support_xyxy:
+  - 0.48
+  - 0.395
+  - 0.8
+  - 0.43
+  mode: flat
+  width_fraction: 0.65
+  height_fraction: 0.08
+  rotation: 90
+  projection: 0.65
+  background_crop_xyxy:
+  - 250
+  - 480
+  - 500
+  - 730
+  minimum_bbox_px:
+  - 70
+  - 18
+- class_id: 6
+  background_id: bg_c06_0003
+  background_id_sha256: 6717672354f617cb6212225c6aa32bedb45992988412f895e91f7ddf9cf4813f
+  foreground_id: fg_c06_0069
+  foreground_id_sha256: e7a53abe1ce763808de0f3d9b1be9d41f5538e86e41c1dd048fda6b792235a5d
+  support_xyxy:
+  - 0.38
+  - 0.515
+  - 0.83
+  - 0.58
+  mode: flat
+  width_fraction: 0.75
+  height_fraction: 0.08
+  rotation: 45
+  projection: 0.85
+  background_crop_xyxy:
+  - 650
+  - 400
+  - 1024
+  - 774
+  minimum_bbox_px:
+  - 130
+  - 40
+- class_id: 7
+  background_id: bg_c07_0001
+  background_id_sha256: 77bffd88eff3ad56edff081e4119d0a2f0ad11315311569545d0c98207eca443
+  foreground_id: fg_c07_0104
+  foreground_id_sha256: ce73291695576d7a33022fb13f3f01fc6ac0bffc8d712681411782efdf2f97de
+  support_xyxy:
+  - 0.48
+  - 0.468
+  - 0.65
+  - 0.485
+  mode: upright
+  width_fraction: 0.2
+  height_fraction: 0.055
+  rotation: 0
+  projection: 1
+- class_id: 8
+  background_id: bg_c08_0001
+  background_id_sha256: 1ec3a936ebf93498ad00cc9382b07473ebc9d5f7e07910ec10f5c4222d540c7f
+  foreground_id: fg_c08_control_0008
+  foreground_id_sha256: 064f3910271068957c8e5fff698fa24caab25460484f6b3b207b9b6eb18c967b
+  support_xyxy:
+  - 0.04
+  - 0.675
+  - 0.235
+  - 0.7
+  mode: flat
+  width_fraction: 0.75
+  height_fraction: 0.08
+  rotation: 0
+  projection: 0.22
+  minimum_bbox_px:
+  - 100
+  - 18
+- class_id: 9
+  background_id: bg_c09_0001
+  background_id_sha256: 5734ec60f8b1b94bbda544750f49aebcdb37f9a512c77d8e6b11bec34c2c62b8
+  foreground_id: fg_c09_0092
+  foreground_id_sha256: a826d937b6ab66de46f1effaa1ef865efc417a9818169273c1e2d5d755fce5fe
+  support_xyxy:
+  - 0.39
+  - 0.665
+  - 0.6
+  - 0.69
+  mode: flat
+  width_fraction: 0.6
+  height_fraction: 0.08
+  rotation: 45
+  projection: 0.45
+- class_id: 10
+  background_id: bg_c10_0002
+  background_id_sha256: d565ddc5ac7bf6836d18733492c67f0fb8c35ba05a95fe30af01a7cec1b00a5e
+  foreground_id: fg_c10_0135
+  foreground_id_sha256: 7edb21d4f6e4dda2adcb1d0925295face644a4a51ef637cb8149e09c19255ddf
+  support_xyxy:
+  - 0.32
+  - 0.79
+  - 0.65
+  - 0.88
+  mode: flat
+  width_fraction: 0.48
+  height_fraction: 0.08
+  rotation: -45
+  projection: 0.6
+- class_id: 11
+  background_id: bg_c11_0002
+  background_id_sha256: 1daed03316ba87e1ddd8b6cab8adafea2c80c1cda310af726c424f10e5aea810
+  foreground_id: fg_c11_retry_0009
+  foreground_id_sha256: 9b484e847d78975136873edaccf7b1bfeb0ca6a09832ea09da613539ec17033b
+  support_xyxy:
+  - 0.36
+  - 0.635
+  - 0.61
+  - 0.66
+  mode: upright
+  width_fraction: 0.14
+  height_fraction: 0.095
+  rotation: 0
+  projection: 1
+- class_id: 12
+  background_id: bg_c12_0000
+  background_id_sha256: 4801a6e3e2ade0c1bc14e1539221e6d6d91f9bf11fd765bcf45e9b8256668db8
+  foreground_id: fg_c12_control_0008
+  foreground_id_sha256: d09a450d5d84209be88c1371a9c3261daafa810bd9fed89e53a32aedd15229e7
+  support_xyxy:
+  - 0.17
+  - 0.755
+  - 0.43
+  - 0.78
+  mode: upright
+  width_fraction: 0.14
+  height_fraction: 0.055
+  rotation: 0
+  projection: 1
+- class_id: 13
+  background_id: bg_c13_0003
+  background_id_sha256: 6f7bb35ba3e25677d290d58779000483b4b8a2f5890fa65726e353b13cc6d5f9
+  foreground_id: fg_c13_0088
+  foreground_id_sha256: f376ec320cef5dfa1357c9451d8c3745c2e568affa03dd7ec1c3e572596630fd
+  support_xyxy:
+  - 0.29
+  - 0.65
+  - 0.46
+  - 0.675
+  mode: upright
+  width_fraction: 0.17
+  height_fraction: 0.095
+  rotation: 0
+  projection: 1
+- class_id: 14
+  background_id: bg_c14_0001
+  background_id_sha256: 2dbdbd288f14d2a6861533eaf57833a921cf29b1bb589933e8c75591d002c0aa
+  foreground_id: fg_c14_0069
+  foreground_id_sha256: a69ad315c53c176fe60045913f2c94ba5f9cd792ebf44110279e19e9a35431cc
+  support_xyxy:
+  - 0.43
+  - 0.635
+  - 0.57
+  - 0.68
+  mode: flat
+  width_fraction: 0.5
+  height_fraction: 0.08
+  rotation: 0
+  projection: 1
+- class_id: 15
+  background_id: bg_c15_0002
+  background_id_sha256: 51883277636758867900cb58a0012d9c696c8f7152e32d0793f7cd5e82c038df
+  foreground_id: fg_c15_0104
+  foreground_id_sha256: 25adcce4f691663cc9b8b4dea60e299a1793fbd61aeee599b66636ff58e882df
+  support_xyxy:
+  - 0.28
+  - 0.72
+  - 0.43
+  - 0.755
+  mode: seated
+  width_fraction: 0.7
+  height_fraction: 0.13
+  rotation: 0
+  projection: 1
+repair_parent: final_placement_v3
+repair_class_ids:
+- 2
+- 5
+- 6
+- 8
+repair_method: deterministic_color_match_contact_shadow_no_diffusion
+parent_placement_plan_sha256: d5656a1c5fd0c06ba0b4b46ba334576a74c1b3f34e43ff2736255e18a0aa1883
+parent_placement_plan: configs/generation/fb2048_pilot_placement_v3.yaml
+parent_manifest_sha256: cda0b4357b3de72470c5790ad4d909a7a7714d871118c7f51d2391e1702b9c05
+parent_review_sha256: 4647ae833bf080029f22d65dac33d306b685b5bd7f9dadeaeefbe024f10356ce

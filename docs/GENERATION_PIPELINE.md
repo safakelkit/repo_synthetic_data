@@ -301,3 +301,88 @@ the historical medium/heavy mix is not silently reused.
 Remove `--preflight-only` only after the clean production release exists and
 the derived experiment is scheduled. Its image/label manifest and operation
 parameters are written independently of the clean release.
+
+### Four-class deterministic repair after the placement-v3 pilot (2026-11-24)
+
+The complete v3 pilot passed file/hash, class coverage, exact retained-mask box,
+YOLO label, source replay and outside-edit-region pixel checks. Assistant visual
+screening accepted 12 images and rejected Scissors, Shaver, Hammer and Saw. This
+is an assistant pilot screen, not researcher approval or production release.
+Scissors, Hammer and Saw acquired extra contours in the local diffusion region;
+Shaver shrank to a 28x6-pixel box at 1024 resolution (about 17.5x3.75 at the
+frozen 640-pixel detector input). Correct mask-derived boxes alone therefore do
+not establish that diffusion has preserved the realized object geometry.
+
+Historical scissors evidence was recovered from local conversation archives:
+
+- The 2026-09-02 sessions record successful SDXL silhouette-controlled scissors.
+  Commit `1ea46d0` independently records plausible blades, pivot, handles and
+  table placement, using asset `02_IMG_0050121_obj_02_crop_000047` as a binary
+  control. This older baseline used real-derived geometry and must remain
+  distinct from the current generated-from-scratch foreground policy. Its old
+  image outputs were removed in the documented 2026-11-18 reset.
+- The 2026-11-18 session explicitly identifies `fg_c02_control_0002` as a usable
+  generated scissors candidate with two handle loops and a shared pivot. That
+  accepted source and its segmentation are still available and are reused.
+  The present final-image failure is downstream of this source generation.
+
+Relevant primary literature and its actual scope:
+
+1. [Dwibedi et al., Cut, Paste and Learn, ICCV 2017](https://arxiv.org/abs/1708.01642)
+   demonstrates mask-based compositing for detection, including the importance
+   of handling compositing artifacts. It does not guarantee success here.
+2. [Cong et al., DoveNet, CVPR 2020](https://github.com/bcmi/Image-Harmonization-Dataset-iHarmony4)
+   frames harmonization as making foreground appearance compatible with the
+   background. [Guo et al., Intrinsic Image Harmonization, CVPR 2021](https://openaccess.thecvf.com/content/CVPR2021/papers/Guo_Intrinsic_Image_Harmonization_CVPR_2021_paper.pdf)
+   separates illumination and reflectance compatibility. These support treating
+   appearance matching separately from object shape. We do not implement or
+   claim results from either learned model; the repair uses the existing
+   deterministic LAB color adjustment and alpha-derived contact shadow.
+3. [Avrahami et al., Blended Diffusion, CVPR 2022](https://arxiv.org/abs/2111.14818)
+   uses spatial blending for local edits and background preservation. It does
+   not establish topology preservation inside editable regions. In our ring
+   mask, frame holes and space beside blades are editable background, which
+   explains why preserving foreground pixels alone did not prevent additions.
+4. [Dvornik et al., On the Importance of Visual Context for Data Augmentation
+   in Scene Understanding](https://arxiv.org/abs/1809.02492) shows that context
+   affects the usefulness of pasted objects. It motivates inspecting actual
+   support/camera compatibility rather than merely fitting a rectangle.
+5. [Kisantal et al., Augmentation for small object detection, 2019](https://arxiv.org/abs/1902.07296)
+   documents small-object detection difficulties. It does not prescribe our
+   numerical readability floors or justify arbitrarily enlarging objects.
+
+Engineering inference for this pilot: bypass geometry-generating diffusion for
+these four repairs. Keep the approved synthetic scissors and hacksaw silhouettes
+and their holes unchanged. Use square, recorded crops of the same accepted
+Shaver/Hammer plates for closer framing; do not stretch the background aspect
+ratio. Relax Hammer foreshortening from 0.40 to 0.85. Recompute support placement,
+contact shadow, masks and labels in the new camera framing. Keep the other 12
+final images, labels, controls and masks byte-identical to their reviewed parent.
+This is a named deterministic repair ablation, not a claim that a generic
+production placement policy has been validated. Do not select it using target
+split detector outcomes.
+
+`configs/generation/fb2048_pilot_placement_v4.yaml` freezes exact parent manifest,
+review and placement-plan hashes, records both square crops, and includes
+pilot-specific minimum box dimensions. A failed floor aborts rather than forcing
+an unrealistic scale. Checked preview boxes are Scissors 82x37, Shaver 88x29,
+Hammer 162x54 and Saw 126x21 at 1024 resolution. These are engineering review
+checks, not literature-derived thresholds or detector performance evidence.
+
+```bash
+# CPU only: validate inputs, all parent artifacts, geometry and output safety.
+../env_sam3/bin/python src/generation/repair_fb2048_pilot.py --preflight-only
+# Write the separate repaired pilot after committing the frozen implementation.
+../env_sam3/bin/python src/generation/repair_fb2048_pilot.py
+```
+
+The command writes `pilot/final_placement_v4/`, copies the 12 accepted decisions
+with their original attribution, and leaves all 4 repaired rows pending review.
+No GPU/model download is needed. Person screening for repaired composites is
+explicitly inherited from the reviewed source pools; it is not a new final-image
+YOLO run. Manual no-human and other final checks remain mandatory for the four
+repairs. The original v3 finals and reviews are retained. Re-running refuses an
+existing final-v4 directory. Normal diffusion `--stage compose` rejects repair
+plans so the deterministic policy cannot silently become a diffusion run.
+Finalization, after fresh review, uses the identical v4 plan with the existing
+`--stage finalize`; production stays locked and training stays forbidden.

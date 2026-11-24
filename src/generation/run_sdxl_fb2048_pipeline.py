@@ -1292,7 +1292,15 @@ def planned_composite(
     require_manifest_hashes([segment], "rgba_path", "rgba_sha256", "placement foreground")
     width, height = map(int, config["output_size"])
     with Image.open(repo_path(background_row["image_path"])) as im:
-        background = im.convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
+        background = im.convert("RGB")
+        if "background_crop_xyxy" in row:
+            crop = tuple(int(v) for v in row["background_crop_xyxy"])
+            left, top, right, bottom = crop
+            if not (0 <= left < right <= background.width and 0 <= top < bottom <= background.height
+                    and right - left == bottom - top):
+                raise ValueError("Background crop must be an in-bounds square; avoid aspect distortion")
+            background = background.crop(crop)
+        background = background.resize((width, height), Image.Resampling.LANCZOS)
     with Image.open(repo_path(segment["rgba_path"])) as im:
         foreground = im.convert("RGBA")
     foreground = foreground.crop(foreground.getchannel("A").getbbox())
@@ -1309,6 +1317,9 @@ def planned_composite(
     scale = min(max_w / foreground.width, max_h / foreground.height)
     target_w, target_h = max(1, round(foreground.width * scale)), max(1, round(foreground.height * scale))
     foreground = foreground.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    minimum = row.get("minimum_bbox_px", [1, 1])
+    if target_w < minimum[0] or target_h < minimum[1]:
+        raise ValueError(f"Class {row['class_id']} below pilot readability floor: {target_w}x{target_h}")
     x = (sx1 + sx2 - target_w) // 2
     y = ((sy1 + sy2 - target_h) // 2 if row["mode"] == "flat"
          else (sy1 + sy2) // 2 - target_h)
@@ -1669,6 +1680,8 @@ def main() -> None:
             parser.error("--placement-plan is only valid for pilot compose, placement-preview or finalize")
         config["_placement_plan"] = load_placement_plan(repo_path(args.placement_plan))
         config["_placement_plan_sha256"] = sha256(repo_path(args.placement_plan))
+        if args.stage == "compose" and config["_placement_plan"].get("repair_method"):
+            parser.error("Repair plans require repair_fb2048_pilot.py; diffusion compose is forbidden")
     if args.stage == "placement-preview":
         if args.preflight_only:
             parser.error("placement-preview is already CPU-only; omit --preflight-only")
