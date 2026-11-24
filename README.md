@@ -20,7 +20,7 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
   does not resolve the hard-domain collapse for Matches, Pliers, Shaver, and
   Battery. Qwen remains pending.
 - The SDXL-FB2048 follow-up has an assistant-reviewed, finalized 16-image
-  `final_placement_v4` pilot. Current pools contain 64 backgrounds and 164
+  `final_placement_v4` pilot. Current pools contain 192 backgrounds and 164
   foreground candidates; 16 sources per pool and all 16 masks are accepted.
   Twelve final images are unchanged from v3; four use deterministic geometry
   repair. Production remains locked and no FB2048 detector has been trained.

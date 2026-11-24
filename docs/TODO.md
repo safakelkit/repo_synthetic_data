@@ -9,8 +9,27 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
 training is forbidden, and no FB2048 detector result exists. Historical entries
-below retain earlier milestones; current candidate counts are 64 backgrounds,
+below retain earlier milestones; current candidate counts are 192 backgrounds,
 164 foregrounds, 16 accepted pairs and 16 accepted masks.
+
+## Active — 128-image diversity pilot preparation
+
+- [x] Extend the background pool by 128 candidates (8/class, 2/class-scene),
+  reaching 192 total; verify all file hashes, decoding and 1024x1024 RGB sizes.
+- [x] Screen all 192 contact-sheet candidates; record 15 new visual rejections
+  plus 2 new automatic person rejections, and 5 additional old pending rejects.
+  Preserve all 16 prior accepted source reviews and the accepted v4 pilot.
+- [ ] Full-resolution target-free/realism/support-rectangle review and final
+  selection of 128 backgrounds. The remaining 111 new candidates are pending,
+  not automatically accepted; no dHash <=4 collision is only a screening result.
+- [ ] Fill at least five deficient class-scene slots (Cigarettes/day room,
+  Screwdriver/storage, Wrench/maintenance, Aerosol/storage, Battery/storage).
+  Two targeted retry candidates per deficient slot would mean 10 candidates;
+  this is a recorded requirement, not an executed or guaranteed-success run.
+- [ ] Review the existing 164 foreground candidates to select 8 distinct objects
+  per class; generate only measured shortages, then segment and review them.
+- [ ] Implement/review source-specific support placement and assemble 128
+  distinct pairs. No 128-image composition has been run; production stays locked.
 
 ## Active — SDXL full-synthetic foreground/background follow-up
 

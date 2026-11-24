@@ -350,7 +350,7 @@ Verified pilot evidence on 2026-11-24:
 
 | Item | Value / boundary |
 |---|---|
-| Current source pools | 64 backgrounds / 164 foreground candidates; 16 accepted in each |
+| Current source pools | 192 backgrounds / 164 foreground candidates; 16 accepted in each |
 | Segmentation | 16 accepted masks, current source alignment verified |
 | Final pilot | 16 images at 1024x1024, one per class; assistant review accepted |
 | Repair | 12 finals copied from v3; 4 deterministic color/shadow repairs |

@@ -10,10 +10,14 @@ and has no detector result until generation, QC, release, and training finish.
 assistant-reviewed pilot: 16 images, 16 accepted review rows and a
 `release_manifest.json` with `status: pilot_accepted` and
 `training_use_forbidden: true`. Production remains locked. Source pools contain
-64 background candidates, 164 foreground candidates and 16 accepted masks.
+192 background candidates, 164 foreground candidates and 16 accepted masks.
 The v4 repair copies 12 finals from v3 and rebuilds four deterministically;
 the v3 parent and source pools are required provenance, not cleanup targets.
-Next freeze a scalable geometry/diversity/QC policy before production.
+Next freeze a scalable geometry/diversity/QC policy before production. The
+128-background extension completed; it is source-pool expansion, not a 128-image
+final release. Initial triage leaves at least five class-scene quota shortages;
+see `backgrounds/review_sheets/pilot128/audit.json` and the active TODO queue.
+Pending candidates still require full-resolution support/target-free review.
 
 ## Executed SDXL baseline — preserved
 

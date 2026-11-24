@@ -1,5 +1,41 @@
 # Experiment Log
 
+## 2026-11-24 — 128-background extension and initial diversity-pilot triage
+
+- The researcher completed `extend_sdxl_fb2048_candidates.py --pool backgrounds
+  --count-per-class 8` for all 16 classes. The last extension records exactly
+  128 new candidates, 8/class and 2 for each assigned class-scene pair. The
+  complete background pool now contains 192 images, 12/class.
+- All 192 image hashes, unique file bytes, 1024x1024 RGB dimensions, decoding,
+  manifest/review alignment and prior accepted review fields passed. No pair
+  had dHash Hamming distance <=4. This does not establish perceptual/semantic
+  diversity by itself.
+- Automatic person screening rejected `bg_c04_retry_0009` (0.464058) and
+  `bg_c09_retry_0010` (0.82221); their automatic rejection remains unchanged.
+- Assistant contact-sheet triage covered all 192 backgrounds, with targeted
+  full-resolution inspection of collage/sketch/target-contamination examples.
+  Fifteen additional new candidates were rejected for lack of a clear support
+  surface, collage panels, heavy blur/vignette or wireframe rendering. Five
+  older pending backgrounds without a usable support were also rejected.
+  The already-rejected phone-containing old background remained rejected.
+- Current reviews: new extension 111 pending / 17 rejected; complete pool
+  16 accepted / 152 pending / 24 rejected. The existing 16 accepted source rows
+  were preserved exactly. Pending is not visual acceptance; safe surface
+  rectangles and full-resolution final source selection remain unfinished.
+- Under the intended 2 backgrounds/class-scene allocation, unrejected candidate
+  counts leave at least 5 missing slots: Cigarettes/communal_day_room,
+  Screwdriver/cell_storage_area, Wrench/maintenance_service_area,
+  Aerosol/cell_storage_area and Battery/cell_storage_area. The quota-based
+  ceiling is 123/128 even if every remaining candidate passes further review;
+  it is not a count of accepted usable backgrounds.
+- Evidence: `pilot/backgrounds/review_sheets/pilot128/` under the current FB2048
+  root contains 16 class comparison sheets, `audit.json` and
+  `targeted_retry_requirements.json`. The latter records a suggestion of 10
+  targeted candidates for the 5 shortages; no retry was launched here.
+- Existing 164 foreground candidates still require selection of 8/class and
+  segmentation review. No 128-image final composition or detector run occurred.
+  The accepted 16-image v4 release remains unchanged; production stays locked.
+
 ## 2026-11-24 — Documentation reconciliation and retired GenAI cleanup
 
 - Reconciled current Markdown status with the September/November conversation

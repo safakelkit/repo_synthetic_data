@@ -88,7 +88,7 @@ model feasibility is established, but its canonical work remains pending.
 
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
-2. The current FB2048 pools contain 64 backgrounds and 164 foreground
+2. The current FB2048 pools contain 192 backgrounds and 164 foreground
    candidates, with 16 accepted sources in each pool and 16 accepted masks.
    `pilot/final_placement_v4/release_manifest.json` records `pilot_accepted`
    after assistant screening of all 16 finals. Twelve finals are inherited
