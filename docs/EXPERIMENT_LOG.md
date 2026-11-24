@@ -1,5 +1,32 @@
 # Experiment Log
 
+## 2026-11-24 — FB2048 placement-v4 deterministic repair pilot
+
+- The placement-v3 GPU run completed 16/16 finals. Assistant review accepted
+  12 and rejected Scissors/Shaver/Hammer/Saw for local generated contours,
+  insufficient readability, or excessive foreshortening. Files and label
+  geometry passed structural checks; no detector was trained on these images.
+- The researcher executed `repair_fb2048_pilot.py` from revision `f07c22f`.
+  Placement-v4 contains 16 finals: the other 12 images, labels, masks and
+  controls are byte-identical (48 unchanged files), and the four repairs match
+  deterministic source replay pixel for pixel. No repair GPU was required.
+- All 16 class IDs occur exactly once; image/mask sizes, artifact hashes,
+  source/plan provenance, file/perceptual uniqueness and exact mask-derived
+  boxes/YOLO labels passed. Repaired boxes at 1024 pixels: Scissors 82x37,
+  Shaver 88x29, Hammer 162x54, Saw 126x21.
+- Assistant full-scene and detail review accepted the four repairs for this
+  pilot: no added scissors blade contours or hacksaw internal rails; improved
+  razor readability and hammer proportions. All 16 assistant review rows are
+  accepted. This records assistant screening, not researcher production approval
+  or evidence of detector effectiveness. Approximate 2D geometry remains a
+  limitation; no new learned final-image person screen was run for CPU repairs.
+- Evidence: `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/manifest.json`,
+  `review.csv`, `assistant_review_20261124.json`, and `review_sheets/`.
+- Production remains locked and training forbidden. The class-specific pilot
+  rectangles and two close camera crops are not a validated 2,048-image
+  placement policy. Freeze scalable source diversity/placement/QC policy before
+  authorizing production; preserve the executed baseline detector results.
+
 ## 2026-11-18 — FB2048 foreground identity retries
 
 - The first all-class foreground pilot completed with 128 images (8/class).
