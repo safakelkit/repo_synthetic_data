@@ -4,6 +4,17 @@ This file separates the executed SDXL baseline from the prospective
 foreground/background-separated follow-up. Planned work is not canonical data
 and has no detector result until generation, QC, release, and training finish.
 
+## Current checkpoint — verified 2026-11-24
+
+`data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/` is the current
+assistant-reviewed pilot: 16 images, 16 accepted review rows and a
+`release_manifest.json` with `status: pilot_accepted` and
+`training_use_forbidden: true`. Production remains locked. Source pools contain
+64 background candidates, 164 foreground candidates and 16 accepted masks.
+The v4 repair copies 12 finals from v3 and rebuilds four deterministically;
+the v3 parent and source pools are required provenance, not cleanup targets.
+Next freeze a scalable geometry/diversity/QC policy before production.
+
 ## Executed SDXL baseline — preserved
 
 - SDXL inpainting and Canny ControlNet revisions are fixed by the canonical
@@ -21,7 +32,11 @@ and has no detector result until generation, QC, release, and training finish.
 - Generation first writes a clean 2,048-image dataset. Degradation is then
   applied to the complete rendered image, keeping label geometry unchanged.
 
-## Canonical release
+## Historical canonical release (image files no longer local)
+
+The following release was executed in September. Its image directories were
+removed in the researcher-requested reset; these are historical paths, not
+currently available training inputs. Checkpoints and evaluation artifacts remain.
 
 - Clean root: `data/synthetic/sdxl_background_diversity_experiment/canonical_clean_2048_v1/`
 - Mixed root: `data/synthetic/sdxl_background_diversity_experiment/canonical_mixed_degradation_2048_v1/`
@@ -72,7 +87,9 @@ real INSP-DET and Places365 pixels are not pasted into this method.
 5. Pair foregrounds and backgrounds one-to-one under the frozen context matrix;
    sample pose and scale without using clean/easy/hard test results.
 6. Compose from the retained mask and apply localized diffusion harmonization
-   for lighting, edge, shadow, and physical-contact consistency.
+   for lighting, edge, shadow, and physical-contact consistency. This is the
+   original design: the accepted v4 pilot uses deterministic appearance matching
+   for four repaired classes; its production use still requires policy freeze.
 7. Derive the YOLO box from the final retained visible mask, never from prompt
    text or an expected control rectangle.
 
@@ -386,3 +403,16 @@ existing final-v4 directory. Normal diffusion `--stage compose` rejects repair
 plans so the deterministic policy cannot silently become a diffusion run.
 Finalization, after fresh review, uses the identical v4 plan with the existing
 `--stage finalize`; production stays locked and training stays forbidden.
+
+### Verified v4 final review and storage status
+
+All four repairs were checked on their actual final outputs, including full
+scenes and detail crops. The resulting 16 accepted assistant review rows passed
+the existing finalizer; `release_manifest.json` is present. This closes the pilot
+screen only, not researcher production approval or detector validation.
+
+On 2026-11-24, unused PNG outputs/controls from the separate experiments
+`sdxl_shape_guided_v1` and `sdxl_shape_guided_pliers_v2` were removed on user
+request. Their manifests and generation code are retained. Their old output
+paths below/in historical logs are not live image evidence. The entire current
+`sdxl_fb2048_v2` pipeline, including v3 parent artifacts, remains preserved.

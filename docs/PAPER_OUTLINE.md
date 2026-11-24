@@ -79,8 +79,13 @@ The experimental scope covers real-only, cut-paste, Stable Diffusion + ControlNe
   detector training, and evaluation are completed.
 - Generate 2,048 accepted target-free backgrounds and 2,048 accepted isolated
   foregrounds from scratch, with exactly 128 foregrounds per class.
-- Segment foregrounds before one-to-one compositing, apply localized diffusion
-  harmonization, and derive annotations from retained visible masks.
+- The 16-image v4 pilot is finalized after assistant screening; production and
+  FB2048 detector experiments are pending.
+- Describe the actual hybrid pilot: 12 inherited localized-diffusion finals and
+  four deterministic color/shadow repairs, with close framing for Shaver/Hammer.
+  Derive annotations from retained masks and distinguish this from the original
+  all-diffusion design.
+- Pilot acceptance is not researcher production approval or detector evidence.
 ### 5.4 Qwen + ControlNet
 
 - Complete-scene generation under the same class, quantity, and scene-allocation policy as Section 5.2.
@@ -111,7 +116,9 @@ The experimental scope covers real-only, cut-paste, Stable Diffusion + ControlNe
 
 ## 7. Baseline Results
 
-- Overall multi-domain results for all 13 configurations.
+- Overall multi-domain results: nine core configurations and two clean-SDXL
+  ablations are complete. The four Qwen configurations completing the planned
+  13-run core matrix remain pending; FB2048 is a separate follow-up.
 - Synthetic-quantity response for each generator.
 - Equal-quantity generator comparisons.
 - Per-class gains and losses.
@@ -152,3 +159,8 @@ The experimental scope covers real-only, cut-paste, Stable Diffusion + ControlNe
 - Quantity-response plots per generator.
 - Per-class clean/easy/hard comparison.
 - Target gain versus clean-domain change.
+
+
+Current figure locations are indexed in `RESULTS_SUMMARY.md`. Reuse numerical
+plots from `runs/evaluation/`; pilot review sheets are qualitative generation
+checks and must not be presented as new detector-performance results.

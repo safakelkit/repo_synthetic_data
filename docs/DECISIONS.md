@@ -384,3 +384,27 @@ This file records decisions that Codex must preserve unless the researcher expli
   twelve candidates to the existing manifest with provenance and person
   screening. Production routing remains provisional until those outputs are
   reviewed.
+
+
+## D035 - Finalize the repaired pilot without unlocking production
+
+- **Status:** Implemented and assistant-reviewed pilot finalized, 2026-11-24;
+  researcher production disposition and scalable policy freeze remain pending.
+- **Evidence:** `final_placement_v4/release_manifest.json` records 16 accepted
+  pilot finals. Twelve image/label/mask/control sets are byte-identical to v3;
+  Scissors, Shaver, Hammer and Saw use the deterministic repair in `f07c22f`.
+- **Current-state amendment to D031–D034:** Source identity/mask review and
+  all-class pilot composition have now run. The current pools have 64
+  backgrounds, 164 foregrounds and 16 accepted masks. Earlier pending states
+  above describe their dated historical stages.
+- **Geometry/appearance:** Do not regenerate topology around approved blades
+  or frame holes. The four repair rows use existing LAB color adjustment and
+  contact shadow; Shaver/Hammer use square crops of their generated plates.
+  This is a pilot ablation, not a validated production-wide geometry policy.
+- **Boundary:** Pilot review is attributed to the assistant. Production remains
+  mechanically locked and training forbidden. No target-test feedback chose
+  these repairs, and no FB2048 detector effectiveness claim is supported.
+- **Storage:** Retain current source pools, masks, v3 parent and v4 artifacts,
+  code/configuration history, detector checkpoints and evaluation plots.
+  Retired standalone shape-guided PNGs were deleted on 2026-11-24 as requested;
+  their manifest metadata and path/hash deletion inventory are preserved.

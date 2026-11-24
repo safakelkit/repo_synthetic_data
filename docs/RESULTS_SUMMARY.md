@@ -93,3 +93,35 @@ The complete 432-row method/quantity/domain/class table is
 - The initial matrix has one detector seed; variance and significance require
   additional predeclared seeds.
 - Missing hard-domain Lighter AP is unavailable, not zero.
+
+
+## Figure and table inventory (verified 2026-11-24)
+
+There are 11 completed seed-0 detector runs: nine core runs plus two clean-SDXL
+ablations. Each run has five dedicated comparison plots (55 total), plus one
+cross-run augmentation-matrix summary. Domain evaluator folders also contain
+PR/F1 curves, confusion matrices and prediction examples; those are distinct
+from these curated comparison plots.
+
+| Purpose | Local path |
+|---|---|
+| Main cross-method/quantity plot | `runs/evaluation/comparisons/augmentation_matrix_summary.png` |
+| Overall metrics table | `runs/evaluation/comparisons/augmentation_matrix_overall.csv` |
+| Per-class table | `runs/evaluation/comparisons/augmentation_matrix_per_class.csv` |
+| Real-only plots | `runs/evaluation/baseline/E000_results_plots/` |
+| Cut-paste plots | `runs/evaluation/cut_paste/CP-B*_yolo11s_seed0_results_plots/` |
+| SDXL mixed plots | `runs/evaluation/sdxl/mixed_degradation/SDXL-M*_yolo11s_seed0_results_plots/` |
+| SDXL clean ablation plots | `runs/evaluation/sdxl/clean/SDXL-C*_yolo11s_seed0_results_plots/` |
+| Latest pilot, full scenes with boxes | `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review_sheets/all_16_with_boxes.jpg` |
+| Latest repaired classes, scenes | `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review_sheets/repaired_four_full_scenes.jpg` |
+| Latest repaired classes, details | `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review_sheets/repaired_four_details.jpg` |
+
+Each `*_results_plots/` folder contains `overall_metrics_comparison.png`,
+`per_class_map50_95_comparison.png`, `per_class_ap50_comparison.png`,
+`domain_gap_map50_95.png`, `hard_domain_drop_ranking_map50_95.png`, and the
+supporting `domain_gap_map50_95.csv`.
+
+FB2048 v4 has 16 assistant-reviewed pilot images and a pilot acceptance
+manifest, but no trained detector or performance plot. Its images illustrate
+generation/QC only. Do not combine them with the completed SDXL baseline metrics
+as though that baseline was retrained using this pipeline.

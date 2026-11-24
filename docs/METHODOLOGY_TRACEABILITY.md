@@ -333,9 +333,9 @@ SAM3 candidate source: https://huggingface.co/facebook/sam3 . The repository
 records its dedicated SAM License from
 https://huggingface.co/facebook/sam3/blob/main/LICENSE .
 
-## SDXL-FB2048 protocol (candidate pilot generated; composition not executed)
+## SDXL-FB2048 protocol (16-image v4 pilot finalized; production pending)
 
-D031 defines a future foreground/background-separated full-synthetic method.
+D031 defines a foreground/background-separated full-synthetic method.
 The fixed target is 2,048 final 1024x1024 images, 128 per class, with nested
 32/64/96/128-per-class prefixes. It requires at least 2,560 generated background
 candidates, at least 160 isolated-object candidates per ordinary class, and 192
@@ -344,3 +344,27 @@ and unique accepted foreground instance. Exact hashes plus frozen perceptual
 background-layout and foreground-appearance near-duplicate checks are required.
 The retained foreground mask is the annotation source before and after localized
 harmonization. These are predeclared design values, not completed run evidence.
+
+
+Verified pilot evidence on 2026-11-24:
+
+| Item | Value / boundary |
+|---|---|
+| Current source pools | 64 backgrounds / 164 foreground candidates; 16 accepted in each |
+| Segmentation | 16 accepted masks, current source alignment verified |
+| Final pilot | 16 images at 1024x1024, one per class; assistant review accepted |
+| Repair | 12 finals copied from v3; 4 deterministic color/shadow repairs |
+| Reframing | Square crops for Shaver/Hammer; no aspect-ratio stretching |
+| Exact repair sizes | Scissors 82x37; Shaver 88x29; Hammer 162x54; Saw 126x21 pixels |
+| Source code | `src/generation/repair_fb2048_pilot.py`, revision `f07c22f` |
+| Plan | `configs/generation/fb2048_pilot_placement_v4.yaml`, parent hashes frozen |
+| Release artifact | `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/release_manifest.json` |
+| Release SHA-256 | `52bb3f5f5d3741fed85410aab92735d5160bcc3f5eff44660dc4d5aeb8c13807` |
+| Meaning | `pilot_accepted`, assistant screening only; training forbidden; production locked |
+| Remaining work | Scalable placement/diversity/QC freeze, production, detector training/evaluation |
+
+The four repairs do not use a learned final-image person screen; screening is
+inherited from the reviewed source pools and supplemented by manual final checks.
+No detector effectiveness result follows from this pilot. Historical canonical
+SDXL images and the retired standalone shape-guided preview images are no longer
+local; method/configuration history, checkpoints and numerical evaluations remain.

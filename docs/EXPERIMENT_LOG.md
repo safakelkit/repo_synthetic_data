@@ -1,5 +1,28 @@
 # Experiment Log
 
+## 2026-11-24 — Documentation reconciliation and retired GenAI cleanup
+
+- Reconciled current Markdown status with the September/November conversation
+  records, current source manifests, accepted masks and finalized v4 pilot.
+  PROJECT_CONTEXT/TODO/README no longer describe segmentation/composition as
+  unexecuted. Traceability, paper outline, decisions and figure inventory now
+  distinguish the finalized assistant pilot from pending production/detector work.
+- At researcher request, deleted 12 PNGs (8 generated candidates and 4 synthetic
+  controls) from the retired standalone `sdxl_shape_guided_v1` and
+  `sdxl_shape_guided_pliers_v2` experiments: 9,445,457 bytes (9.01 MiB).
+  Their original manifests remain as historical metadata; referenced image
+  files in those manifests are intentionally absent after cleanup.
+- Path/size/SHA-256 deletion inventory:
+  `runs/maintenance/genai_cleanup_20261124.json`. It records the completed action
+  and exact matching before/after tree hashes for the entire current FB2048
+  pipeline, cut-paste dataset and evaluation artifacts. Training checkpoint
+  presence, size and modification timestamps were also unchanged.
+- Preserved all current FB2048 pools, masks, v3 parent files, v4 release/reviews,
+  code, configurations, logs, checkpoints and numerical/plot results. V3 is a
+  live repair/provenance dependency, so it is not an unused-image cleanup target.
+- Verified figure inventory: 11 `*_results_plots` folders with five PNG plots
+  each, plus `augmentation_matrix_summary.png`. No FB2048 detector plot exists.
+
 ## 2026-11-24 — FB2048 placement-v4 deterministic repair pilot
 
 - The placement-v3 GPU run completed 16/16 finals. Assistant review accepted

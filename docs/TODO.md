@@ -4,6 +4,14 @@ This file contains the active queue and milestone summary only. Run history is
 in `EXPERIMENT_LOG.md`; accepted methodology is in `DECISIONS.md`; exact paper
 values are in `METHODOLOGY_TRACEABILITY.md`.
 
+## Verified current checkpoint — 2026-11-24
+
+The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
+screening. This is not researcher production approval; production is locked,
+training is forbidden, and no FB2048 detector result exists. Historical entries
+below retain earlier milestones; current candidate counts are 64 backgrounds,
+164 foregrounds, 16 accepted pairs and 16 accepted masks.
+
 ## Active — SDXL full-synthetic foreground/background follow-up
 
 - [x] Preserve the executed SDXL matrix and prohibit target-test-driven
@@ -23,8 +31,10 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
   retry candidates; verify all 156 image hashes, dimensions and review rows.
   Shape-guided retries improved Scissors, Pliers, Saw and Battery; the
   deodorant body-spray prompt yielded two identifiable Aerosol candidates.
-- [ ] Researcher-review one valid foreground per class, including the five
-  difficult classes, before launching SAM3 segmentation.
+- [x] Complete source selection, SAM3 segmentation and assistant mask review:
+  16/16 accepted masks, including the repaired phone selection.
+- [ ] Obtain researcher production disposition after scalable policy/QC freeze;
+  distinguish it from the recorded assistant pilot decisions.
 - [x] Replace the production background prompt schedule with explicit support,
   layout, wear, occupancy, camera, and lighting axes; add a same-policy organic
   all-class retry before freezing production.
@@ -49,8 +59,10 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
   on researcher request; no candidate was manually accepted.
 - [ ] Decide whether filled-proxy controlled retry earns approval from its
   separate experimental pilot; do not use it in production before approval.
-- [ ] Compose and review the 16-image all-class pilot before changing the
-  production lock.
+- [x] Compose, assistant-review and finalize the 16-image v4 pilot; retain the
+  v3 parent and its hashes. Keep the production lock in place.
+- [ ] Generalize support/scale/camera rules beyond the 16 pilot rectangles, and
+  freeze when deterministic appearance matching replaces diffusion.
 - [ ] Freeze the v2 foreground and background prompt/control schedules before
   production; final pixels must not come from real object or background assets.
 - [ ] Generate at least 2,560 background candidates and accept exactly 2,048
@@ -59,8 +71,9 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
   surplus for Aerosol, and accept exactly 128 foregrounds per class.
 - [ ] Segment every accepted foreground, reject malformed/duplicate/wrong-class
   candidates, and retain the mask used to derive the final YOLO box.
-- [ ] Pair accepted backgrounds and foregrounds one-to-one, use support-aware
-  placement, and apply only localized diffusion harmonization.
+- [ ] Pair production sources one-to-one with support-aware placement and the
+  explicitly frozen appearance-matching policy. The v4 pilot bypasses diffusion
+  for four classes; do not silently treat it as an all-diffusion production run.
 - [ ] Verify 2,048 unique background layouts, 2,048 unique foreground instances,
   exact 128/class balance, labels, hashes, image integrity, and visual quality.
 - [ ] Release nested 512/1,024/1,536/2,048 manifests only after the frozen QC

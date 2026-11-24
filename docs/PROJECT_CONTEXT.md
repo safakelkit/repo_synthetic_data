@@ -11,7 +11,8 @@ Generators:
 1. context-constrained cut-paste;
 2. Stable Diffusion XL + Canny ControlNet full-scene generation;
 3. Qwen-Image + ControlNet full-scene generation;
-4. the planned SDXL foreground/background-separated full-synthetic follow-up.
+4. the SDXL foreground/background-separated follow-up (16-image pilot accepted
+   at assistant screening level; production and detector results pending).
 
 ## Data and taxonomy
 
@@ -43,9 +44,11 @@ once in `METHODOLOGY_TRACEABILITY.md`.
 
 ## Experiment matrix
 
-Every generator uses nested class-balanced budgets of 512, 1,024, 1,536, and
+The planned comparison uses nested class-balanced budgets of 512, 1,024, 1,536, and
 2,048 synthetic images: 32, 64, 96, and 128 primary targets per class. Together
-with E000 this gives 13 configurations per detector seed.
+with E000 this gives 13 planned core configurations per detector seed. Nine
+core runs and two clean-SDXL ablations are complete (11 seed-0 runs); Qwen and
+FB2048 detector results remain pending.
 
 | Prefix | Generator | Status |
 |---|---|---|
@@ -85,12 +88,14 @@ model feasibility is established, but its canonical work remains pending.
 
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
-2. Review the current 156-candidate FB2048 foreground pilot. Twenty synthetic
-   Canny retries improved the identity of Scissors, Pliers, Saw and 9V Battery;
-   controlled Aerosol failed, while the deodorant body-spray text retry yielded
-   two recognizable cans. None has been accepted for segmentation. After one
-   valid foreground per class passes researcher review, test segmentation,
-   16-image composition and local harmonization before any 2,048-image release.
+2. The current FB2048 pools contain 64 backgrounds and 164 foreground
+   candidates, with 16 accepted sources in each pool and 16 accepted masks.
+   `pilot/final_placement_v4/release_manifest.json` records `pilot_accepted`
+   after assistant screening of all 16 finals. Twelve finals are inherited
+   byte-identically from v3; Scissors, Shaver, Hammer and Saw use deterministic
+   color/shadow repair, with close framing for Shaver/Hammer. Production remains
+   locked and training forbidden. Next freeze a scalable placement/diversity/QC
+   policy; the pilot-specific rectangles/crops are not a 2,048-image policy.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 
@@ -107,3 +112,12 @@ model feasibility is established, but its canonical work remains pending.
   predeclared seeds.
 - Do not claim planned components as implemented without code and verified run
   evidence.
+
+## Local artifact status (verified 2026-11-24)
+
+The historical canonical SDXL image files were deleted in the earlier requested
+reset; its 11-run combined detector evidence is preserved in `runs/train/` and
+`runs/evaluation/`. The current FB2048 root, source candidates, masks, v3 parent,
+v4 release and review figures remain local. Retired standalone shape-guided
+preview images were cleaned on 2026-11-24; their manifests remain as historical
+metadata. See `RESULTS_SUMMARY.md` for the figure locations.
