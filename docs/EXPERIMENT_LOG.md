@@ -1,5 +1,34 @@
 # Experiment Log
 
+## 2026-11-25 — Freeze successful recipes before prompt-only background trials
+
+- User accepted replay-first, prompt-only development after successful examples
+  regressed in later pipelines. Extracted one original accepted reference per
+  scene (8 total), with both positive/negative text encoders, seed, guidance,
+  historical config/model/code hashes and original generation specification.
+- Historical config was recovered from git ee19b5e and its SHA-256 matched the
+  original manifest. All eight source PNG fingerprints reconstruct exactly from
+  the recorded recipe. Model configuration, 1024x1024 size and 30 steps match.
+  Historical GPU/CUDA/library versions are incomplete; identical pixels are not
+  assumed. Replay reports exact pixel equality and channel error for inspection.
+- Added isolated background_prompt_ablation_v1: eight replay jobs first; then
+  sixteen gated variants at the same seeds. Surface changes only the foreground
+  support sentence in prompt; surface_camera additionally replaces only the
+  short support/view sentence in prompt_2. All other wording, negatives, guidance,
+  model and generation settings stay unchanged. No ControlNet/refiner is added.
+- Compare stage requires all eight replay_review.csv rows accepted with current
+  source/output hashes and reproduction_valid=yes; automatic person flags block
+  acceptance. Runtime GPU/driver/CUDA/scheduler/dtype/software is recorded/frozen
+  across replay and comparison. Success of later variants requires visual review
+  under D039 and subsequent new-seed testing in a separate plan.
+- CPU preflight passed all 24 jobs without tokenizer truncation. All 66 tests
+  passed, including staged execution, failed replay/hash gates, runtime drift,
+  unchanged negatives/seeds and one-conditioning-field changes. Source guards
+  protect 374 files. No GPU generation launched; bank remains 94/75, masks 16.
+- Evidence: reviews/background_prompt_references_20261125.json and
+  reviews/background_prompt_preflight_20261125.json. Runtime entry point:
+  src/generation/pilot_fb2048_background_prompts.py. D040 records the protocol.
+
 ## 2026-11-25 — Review relaxed placement trial and repair counter scale
 
 - Researcher completed all 12 v1 composites. Frozen input/output hashes and all

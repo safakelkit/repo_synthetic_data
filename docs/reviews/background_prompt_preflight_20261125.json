@@ -1,0 +1,257 @@
+{
+  "date": "2026-11-25",
+  "status": "cpu_preflight_passed_gpu_not_launched",
+  "tests_passed": 66,
+  "protected_files": 374,
+  "plan_sha256": "44c02804d543021683ca4327148b9823c305f701dec634f66c6ecf0ff9f10de2",
+  "reference_recipe_sha256": "6e3c994075e7298b47bc80bec38ec1346e2804b12c636e9bd65e37d465e9834f",
+  "replay_jobs": 8,
+  "later_gated_variant_jobs": 16,
+  "source_backgrounds": 94,
+  "source_foregrounds": 75,
+  "token_limit": 77,
+  "token_counts": [
+    {
+      "candidate_id": "bg_prompt_00_replay",
+      "scene_name": "cell_desk_area",
+      "arm": "replay",
+      "seed": 74001,
+      "prompt_tokens": 71,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 63,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_00_surface",
+      "scene_name": "cell_desk_area",
+      "arm": "surface",
+      "seed": 74001,
+      "prompt_tokens": 68,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 63,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_00_surface_camera",
+      "scene_name": "cell_desk_area",
+      "arm": "surface_camera",
+      "seed": 74001,
+      "prompt_tokens": 68,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 67,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_01_replay",
+      "scene_name": "property_inspection_station",
+      "arm": "replay",
+      "seed": 74003,
+      "prompt_tokens": 67,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 65,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_01_surface",
+      "scene_name": "property_inspection_station",
+      "arm": "surface",
+      "seed": 74003,
+      "prompt_tokens": 70,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 65,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_01_surface_camera",
+      "scene_name": "property_inspection_station",
+      "arm": "surface_camera",
+      "seed": 74003,
+      "prompt_tokens": 70,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 69,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_02_replay",
+      "scene_name": "cell_sleeping_area",
+      "arm": "replay",
+      "seed": 74004,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 70,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_02_surface",
+      "scene_name": "cell_sleeping_area",
+      "arm": "surface",
+      "seed": 74004,
+      "prompt_tokens": 65,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 70,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_02_surface_camera",
+      "scene_name": "cell_sleeping_area",
+      "arm": "surface_camera",
+      "seed": 74004,
+      "prompt_tokens": 65,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 73,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_03_replay",
+      "scene_name": "correctional_workshop",
+      "arm": "replay",
+      "seed": 74011,
+      "prompt_tokens": 71,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 63,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_03_surface",
+      "scene_name": "correctional_workshop",
+      "arm": "surface",
+      "seed": 74011,
+      "prompt_tokens": 68,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 63,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_03_surface_camera",
+      "scene_name": "correctional_workshop",
+      "arm": "surface_camera",
+      "seed": 74011,
+      "prompt_tokens": 68,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 67,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_04_replay",
+      "scene_name": "cell_storage_area",
+      "arm": "replay",
+      "seed": 74012,
+      "prompt_tokens": 66,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 66,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_04_surface",
+      "scene_name": "cell_storage_area",
+      "arm": "surface",
+      "seed": 74012,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 66,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_04_surface_camera",
+      "scene_name": "cell_storage_area",
+      "arm": "surface_camera",
+      "seed": 74012,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 70,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_05_replay",
+      "scene_name": "communal_day_room",
+      "arm": "replay",
+      "seed": 74017,
+      "prompt_tokens": 72,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 63,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_05_surface",
+      "scene_name": "communal_day_room",
+      "arm": "surface",
+      "seed": 74017,
+      "prompt_tokens": 72,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 63,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_05_surface_camera",
+      "scene_name": "communal_day_room",
+      "arm": "surface_camera",
+      "seed": 74017,
+      "prompt_tokens": 72,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 67,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_06_replay",
+      "scene_name": "cell_wash_area",
+      "arm": "replay",
+      "seed": 74022,
+      "prompt_tokens": 72,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 65,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_06_surface",
+      "scene_name": "cell_wash_area",
+      "arm": "surface",
+      "seed": 74022,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 65,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_06_surface_camera",
+      "scene_name": "cell_wash_area",
+      "arm": "surface_camera",
+      "seed": 74022,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 69,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_07_replay",
+      "scene_name": "maintenance_service_area",
+      "arm": "replay",
+      "seed": 74027,
+      "prompt_tokens": 68,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 64,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_07_surface",
+      "scene_name": "maintenance_service_area",
+      "arm": "surface",
+      "seed": 74027,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 64,
+      "negative_prompt_2_tokens": 68
+    },
+    {
+      "candidate_id": "bg_prompt_07_surface_camera",
+      "scene_name": "maintenance_service_area",
+      "arm": "surface_camera",
+      "seed": 74027,
+      "prompt_tokens": 69,
+      "negative_prompt_tokens": 64,
+      "prompt_2_tokens": 68,
+      "negative_prompt_2_tokens": 68
+    }
+  ],
+  "training_use_forbidden": true,
+  "historical_environment_incomplete": true
+}

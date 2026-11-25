@@ -513,3 +513,21 @@ This file records decisions that Codex must preserve unless the researcher expli
   conditional pairing/inspection cases in
   `reviews/review_policy_reassessment_20261125.json`; they are not yet accepted
   training sources. Active counts remain 94 backgrounds / 75 foregrounds.
+
+
+## D040 - Replay accepted recipes before prompt-only source expansion
+
+- **Status:** User accepted, 2026-11-25.
+- **Decision:** Preserve successful source recipes and existing bank. Reproduce
+  eight accepted backgrounds first with their exact recorded text/seed/settings.
+  Investigate reproduction differences before treating changes as prompt effects.
+- **Prompt diagnostic:** Keep model/revision, steps, resolution, guidance, seed,
+  negatives and runtime fixed. Compare original text with a surface-sentence edit,
+  then add a short support/view edit in the second text encoder. Use separate
+  versioned output and record all arms, including failures. No new control method
+  in this experiment. Same-seed arms are correlated, not additional source count.
+- **Review boundary:** All reproductions need hash-bound reproduction approval
+  before variants run. Historical environment is incompletely recorded; pixel
+  equality is measured, not promised. Further stability testing uses new seeds
+  only after visual review, in another frozen plan. No target-test tuning or
+  automatic source registration; D039 governs object-specific visual review.

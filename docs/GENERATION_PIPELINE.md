@@ -758,3 +758,42 @@ inputs or outputs fail without overwrite. Use a separately frozen version for
 any later placement change. The paste arm is an internal diagnostic reference,
 not a new evaluation of the historical cut-paste training method. Historical
 source rejection counts and the closed Canny trial remain unchanged.
+
+
+## Replay-first prompt diagnostic (D040, current priority)
+
+The reference bundle `docs/reviews/background_prompt_references_20261125.json`
+contains eight original accepted source recipes, one per scene. Historical git
+config/model hashes and source PNG fingerprints match the recorded generation
+specification. Pinned SDXL base only, 1024x1024, 30 steps; no ControlNet/refiner.
+Historical hardware/library details are incomplete, so inspect reproducibility
+rather than assuming the same seed guarantees the same pixels.
+
+First run only the eight reference reproductions:
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/pilot_fb2048_background_prompts.py --stage plan && \
+../env_sam3/bin/python src/generation/pilot_fb2048_background_prompts.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/pilot_fb2048_background_prompts.py --stage replay --gpu 0
+```
+
+Choose an available physical GPU in CUDA_VISIBLE_DEVICES; logical --gpu stays 0.
+Output: `data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/`.
+`review_sheets/` compares originals and replays. `audit.json` reports exact pixel
+matches and channel errors; these are reproducibility measurements, not source
+quality decisions. Runtime environment and scheduler settings are recorded in
+`runtime.json` and frozen across stages. Reruns preserve outputs/manual reviews
+and recover missing sheets. Do not alter the frozen inputs for the next stage.
+
+After inspecting all eight reproductions, complete `replay_review.csv` with
+accepted/reproduction_valid=yes only where reproduction is verified, keeping
+source and replay hashes intact. Investigate differences before accepting them.
+Then --stage compare --gpu 0 generates the 16 matched-seed variants. That stage
+is blocked until all eight reproduction reviews pass, and any person flag blocks
+approval. Only the surface sentence in prompt changes for surface; surface_camera
+then changes only the short support/view sentence in prompt_2. Negative prompts,
+scene sentences, capture/light/material wording, CFG, seeds and model stay fixed.
+All arms require v2 visual review; source counting and registration are separate.
+Do not expand to new seeds until reviewed prompts are frozen in a separate plan.

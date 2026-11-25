@@ -14,6 +14,19 @@ below retain earlier milestones. Active registered sources: 94 backgrounds,
 There are no pending source-quality decisions. New-batch selection and final
 placement approval remain separate gates.
 
+## Current priority — replay-first prompt development (D040)
+
+- [x] Recover eight original accepted reference recipes and validate historical
+  config hashes plus source PNG generation fingerprints.
+- [x] Freeze isolated 8-replay + 16-variant plan; pass token/source preflight and
+  all 66 tests. Preserve existing generation pipelines and source banks.
+- [ ] Researcher: run prompt pilot --stage replay (8 GPU images).
+- [ ] Inspect original/replay sheets and exact-pixel/error reports; investigate
+  discrepancies and record hash-bound reproduction decisions before comparisons.
+- [ ] Run gated surface / surface_camera variants at matched seeds (16 images).
+- [ ] Review scene, object-specific support and extra-target status under v2;
+  freeze selected prompts for new-seed stability tests before pool expansion.
+
 ## Completed diagnostic / next joint placement check
 
 - [x] Record D037: retain earlier qualified backgrounds and combine eligible

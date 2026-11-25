@@ -1,0 +1,56 @@
+format_version: 1
+experiment_id: background_prompt_ablation_v1
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+source_inventory: docs/reviews/active_source_inventory_20261125.json
+reference_recipes: docs/reviews/background_prompt_references_20261125.json
+output_root: data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1
+policy_id: fb2048_review_policy_v2
+training_use_forbidden: true
+scenes:
+  cell_desk_area:
+    reference_id: bg_c00_0001
+    surface_sentence: An empty writing desk sits close to the camera, with its horizontal
+      top and front edge visible.
+    camera_sentence: Visible worktop, elevated view.
+  property_inspection_station:
+    reference_id: bg_c00_0003
+    surface_sentence: An empty sorting counter sits close to the camera, with a clear
+      horizontal top and visible front edge.
+    camera_sentence: Visible worktop, elevated view.
+  cell_sleeping_area:
+    reference_id: bg_c01_0000
+    surface_sentence: A clear section of the mattress is visible beside the pillow,
+      with unobstructed bedding.
+    camera_sentence: Visible mattress, downward view.
+  correctional_workshop:
+    reference_id: bg_c02_0003
+    surface_sentence: An empty level workbench fills the near foreground; the wall
+      pegboard has no hanging tools.
+    camera_sentence: Visible worktop, elevated view.
+  cell_storage_area:
+    reference_id: bg_c03_0000
+    surface_sentence: An empty sorting counter stands in front of the lockers, its
+      horizontal top and front edge visible.
+    camera_sentence: Visible worktop, elevated view.
+  communal_day_room:
+    reference_id: bg_c04_0001
+    surface_sentence: An empty communal table fills the near foreground, with chairs
+      behind rather than across its visible top.
+    camera_sentence: Visible worktop, elevated view.
+  cell_wash_area:
+    reference_id: bg_c05_0002
+    surface_sentence: A dry side ledge sits beside the basin, visibly separate from
+      the sink bowl and taps.
+    camera_sentence: Visible worktop, elevated view.
+  maintenance_service_area:
+    reference_id: bg_c06_0003
+    surface_sentence: An empty service workbench sits below the pipes, with its horizontal
+      top and front edge clearly visible.
+    camera_sentence: Visible worktop, elevated view.
+review_protocol:
+  replay_before_variants: true
+  reference_seed_reuse_intentional: true
+  negative_prompts_unchanged: true
+  main_settings_unchanged: true
+  source_registration_automatic: false
+  robustness_new_seeds_requires_separate_plan: true

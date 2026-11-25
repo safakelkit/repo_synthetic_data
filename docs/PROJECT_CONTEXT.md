@@ -172,3 +172,21 @@ source registration: active counts still 94 / 75 / 16 masks. Next focus is sourc
 bank completion, compatible pairing bookkeeping and additional foreground masks,
 not a broad composition run. Both arms of one pair share sources and do not add
 to source diversity. Do not rerun v1 to fix scale; original outputs are evidence.
+
+
+### Current priority: replay-first prompt development (D040, 2026-11-25)
+
+User explicitly accepted preserving successful settings and changing only prompts.
+Prepared `pilot_fb2048_background_prompts.py` and
+`fb2048_background_prompt_ablation_v1.yaml`. First run only --stage replay: 8
+original accepted recipes, exact historical seeds/text/CFG, same pinned SDXL base,
+30 steps and 1024 square. Config/model hashes and PNG fingerprints reconstruct.
+No GPU run yet. All 66 tests and CPU preflight passed. Historical runtime details
+are incomplete, so record pixel comparisons and inspect before prompt changes.
+Output: `data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/`.
+`replay_review.csv` hash-bound approvals are required before --stage compare.
+Later 16 variants change only the primary surface sentence and then the secondary
+support/view sentence; negatives/settings fixed, runtime frozen. Preserve 94/75
+sources and 16 masks. Correlated replay/variant jobs do not add source diversity.
+Further expansion waits for visual comparison and new-seed testing. Relevant
+paper preparation files remain unrelated user changes and must be preserved.
