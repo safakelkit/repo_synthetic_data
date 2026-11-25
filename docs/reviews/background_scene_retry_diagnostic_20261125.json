@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-25",
+  "reviewer": "assistant",
+  "status": "diagnostic_failed_do_not_continue_remaining_94_v2_candidates",
+  "generated": 8,
+  "accepted": 0,
+  "rejected": 8,
+  "pending": 0,
+  "method": "All 8 scene sheets inspected; native-resolution inspection of storage, desk, workshop and utility scenes. Automated image provenance, person screening and dHash audit checked separately.",
+  "decisions": [
+    {
+      "candidate_id": "bg_completion_v2_c00_cell_sleeping_area_00",
+      "decision": "rejected",
+      "failed_check": "support_valid",
+      "reason": "bed_and_bunks_only_no_clear_tabletop"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c00_cell_storage_area_00",
+      "decision": "rejected",
+      "failed_check": "support_valid",
+      "reason": "locker_aisle_floor_only_no_worktop"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c01_cell_desk_area_00",
+      "decision": "rejected",
+      "failed_check": "support_valid",
+      "reason": "small_distant_desk_top_too_shallow_for_current_support_gate"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c02_cell_wash_area_00",
+      "decision": "rejected",
+      "failed_check": "support_valid",
+      "reason": "washbasin_and_thin_fittings_no_clear_dry_support"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c03_correctional_workshop_00",
+      "decision": "rejected",
+      "failed_check": "target_free",
+      "reason": "visible_scissors_and_hammer_like_tools_on_workshop_wall"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c03_maintenance_service_area_00",
+      "decision": "rejected",
+      "failed_check": "target_free",
+      "reason": "bottle_like_objects_by_sink_target_free_not_certified"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c04_communal_day_room_00",
+      "decision": "rejected",
+      "failed_check": "support_valid",
+      "reason": "chairs_and_floor_only_no_tabletop"
+    },
+    {
+      "candidate_id": "bg_completion_v2_c08_property_inspection_station_00",
+      "decision": "rejected",
+      "failed_check": "support_valid",
+      "reason": "storage_cupboards_and_floor_no_inspection_counter"
+    }
+  ],
+  "findings": [
+    "Scene cues improved over v1, but foreground support disappeared or became too shallow.",
+    "Workshop contains visible target-class tools. Utility room contains uncertain bottle-like objects; automatic person screening does not certify target-free backgrounds."
+  ],
+  "combined_pool_counts": {
+    "total": 212,
+    "accepted": 82,
+    "rejected": 130,
+    "pending": 0
+  },
+  "eligible_quota_slots": 77,
+  "remaining_slots": 51,
+  "production_locked": true,
+  "training_use_forbidden": true,
+  "protected_sources_unchanged": true,
+  "next_step": "Prioritize non-destructive crop/reframing feasibility on existing candidates and measured support layout before another GPU batch; freeze and verify joint scene/support/target-free criteria. Do not continue a failed text-only schedule unchanged.",
+  "reframe_feasibility_probe": {
+    "candidate_id": "bg_completion_v2_c01_cell_desk_area_00",
+    "square_crop_xyxy": [
+      280,
+      380,
+      730,
+      830
+    ],
+    "support_xyxy": [
+      0.32,
+      0.38,
+      0.63,
+      0.414
+    ],
+    "status": "visually_verified_analysis_preview_only_not_accepted_or_counted",
+    "preview": "data/synthetic/sdxl_fb2048_v2/background_completion_v2/review_sheets/diagnostic_review/desk_reframe_feasibility.jpg",
+    "limitation": "Review overlay and resized detail; final framing, readability and object scale still need validation."
+  }
+}

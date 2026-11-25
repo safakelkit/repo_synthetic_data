@@ -10,15 +10,15 @@ and has no detector result until generation, QC, release, and training finish.
 assistant-reviewed pilot: 16 images, 16 accepted review rows and a
 `release_manifest.json` with `status: pilot_accepted` and
 `training_use_forbidden: true`. Production remains locked. Source pools contain
-192 original background candidates plus 12 completion candidates, 164 foreground
+192 original background candidates plus 20 completion candidates, 164 foreground
 candidates and 16 accepted masks.
 The v4 repair copies 12 finals from v3 and rebuilds four deterministically;
 the v3 parent and source pools are required provenance, not cleanup targets.
 Next freeze a scalable geometry/diversity/QC policy before production. The
 128-background extension completed; it is source-pool expansion, not a 128-image
 final release. The original 192-image pool remains at 80 accepted / 112 rejected.
-The first 12 completion candidates add 2 accepts and 10 rejects: 204 total,
-82 accepted / 122 rejected / none pending. All 152 former pending rows have recorded decisions
+The first 12 v1 completion candidates add 2 accepts and 10 rejects; the v2
+diagnostic adds 8 rejects: 212 total, 82 accepted / 130 rejected / none pending. All 152 former pending rows have recorded decisions
 and accepted new rows have verified support rectangles. Under the 2-per-class-scene
 allocation, 77 slots meet the current support gate and 51 slots
 need replacement or further support review. The preserved pilot Saw support
@@ -530,3 +530,28 @@ for both correct assigned-scene cues and sufficient unoccluded dry support befor
 continuing. No v2 image or new foreground has been generated in this session.
 Production stays locked. Hard process termination can leave a stage lock; verify
 that its process is no longer active before removing such a lock to restart.
+
+## V2 diagnostic outcome — 2026-11-25
+
+The researcher completed the 8-scene v2 diagnostic. Assistant review accepted
+0 and rejected 8: six lack a verified usable support in the original framing
+(beds only, floor-only locker/inspection areas, a distant shallow desk, basins,
+or seating only); the workshop contains visible target-class tools and the
+utility image contains uncertain bottle-like objects. Scene cues improved, but
+joint scene/support/target-free acceptance failed. Do not continue its remaining
+94 jobs unchanged. The v2 command above is historical, not the active next run.
+
+All generated images and original/v1 protected inputs remain preserved. Only v2
+pending review rows were completed. Current totals are 212 candidates, 82 accepted,
+130 rejected, zero pending; quota readiness remains 77/128 (51 slots missing).
+Evidence: `docs/reviews/background_scene_retry_diagnostic_20261125.json` and
+v2 `review_sheets/diagnostic_review/`.
+
+A square crop of the distant desk was inspected as a CPU feasibility probe:
+source box `[280,380,730,830]`, proposed normalized support
+`[0.32,0.38,0.63,0.414]`. Its review-overlay JPEG is an analysis preview only;
+it is neither an accepted background nor a training image and does not change
+quota counts. Prioritize such measured non-destructive source reframing before
+another broad text-only batch; validate framing, retained context, readability
+and object scale before accepting derived assets. Foreground generation remains
+behind background acceptance and existing-object selection.

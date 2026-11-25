@@ -20,16 +20,17 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
   does not resolve the hard-domain collapse for Matches, Pliers, Shaver, and
   Battery. Qwen remains pending.
 - The SDXL-FB2048 follow-up has an assistant-reviewed, finalized 16-image
-  `final_placement_v4` pilot. Current pools contain 204 backgrounds across the
+  `final_placement_v4` pilot. Current pools contain 212 backgrounds across the
   original and completion pools, plus 164 foreground candidates; 82 backgrounds, 16
   foregrounds and 16 masks are accepted. Background screening is complete
-  (122 rejected, none pending). The 128-image allocation has 77 eligible
+  (130 rejected, none pending). The 128-image allocation has 77 eligible
   class-scene slots and 51 shortages. One preserved pilot support box needs re-review before general composition.
   Twelve final images are unchanged from v3; four use deterministic geometry
   repair. Production remains locked and no FB2048 detector has been trained.
   The first 12 completion candidates yielded 2 accepts; the table-first
-  diagnostic failed scene fidelity. A separate scene-first 8-image diagnostic
-  is prepared; do not continue the remaining 94 v1 candidates unchanged.
+  diagnostic failed scene fidelity. The v2 scene-first diagnostic produced
+  8 rejects (support/target contamination). Both unfinished schedules are
+  stopped after diagnosis; prioritize existing-source reframing/support review.
   Next freeze a scalable placement/diversity/QC policy before production.
 - The revised FB2048 workflow gates background generation on reviewed
   foreground masks, checks background schedule diversity, and preserves a clean

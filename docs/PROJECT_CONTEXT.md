@@ -88,10 +88,10 @@ model feasibility is established, but its canonical work remains pending.
 
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
-2. The current FB2048 pools contain 204 backgrounds (192 original + 12 v1
-   completion) and 164 foreground candidates, with 82 accepted backgrounds,
+2. The current FB2048 pools contain 212 backgrounds (192 original + 12 v1
+   completion + 8 v2) and 164 foreground candidates, with 82 accepted backgrounds,
    16 accepted foregrounds and 16 accepted masks. Background decisions are
-   complete: 122 rejected, none pending. For the 128-image plan, 77 class-scene
+   complete: 130 rejected, none pending. For the 128-image plan, 77 class-scene
    slots pass the current support gate; 51 slots need replacement or further
    support review. The preserved Saw background `bg_c08_0001` has a legacy support box below the
    generic composer minimum; the v4 custom placement remains unchanged.
@@ -105,7 +105,11 @@ model feasibility is established, but its canonical work remains pending.
    10 rejected. Table-first prompts lost scene identity, so the remaining 94
    v1 candidates must not be continued unchanged. The separate v2 scene-first
    plan accounts for those 2 accepts: 102 candidates target 51 open slots,
-   starting with 8 candidates covering every scene family. No v2 image has run.
+   starting with 8 candidates covering every scene family. Those 8 are now
+   reviewed: 0 accepted / 8 rejected; support is missing/thin or target objects
+   contaminate the scene. Do not continue the remaining 94 v2 jobs unchanged.
+   A desk-crop feasibility preview is promising but not an accepted source;
+   prioritize measured non-destructive framing/support rescue before another batch.
    After background acceptance, select 8 distinct valid foregrounds/class from
    the 164 existing candidates before generating measured object shortages.
 3. Complete the planned Qwen baseline under the same detector protocol.

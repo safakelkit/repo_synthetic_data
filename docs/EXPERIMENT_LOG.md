@@ -1,5 +1,29 @@
 # Experiment Log
 
+## 2026-11-25 — V2 eight-scene diagnostic completed and reviewed
+
+- Researcher generated all 8 diagnostic candidates. Audit verified original/v1
+  protected hashes, v2 image provenance, frozen plan metadata and review IDs.
+  Automatic person screen reported no detections; no dHash <=4 candidate
+  collision was reported. Those are screening results, not visual acceptance.
+- Assistant reviewed all 8 scene sheets and native-resolution storage, desk,
+  workshop and utility images. Accepted 0, rejected 8: 6 lack a usable verified
+  dry support in the original framing; workshop has visible scissors/hammer-like
+  targets; utility room bottle-like objects prevent target-free certification.
+- Scene cues improved over v1, but foreground support was omitted or too shallow.
+  Do not continue the remaining 94 v2 jobs unchanged. All originals and generated
+  images remain preserved; only the 8 pending v2 review rows were completed.
+- Combined pools: 212 backgrounds, 82 accepted / 130 rejected / 0 pending.
+  Quota readiness remains 77/128; 51 slots still need support/source resolution.
+- A non-destructive square-crop feasibility preview of the distant desk shows a
+  potentially usable support without GPU generation. It is an analysis image
+  with an overlay, not an accepted dataset asset; no quota credit was assigned.
+  Next prioritize measured crop/reframing rescue and joint scene/support checks.
+- Evidence: `docs/reviews/background_scene_retry_diagnostic_20261125.json` and
+  v2 `review_sheets/diagnostic_review/`. No pipeline code, frozen generation plan,
+  existing accepted review, v4 release or detector result was changed. No new
+  GPU process was launched by the assistant; production remains locked.
+
 ## 2026-11-25 — Review table-first diagnostic and prepare scene-first correction
 
 - Researcher generated the first 12 v1 completion candidates. Image provenance,

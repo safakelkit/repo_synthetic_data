@@ -9,8 +9,8 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
 training is forbidden, and no FB2048 detector result exists. Historical entries
-below retain earlier milestones; current candidate counts are 204 backgrounds
-(192 original + 12 completion), 164 foregrounds, 82 accepted backgrounds,
+below retain earlier milestones; current candidate counts are 212 backgrounds
+(192 original + 12 v1 completion + 8 v2), 164 foregrounds, 82 accepted backgrounds,
 16 accepted foregrounds and 16 accepted masks. No background decisions remain pending.
 
 ## Active — 128-image diversity pilot preparation
@@ -31,8 +31,12 @@ below retain earlier milestones; current candidate counts are 204 backgrounds
   the remaining 94 v1 candidates with the same prompts.
 - [x] Prepare separate v2 scene-first retries accounting for the 2 v1 accepts:
   102 candidates for 51 remaining slots; first 8 cover all scene families.
-- [ ] Run and review the first 8 v2 candidates before continuing that batch.
-  GPU execution remains unavailable here. See `GENERATION_PIPELINE.md`.
+- [x] Review the first 8 v2 candidates: 0 accepted / 8 rejected (6 insufficient
+  supports, 2 target-free failures/uncertainty). Preserve outputs; do not run
+  the remaining 94 v2 candidates with unchanged conditioning.
+- [ ] Review crop/reframing feasibility on existing support rejects before
+  another generation batch. One desk-crop analysis preview is promising, but
+  remains unaccepted and uncounted; validate source fidelity and object scale.
 - [ ] Complete the 128-background class-scene allocation: 77 eligible slots,
   51 shortages. Review/re-mark the legacy Saw support
   `bg_c08_0001` (too thin for generic composition), or replace it. Conservative

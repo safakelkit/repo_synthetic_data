@@ -350,9 +350,9 @@ Pilot and source-pool evidence, updated 2026-11-25:
 
 | Item | Value / boundary |
 |---|---|
-| Current source pools | 204 backgrounds across original + v1 completion (82 accepted / 122 rejected / 0 pending); 164 foregrounds (16 accepted) |
+| Current source pools | 212 backgrounds across original + v1/v2 completion (82 accepted / 130 rejected / 0 pending); 164 foregrounds (16 accepted) |
 | 128-image background readiness | 77/128 class-scene slots; 51 shortages; includes exclusion of legacy thin Saw support |
-| Review evidence | `docs/reviews/background_review_20261124.json` and `docs/reviews/background_completion_diagnostic_20261125.json`; original and 12 new reviews complete |
+| Review evidence | `docs/reviews/background_review_20261124.json` plus v1/v2 diagnostic reports; all 212 source reviews complete |
 | Segmentation | 16 accepted masks, current source alignment verified |
 | Final pilot | 16 images at 1024x1024, one per class; assistant review accepted |
 | Repair | 12 finals copied from v3; 4 deterministic color/shadow repairs |
