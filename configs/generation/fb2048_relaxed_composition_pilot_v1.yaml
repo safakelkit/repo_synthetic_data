@@ -1,0 +1,131 @@
+experiment_id: fb2048_relaxed_composition_pilot_v1
+policy_id: fb2048_review_policy_v2
+training_use_forbidden: true
+output_root: data/synthetic/sdxl_fb2048_v2/relaxed_composition_pilot_v1
+description: Six object-specific pairings, each paste versus mild color/shadow. Diagnostic
+  only; no source admission or automatic final acceptance.
+guards:
+  configs/generation/sdxl_fb2048_v2.yaml: ac6652a9a14c2855f2a1de3fd32f5d81c2bb2150cb46e2e1296ce2b747b7cbbf
+  configs/generation/fb2048_review_policy_v2.yaml: 5a8849b0431eeafbf72d6adb994ec5decba046bd6224e9e929b6fbe636d48b98
+  docs/reviews/review_policy_reassessment_20261125.json: 99417d44c91a25086eb7d8a8cbf95cd648412e9c27d4cf3275f7aae3e69153b8
+  src/generation/run_sdxl_fb2048_pipeline.py: cc933cddbfdd686077d692119cd8ac9af0368545995e03ce8ebd14f05c87b2d9
+  data/synthetic/sdxl_fb2048_v2/pilot/segmented_foregrounds/manifest.json: 873ac1dbdbbae4aee3cbbd20998721116eae13ebc19616ae66a8b23f4568ebe3
+  data/synthetic/sdxl_fb2048_v2/pilot/segmented_foregrounds/review.csv: e444a53628b1d1e66d70c9c4edd803640fa20fd7a6f9b59b62b6b87f940df622
+  data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/manifest.json: 8633ca3205a8e21be7671c40bbc2cc47b0178059594842633eebcbe9053b87df
+  data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review.csv: 1b15a8507c528bd3e6c988de22c6ada50fb1c805be23dfa34b9b0bf988a352c7
+backgrounds:
+- candidate_id: bg_layout_00_c00_uncontrolled
+  image_path: data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/images/bg_layout_00_c00_uncontrolled.png
+  sha256: 5b140c602d62ddd831cd5219e40c40b7eaf7bbbf8e7616a871055939d089a4bc
+  extra_targets_status: none
+- candidate_id: bg_layout_06_c08_uncontrolled
+  image_path: data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/images/bg_layout_06_c08_uncontrolled.png
+  sha256: 1bea22b9db53b93012f4cc8200adc46b747660818c4fd6b12accf844c93e4ae5
+  extra_targets_status: none
+- candidate_id: bg_layout_07_c03_uncontrolled
+  image_path: data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/images/bg_layout_07_c03_uncontrolled.png
+  sha256: 008976c678d0b276a3a3e18afa100851dea0905375166cde67f2f9b1158b6e7c
+  extra_targets_status: uncertain
+placements:
+- pair_id: bed_phone
+  class_id: 14
+  background_id: bg_layout_00_c00_uncontrolled
+  foreground_id: fg_c14_0069
+  support_xyxy:
+  - 0.2
+  - 0.815
+  - 0.58
+  - 0.91
+  mode: flat
+  width_fraction: 0.5
+  height_fraction: 0.08
+  rotation: 0
+  projection: 1
+  minimum_bbox_px:
+  - 20
+  - 30
+- pair_id: bed_matches
+  class_id: 1
+  background_id: bg_layout_00_c00_uncontrolled
+  foreground_id: fg_c01_0092
+  support_xyxy:
+  - 0.2
+  - 0.815
+  - 0.58
+  - 0.91
+  mode: flat
+  width_fraction: 0.38
+  height_fraction: 0.08
+  rotation: 0
+  projection: 1
+  minimum_bbox_px:
+  - 20
+  - 30
+- pair_id: inspection_lighter
+  class_id: 0
+  background_id: bg_layout_06_c08_uncontrolled
+  foreground_id: fg_c00_0098
+  support_xyxy:
+  - 0.76
+  - 0.552
+  - 0.85
+  - 0.565
+  mode: upright
+  width_fraction: 0.42
+  height_fraction: 0.065
+  rotation: 0
+  projection: 1
+  minimum_bbox_px:
+  - 20
+  - 30
+- pair_id: inspection_battery
+  class_id: 12
+  background_id: bg_layout_06_c08_uncontrolled
+  foreground_id: fg_c12_control_0008
+  support_xyxy:
+  - 0.76
+  - 0.552
+  - 0.85
+  - 0.565
+  mode: upright
+  width_fraction: 0.37
+  height_fraction: 0.05
+  rotation: 0
+  projection: 1
+  minimum_bbox_px:
+  - 20
+  - 30
+- pair_id: utility_lighter
+  class_id: 0
+  background_id: bg_layout_07_c03_uncontrolled
+  foreground_id: fg_c00_0098
+  support_xyxy:
+  - 0.65
+  - 0.502
+  - 0.75
+  - 0.514
+  mode: upright
+  width_fraction: 0.4
+  height_fraction: 0.065
+  rotation: 0
+  projection: 1
+  minimum_bbox_px:
+  - 20
+  - 30
+- pair_id: utility_battery
+  class_id: 12
+  background_id: bg_layout_07_c03_uncontrolled
+  foreground_id: fg_c12_control_0008
+  support_xyxy:
+  - 0.65
+  - 0.502
+  - 0.75
+  - 0.514
+  mode: upright
+  width_fraction: 0.36
+  height_fraction: 0.05
+  rotation: 0
+  projection: 1
+  minimum_bbox_px:
+  - 20
+  - 30

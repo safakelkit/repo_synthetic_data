@@ -726,3 +726,35 @@ active source counts remain 94/75. Review under v2 does not alter the original
 matched-trial 4/8 vs 1/8 counts or make the failed controlled setting successful.
 The next step is actual object-specific composition, not another broad generation
 batch or a retrospective threshold change. Record policy IDs with future reviews.
+
+
+## Object-specific review v2: isolated composition trial (2026-11-25)
+
+Run six predefined pairings on three retained conditional backgrounds, two arms
+per pairing: paste and mild color/contact-shadow. Bed-top uses phone/matches;
+inspection and utility counters use lighter/battery. This uses existing SAM3
+RGBA cutouts and backgrounds on CPU. It generates no new source images, applies
+no degradation and does not change the accepted v4 pilot or active source bank.
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/pilot_fb2048_relaxed_compositions.py --preflight-only && \
+../env_sam3/bin/python src/generation/pilot_fb2048_relaxed_compositions.py
+```
+
+Plan: `configs/generation/fb2048_relaxed_composition_pilot_v1.yaml`.
+Output: `data/synthetic/sdxl_fb2048_v2/relaxed_composition_pilot_v1/`.
+`review_sheets/` contains six source/paste/mild comparison sheets and native
+object/contact crops. `review.csv` starts pending; `labels_primary_only/`
+contains provisional labels derived from visible object masks. All outputs are
+training-forbidden. Utility-room small vessels still require native inspection
+and potentially extra labels. Do not interpret source pairing or successful
+preflight as final visual acceptance. All scenes require full-scene review under
+v2, including recognizable object, contact/scale and complete target annotation.
+
+The runner freezes source/mask/config/core hashes and publishes a complete
+isolated directory. Repeating the command verifies completed artifacts; changed
+inputs or outputs fail without overwrite. Use a separately frozen version for
+any later placement change. The paste arm is an internal diagnostic reference,
+not a new evaluation of the historical cut-paste training method. Historical
+source rejection counts and the closed Canny trial remain unchanged.

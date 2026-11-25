@@ -145,3 +145,15 @@ Cut-paste images/labels, the 527 eligible background pool and 2,750 object asset
 are unchanged. Its 2,048-image release used 497 backgrounds and 1,744 object assets.
 See `reviews/artifact_cleanup_20261125.json` for exact deletions and
 `reviews/active_source_inventory_20261125.json` for current source counts.
+
+
+### Pending researcher command: relaxed composition diagnostic (2026-11-25)
+
+`src/generation/pilot_fb2048_relaxed_compositions.py --preflight-only`, then the
+same script without the flag. CPU only: six object-specific pairings / 12 paste
+and mild color-shadow composites, existing conditional sources and accepted
+cutouts. Config: `configs/generation/fb2048_relaxed_composition_pilot_v1.yaml`.
+Output is isolated at `data/synthetic/sdxl_fb2048_v2/relaxed_composition_pilot_v1/`;
+canonical rendering has not yet been run. Review six sheets after researcher run.
+All labels are primary-only and pending full-scene review; utility vessels are
+still uncertain. No new source admission; 94 backgrounds / 75 foregrounds remain.

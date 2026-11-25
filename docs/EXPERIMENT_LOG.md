@@ -1,5 +1,26 @@
 # Experiment Log
 
+## 2026-11-25 — Prepare isolated object-specific composition diagnostic
+
+- Prepared six pairings on the three conditional v2 sources: bed-top phone and
+  matches; small upright lighter and battery on inspection/utility counters.
+  Each pairing has paste and mild color/contact-shadow arms: 12 images total.
+- Reuses accepted SAM3 cutouts and existing backgrounds; CPU only, no diffusion,
+  new source generation, corruption, source registration or detector training.
+  Scale/pose are fixed before rendering. Aspect ratio is retained (projection 1).
+- Dedicated output, frozen source/config/core hashes, visible-alpha-derived labels,
+  paired review sheets and atomic publication protect earlier work. Reruns verify
+  existing artifacts; changed sources/outputs stop rather than overwrite.
+- Utility-room vessels remain uncertain. All labels are explicitly primary-only
+  and all outputs remain forbidden for training until full-scene visual review.
+- All 60 tests passed, including narrow upright support, identical paired masks,
+  class lineage, source tampering, mask-derived labels, safe rerun and failed-write
+  cleanup. `git diff --check` passed.
+- CPU preflight and temporary in-memory layout inspection passed; the canonical
+  12-image output has not been published. Researcher will run the command below
+  in GENERATION_PIPELINE.md. Active source counts remain 94 backgrounds / 75
+  quality-screened foregrounds; prior closed diagnostic results are unchanged.
+
 ## 2026-11-25 — User-directed relaxation of perfection-driven source screening
 
 - User requested more tolerant review, noting that accepted cut-paste examples

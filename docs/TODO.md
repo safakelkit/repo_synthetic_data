@@ -36,6 +36,9 @@ placement approval remain separate gates.
   preserve original diagnostic results and source counts.
 - [x] Reclassify bed-top / discussion D / discussion E as conditional trials in a
   separate review record; no automatic bank acceptance or deletion.
+- [x] Prepare isolated 6-pair / 12-image CPU diagnostic with paste versus mild
+  color/shadow, source guards, primary-only labels and review sheets.
+- [ ] Researcher: run `pilot_fb2048_relaxed_compositions.py`, then review all pairs.
 - [ ] Trial a suitable lying object on the bed and a small object on D's counter;
   inspect E's small vessels before deciding target-free status or extra labels.
 - [ ] Record actual target visibility/labels and the severity of imperfections;
