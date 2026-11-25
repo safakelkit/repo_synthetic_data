@@ -1,5 +1,39 @@
 # Experiment Log
 
+## 2026-11-25 — Review matched layout pilot and register independent source passes
+
+- Researcher generated all 16 off/on candidates. Image fingerprints, frozen
+  source guards, automatic person metadata and near-duplicate audit passed.
+  No person detection or dHash <=4 collision was reported; these are screens,
+  not visual acceptance. No assistant GPU generation was launched.
+- Reviewed all pairs plus native candidate images, support crops for every
+  accept and a magnified utility-container crop. Uncontrolled accepted 4/8;
+  Canny accepted 1/8. The proposed surfaces were not copied as observed boxes.
+  Controlled images frequently show panels/trays/shelving and lose some scene
+  cues. One seed per scene limits interpretation; no statistical or detector
+  effectiveness claim follows. Controlled pass-count, gain and mandatory-scene
+  expansion requirements failed.
+- Five source-quality passes yield four independent selected pairs: storage
+  controlled (larger observed support than its passing baseline), workshop/desk/
+  common-room uncontrolled. No target-test metric guided selection. Registered
+  only these 4 in source_manifest/source_review; preserve 16 trial images as
+  paired comparison evidence and avoid double-counting the valid storage pair.
+- Active bank: 94 backgrounds, 75 foregrounds, 16 masks. Existing 90 backgrounds,
+  foregrounds and accepted pilot provenance unchanged. Quota readiness 86/128,
+  42 open slots. No new final composite, mask, training run or release occurred.
+- Added registered-pool lineage/hash/duplicate audit and dynamic pool reading.
+  Closed the completed diagnostic: its audit verifies frozen candidate artifacts
+  and launch-time counts; future generation requires a new version/output/seed.
+  The original launch inventory remains archived. Prior source hashes verified
+  unchanged after registration; inventory/code updates are deliberate.
+- Evidence: `reviews/background_layout_review_20261125.json`, current active
+  inventory, experiment selection/closed artifacts, and
+  `paper/BACKGROUND_LAYOUT_DIAGNOSTIC_20261125.md`. Keep this failed condition
+  and all denominators in the development record. Next real-placement check on
+  the four new sources precedes any larger reference-path batch.
+- All 48 tests passed; registered source lineage, duplicates, quota counts and
+  existing mask alignment independently audited. Production remains locked.
+
 ## 2026-11-25 — Record retained-source policy and prepare paired layout diagnostic
 
 - User explicitly requested paper documentation of retaining earlier qualified

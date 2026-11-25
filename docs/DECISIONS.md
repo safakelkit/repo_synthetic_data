@@ -463,3 +463,26 @@ This file records decisions that Codex must preserve unless the researcher expli
   guarantees. No GPU outputs or detector results exist for this diagnostic yet.
 - **Manuscript note:** `paper/source_pool_policy.tex` and
   `paper/SOURCE_POOL_POLICY.md`; inserted into the draft's ongoing-work section.
+
+## D038 - Close the failed Canny expansion condition and retain qualified sources
+
+- **Status:** Assistant review and source registration completed, 2026-11-25.
+- **Observed diagnostic:** 16 candidates; joint passes 4/8 uncontrolled and 1/8
+  Canny. The controlled pass-count, gain and mandatory-scene requirements failed.
+  Do not scale this configuration. One seed per scene is insufficient for a
+  statistical ranking or production-reliability claim.
+- **Selection:** Five source-quality passes produce four independent selected
+  sources, one per matched pair. Storage uses the larger verified controlled
+  support; workshop/desk/common-room use uncontrolled sources. Retain both-arm
+  evidence and all acceptance denominators. No target-test metric chose sources.
+- **Active bank:** 94 backgrounds / 75 foregrounds / 16 accepted masks; 86/128
+  background quota slots eligible, 42 missing. All previous sources and the
+  accepted 16-image v4 pilot are unchanged; no final release is expanded.
+- **Maintenance:** Registered-pool auditing rejects duplicate IDs, same-parent
+  variants, both pair members and perceptual duplicates. Closed-experiment audit
+  checks frozen trial artifacts and labels its source counts as launch-time.
+  Future plans read registered pools; completed output cannot resume generation.
+- **Next check:** Actual object scale, contact and perspective on the four
+  selected sources before any larger reference-path generation batch.
+- **Evidence:** `reviews/background_layout_review_20261125.json`, active source
+  inventory and `paper/BACKGROUND_LAYOUT_DIAGNOSTIC_20261125.md`; 48 tests passed.

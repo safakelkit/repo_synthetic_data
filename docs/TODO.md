@@ -9,12 +9,12 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
 training is forbidden, and no FB2048 detector result exists. Historical entries
-below retain earlier milestones. Active sources after cleanup: 90 backgrounds,
+below retain earlier milestones. Active registered sources: 94 backgrounds,
 75 quality-screened foregrounds, 16 selected foregrounds and 16 accepted masks.
 There are no pending source-quality decisions. New-batch selection and final
 placement approval remain separate gates.
 
-## Active — joint scene/support layout diagnostic
+## Completed diagnostic / next joint placement check
 
 - [x] Record D037: retain earlier qualified backgrounds and combine eligible
   revisions only after common final-composite QC; report lineage/version counts.
@@ -22,10 +22,13 @@ placement approval remain separate gates.
   note; connect it to the ongoing-work paragraph without changing detector claims.
 - [x] Prepare paired 8-scene / 16-candidate spatial-control diagnostic with four
   procedural tabletop layouts, retained-source guards and CPU preflight.
-- [ ] Run and review all 16 off/on candidates. Require >=6/8 controlled joint
-  passes, gain >=2 and sleeping/wash/workshop passes before a larger pilot.
-- [ ] Select at most one eligible member per pair; inspect duplicates and final
-  placement before assigning candidates to the remaining source quotas.
+- [x] Review all 16 candidates: uncontrolled 4/8, Canny 1/8 joint passes; the
+  controlled expansion gate failed. Close this experiment without a larger run.
+- [x] Register 4 independent sources from 5 quality passes, one per pair, with
+  lineage/duplicate validation; source bank is now 94 and old sources unchanged.
+- [ ] Check real object scale/contact/placement on these 4 selected sources
+  before a larger batch using the working reference path. Sleeping/washroom
+  failures remain unresolved; no production-wide reliability claim is supported.
 
 ## Active — 128-image diversity pilot preparation
 
@@ -58,8 +61,8 @@ placement approval remain separate gates.
 - [x] Delete 122 rejected background images, 89 rejected object images, obsolete
   preview assets and 132 completed-run periodic checkpoints; verify 4,992 protected
   files unchanged and preserve cut-paste/evaluation/best/last artifacts.
-- [ ] Complete the 128-background class-scene allocation: 82 eligible slots,
-  46 shortages. Review/re-mark the legacy Saw support
+- [ ] Complete the 128-background class-scene allocation: 86 eligible slots,
+  42 shortages. Review/re-mark the legacy Saw support
   `bg_c08_0001` (too thin for generic composition), or replace it. Rejected raw
   files have been pruned; archived generation metadata is historical evidence,
   and new source proposals require fresh review. The earlier five-slot estimate was only

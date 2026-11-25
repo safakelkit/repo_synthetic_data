@@ -1,7 +1,7 @@
 {
   "date": "2026-11-25",
-  "status": "reviewed_sources_pruned_and_hash_verified",
-  "retained_backgrounds": 90,
+  "status": "registered_source_pools_hash_verified",
+  "retained_backgrounds": 94,
   "retained_foregrounds": 75,
   "source_quality_pending": 0,
   "foreground_pilot_selected": 16,
@@ -11,8 +11,8 @@
   "backgrounds_pruned": 122,
   "foregrounds_pruned": 89,
   "backgrounds_rescued": 8,
-  "background_eligible_quota_slots": 82,
-  "background_missing_slots": 46,
+  "background_eligible_quota_slots": 86,
+  "background_missing_slots": 42,
   "legacy_support_excluded": [
     "bg_c08_0001"
   ],
@@ -32,8 +32,8 @@
     {
       "class_id": 0,
       "scene_name": "cell_storage_area",
-      "eligible": 1,
-      "missing": 1
+      "eligible": 2,
+      "missing": 0
     },
     {
       "class_id": 0,
@@ -122,8 +122,8 @@
     {
       "class_id": 4,
       "scene_name": "communal_day_room",
-      "eligible": 1,
-      "missing": 1
+      "eligible": 2,
+      "missing": 0
     },
     {
       "class_id": 4,
@@ -176,8 +176,8 @@
     {
       "class_id": 6,
       "scene_name": "correctional_workshop",
-      "eligible": 0,
-      "missing": 2
+      "eligible": 1,
+      "missing": 1
     },
     {
       "class_id": 6,
@@ -194,8 +194,8 @@
     {
       "class_id": 7,
       "scene_name": "cell_desk_area",
-      "eligible": 1,
-      "missing": 1
+      "eligible": 2,
+      "missing": 0
     },
     {
       "class_id": 7,
@@ -425,7 +425,7 @@
   "production_locked": true,
   "training_use_forbidden": true,
   "selection_note": "source_quality_review.csv is the reviewed foreground bank; review.csv retains exact 16 pilot selections. Its pending rows mean pending new-batch selection, not missing quality review.",
-  "retired_plans_note": "v1/v2 completion schedules are historical and cannot resume after source pruning. Plan anew from active inventories.",
+  "retired_plans_note": "Earlier failed completion schedules and this completed layout diagnostic are closed; use registered source pools for any new plan.",
   "cut_paste": {
     "background_pool": 1166,
     "eligible_backgrounds": 527,
@@ -439,5 +439,43 @@
       1536,
       2048
     ]
+  },
+  "background_pools": [
+    {
+      "pool_id": "pilot/backgrounds",
+      "manifest": "data/synthetic/sdxl_fb2048_v2/pilot/backgrounds/manifest.json",
+      "review": "data/synthetic/sdxl_fb2048_v2/pilot/backgrounds/review.csv"
+    },
+    {
+      "pool_id": "background_completion_v1",
+      "manifest": "data/synthetic/sdxl_fb2048_v2/background_completion_v1/manifest.json",
+      "review": "data/synthetic/sdxl_fb2048_v2/background_completion_v1/review.csv"
+    },
+    {
+      "pool_id": "background_completion_v2",
+      "manifest": "data/synthetic/sdxl_fb2048_v2/background_completion_v2/manifest.json",
+      "review": "data/synthetic/sdxl_fb2048_v2/background_completion_v2/review.csv"
+    },
+    {
+      "pool_id": "background_layout_pilot_v1",
+      "manifest": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/source_manifest.json",
+      "review": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/source_review.csv",
+      "required_extra_checks": [
+        "scene_valid",
+        "surface_geometry_valid"
+      ]
+    }
+  ],
+  "last_source_registration": "2026-11-25 background_layout_pilot_v1 reviewed selection",
+  "background_counts_by_source_experiment": {
+    "pilot/backgrounds": 88,
+    "background_completion_v1": 2,
+    "background_layout_pilot_v1": 4
+  },
+  "registered_pool_lineage_and_duplicates_passed": true,
+  "diagnostic_background_candidates_retained_outside_active_bank": 12,
+  "latest_layout_selection_by_arm": {
+    "uncontrolled": 3,
+    "tabletop_canny": 1
   }
 }

@@ -89,7 +89,7 @@ model feasibility is established, but its canonical work remains pending.
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
 2. After full object-source review and background rejection recheck, active
-   FB2048 pools contain 90 backgrounds and 75 quality-screened foregrounds.
+   FB2048 pools contain 94 registered backgrounds and 75 quality-screened foregrounds.
    122 background images and 89 foreground images were pruned; metadata is in
    each pool's `.history/cleanup_20261125/` and `pruned_records`. Eight background
    support boxes were corrected before deletion. All source-quality decisions
@@ -97,17 +97,20 @@ model feasibility is established, but its canonical work remains pending.
    `foregrounds/review.csv` deliberately retains the exact 16 pilot selections.
    Its 59 pending rows mean pending new-batch selection, not unreviewed quality.
    Sixteen masks and the 16-image v4 release remain unchanged. Background quota
-   readiness is 82/128, with 46 open slots; the source-count foreground shortage
+   readiness is 86/128, with 42 open slots; the source-count foreground shortage
    is at least 53 for 8/class. The legacy Saw support remains excluded from the
    generic composer gate. Failed completion schedules are retired, not resumable
    after pruning. Plan from the active inventory, then review scale, geometry,
    masks and final placement before any 128-image release or production unlock.
    D037 retains earlier qualified backgrounds alongside later revisions under
-   common final-composite QC and revision/lineage reporting. The next isolated
-   layout diagnostic is prepared: 8 matched scene pairs (16 candidates), identical
-   prompts/seeds/model per pair, Canny tabletop conditioning off/on. All retained
-   sources are protected; no new GPU image exists yet. Manuscript wording is in
-   `paper/source_pool_policy.tex`; expansion requires predeclared joint checks.
+   common final-composite QC and revision/lineage reporting. The matched layout
+   diagnostic is complete: uncontrolled 4/8 versus Canny 1/8 joint passes; the
+   controlled expansion gate failed. Five candidates passed quality, and four
+   independent sources were registered (one per matched pair), preserving all
+   prior sources. The experiment is closed; its audit checks archived candidate
+   integrity. Use `src/maintenance/audit_fb2048_sources.py` for current pool counts.
+   Next validate real object placement on the newly selected sources before a
+   larger reference-path batch. Manuscript notes record the failed condition.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 

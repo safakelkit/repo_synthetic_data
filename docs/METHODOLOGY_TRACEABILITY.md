@@ -350,8 +350,8 @@ Pilot and source-pool evidence, updated 2026-11-25:
 
 | Item | Value / boundary |
 |---|---|
-| Current source pools | 90 retained backgrounds; 75 source-quality accepted foregrounds; original 16 pilot foreground selections preserved |
-| 128-image background readiness | 82/128 class-scene slots; 46 shortages; includes exclusion of legacy thin Saw support |
+| Current source pools | 94 registered backgrounds; 75 source-quality accepted foregrounds; original 16 pilot foreground selections preserved |
+| 128-image background readiness | 86/128 class-scene slots; 42 shortages; includes exclusion of legacy thin Saw support |
 | Review and retention evidence | `docs/reviews/active_source_inventory_20261125.json`, `foreground_source_review_20261125.json`, `artifact_cleanup_20261125.json`; 8 background rejections rescued |
 | Segmentation | 16 accepted masks, current source alignment verified |
 | Final pilot | 16 images at 1024x1024, one per class; assistant review accepted |
@@ -391,3 +391,12 @@ training and target-test evaluation. Source acceptance is not final-use approval
 Matched off/on development pairs and same-parent derivatives cannot both count
 as independent final backgrounds. No detector-effectiveness claim follows from
 this source-pool policy or the prepared 16-candidate layout diagnostic.
+
+Layout diagnostic outcome (2026-11-25): all 16 off/on candidates reviewed;
+uncontrolled joint passes 4/8, Canny 1/8. The predeclared controlled-expansion gate
+failed. Five quality passes yielded four independent registered sources (one per
+pair), so active backgrounds increased from 90 to 94 and quota readiness from
+82 to 86/128. All 90 prior sources and 75 foregrounds remain unchanged. This is
+one-seed-per-scene development evidence, not a detector result or a statistical
+ranking. The frozen comparison and source-selection lineage are preserved in
+`reviews/background_layout_review_20261125.json` and the completed experiment.

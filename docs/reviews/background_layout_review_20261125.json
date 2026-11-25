@@ -1,0 +1,222 @@
+{
+  "date": "2026-11-25",
+  "status": "completed_controlled_expansion_not_qualified",
+  "reviewer": "assistant",
+  "method": "All 16 outputs inspected on paired sheets; native images for candidate accepts and ambiguous panels; native support crops for all 5 accepts and a magnified utility-container crop.",
+  "accepted_candidates": 5,
+  "rejected_candidates": 11,
+  "pending": 0,
+  "uncontrolled_joint_passes": 4,
+  "controlled_joint_passes": 1,
+  "controlled_minus_uncontrolled": -3,
+  "diagnostic_gate": {
+    "all_reviews_complete": true,
+    "controlled_joint_passes": 1,
+    "uncontrolled_joint_passes": 4,
+    "mandatory_scenes_passed": false,
+    "qualified_for_larger_scene_specific_pilot": false,
+    "passing_controlled_scenes": [
+      "cell_storage_area"
+    ],
+    "note": "Eight development pairs cannot establish production reliability or detector gains; unresolved scenes remain blocked."
+  },
+  "decisions": [
+    {
+      "candidate_id": "bg_layout_00_c00_uncontrolled",
+      "scene": "cell_sleeping_area",
+      "arm": "uncontrolled",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_bed_only_no_worktable",
+      "fixture_evidence": "Visible bed and bedding in detention alcove; no worktable.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_00_c00_tabletop_canny",
+      "scene": "cell_sleeping_area",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_sleeping_scene_not_preserved_and_ambiguous_surface",
+      "fixture_evidence": "Metal surface replaces the bed context; no clear bed/bunk remains.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_01_c00_uncontrolled",
+      "scene": "cell_storage_area",
+      "arm": "uncontrolled",
+      "decision": "accepted",
+      "reason": "assistant_native_scene_and_observed_support_review_2026-11-25",
+      "fixture_evidence": "Steel storage lockers and a separate central pedestal worktable.",
+      "observed_support_xyxy": [
+        0.44,
+        0.484,
+        0.57,
+        0.518
+      ]
+    },
+    {
+      "candidate_id": "bg_layout_01_c00_tabletop_canny",
+      "scene": "cell_storage_area",
+      "arm": "tabletop_canny",
+      "decision": "accepted",
+      "reason": "assistant_native_scene_and_observed_support_review_2026-11-25",
+      "fixture_evidence": "Steel storage cabinets and a separate broad metal worktable; central dark patch is a reflection, not a distinct object.",
+      "observed_support_xyxy": [
+        0.16,
+        0.75,
+        0.37,
+        0.82
+      ]
+    },
+    {
+      "candidate_id": "bg_layout_02_c02_uncontrolled",
+      "scene": "cell_wash_area",
+      "arm": "uncontrolled",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_washbasin_only_no_clear_dry_support",
+      "fixture_evidence": "Tiled washroom with a washbasin; no sufficiently clear dry worktop.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_02_c02_tabletop_canny",
+      "scene": "cell_wash_area",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_sink_obstructs_raised_surface",
+      "fixture_evidence": "Washbasin obstructs the dominant raised metal panel; no verified level dry patch.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_03_c06_uncontrolled",
+      "scene": "correctional_workshop",
+      "arm": "uncontrolled",
+      "decision": "accepted",
+      "reason": "assistant_native_scene_and_observed_support_review_2026-11-25",
+      "fixture_evidence": "Thick timber workbench, wall rails and stored timber; no visible project-class tools.",
+      "observed_support_xyxy": [
+        0.24,
+        0.59,
+        0.52,
+        0.625
+      ]
+    },
+    {
+      "candidate_id": "bg_layout_03_c06_tabletop_canny",
+      "scene": "correctional_workshop",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_inclined_panel_not_a_level_worktop",
+      "fixture_evidence": "Workshop wall/timber cues remain, but dominant panel is inclined/easel-like rather than a level tabletop.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_04_c07_uncontrolled",
+      "scene": "cell_desk_area",
+      "arm": "uncontrolled",
+      "decision": "accepted",
+      "reason": "assistant_native_scene_and_observed_support_review_2026-11-25",
+      "fixture_evidence": "Small institutional room with barred window and a conventional desk.",
+      "observed_support_xyxy": [
+        0.56,
+        0.609,
+        0.73,
+        0.641
+      ]
+    },
+    {
+      "candidate_id": "bg_layout_04_c07_tabletop_canny",
+      "scene": "cell_desk_area",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_ambiguous_nested_platform_geometry",
+      "fixture_evidence": "Windowed room with ambiguous nested raised platform/low-table geometry.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_05_c04_uncontrolled",
+      "scene": "communal_day_room",
+      "arm": "uncontrolled",
+      "decision": "accepted",
+      "reason": "assistant_native_scene_and_observed_support_review_2026-11-25",
+      "fixture_evidence": "Shared institutional seating and a long clear communal table.",
+      "observed_support_xyxy": [
+        0.4,
+        0.655,
+        0.55,
+        0.686
+      ]
+    },
+    {
+      "candidate_id": "bg_layout_05_c04_tabletop_canny",
+      "scene": "communal_day_room",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_communal_scene_cues_missing",
+      "fixture_evidence": "Blank wall and a metal surface, without communal seating or common-room cues.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_06_c08_uncontrolled",
+      "scene": "property_inspection_station",
+      "arm": "uncontrolled",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_no_verified_sufficiently_deep_clear_support",
+      "fixture_evidence": "Cabinets/counters in an institutional inspection room; near supports are too shallow/cropped in this frame.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_06_c08_tabletop_canny",
+      "scene": "property_inspection_station",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_inspection_scene_cues_missing",
+      "fixture_evidence": "Tiled wall and metal panel without sufficient inspection/storage cues.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_07_c03_uncontrolled",
+      "scene": "maintenance_service_area",
+      "arm": "uncontrolled",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_small_container_identity_uncertain",
+      "fixture_evidence": "Utility pipes and service cabinets, but small glass/container-like items prevent target-free certification.",
+      "observed_support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_layout_07_c03_tabletop_canny",
+      "scene": "maintenance_service_area",
+      "arm": "tabletop_canny",
+      "decision": "rejected",
+      "reason": "assistant_layout_diagnostic_2026-11-25_tiered_foreground_requires_unsupported_occlusion",
+      "fixture_evidence": "Utility cabinets/pipework; foreground has several shelf bands requiring occlusion handling.",
+      "observed_support_xyxy": null
+    }
+  ],
+  "source_guard_verified_unchanged_before_selection": true,
+  "source_backgrounds_before": 90,
+  "source_foregrounds_unchanged": 75,
+  "planned_geometry_not_used_as_observed_support": true,
+  "limitations": [
+    "One seed per scene is descriptive development evidence, not a statistical ranking or production-reliability estimate.",
+    "Source acceptance is not final-composite approval.",
+    "Control tends to produce panel/tray/shelf-like foregrounds and sometimes suppresses scene cues; this is an inference from these 8 pairs only."
+  ],
+  "next_action": "Keep quality-passing sources, choose at most one per matched pair, register selected sources with lineage. Do not expand this controlled configuration. Prioritize the uncontrolled reference and a real object-placement check before more generation.",
+  "training_use_forbidden": true,
+  "production_locked": true,
+  "selected_independent_sources": 4,
+  "selected_candidate_ids": [
+    "bg_layout_01_c00_tabletop_canny",
+    "bg_layout_03_c06_uncontrolled",
+    "bg_layout_04_c07_uncontrolled",
+    "bg_layout_05_c04_uncontrolled"
+  ],
+  "source_backgrounds_after_registration": 94,
+  "background_eligible_quota_slots_after_registration": 86,
+  "background_missing_slots_after_registration": 42,
+  "diagnostic_images_retained_as_comparison_evidence": true,
+  "selected_sources_by_arm": {
+    "uncontrolled": 3,
+    "tabletop_canny": 1
+  },
+  "existing_source_artifacts_verified_unchanged_after_registration": true
+}

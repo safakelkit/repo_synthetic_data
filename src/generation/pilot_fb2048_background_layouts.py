@@ -66,17 +66,18 @@ def render_layout(layout,size,thresholds):
 
 
 def source_state(fb,config,base):
-    root=fb.repo_path(base['output_root']);protected={};backgrounds=[]
-    for pool in ['pilot/backgrounds','background_completion_v1','background_completion_v2','pilot/foregrounds']:
-        directory=root/pool
-        manifest=directory/'manifest.json';review=directory/('source_quality_review.csv' if pool=='pilot/foregrounds' else 'review.csv')
-        checks=base['quality_gates']['required_manual_checks']['foregrounds' if pool=='pilot/foregrounds' else 'backgrounds']
-        rows=fb.accepted_records(manifest,review,checks)
-        fb.require_manifest_hashes(rows,'image_path','sha256',pool)
-        for path in [manifest,review]:protected[str(path.relative_to(REPO_ROOT))]=fb.sha256(path)
-        for row in rows:protected[row['image_path']]=row['sha256']
-        if pool!='pilot/foregrounds':backgrounds+=rows
-        else:foregrounds=rows
+    root=fb.repo_path(base['output_root']);protected={}
+    inventory=json.loads(fb.repo_path(config['source_inventory']).read_text())
+    registry=load_module('layout_registered_sources','src/maintenance/audit_fb2048_sources.py')
+    backgrounds=registry.background_records(fb,base,inventory)
+    foreground_dir=root/'pilot/foregrounds'
+    foregrounds=fb.accepted_records(foreground_dir/'manifest.json',foreground_dir/'source_quality_review.csv',base['quality_gates']['required_manual_checks']['foregrounds'])
+    fb.require_manifest_hashes(foregrounds,'image_path','sha256','registered foreground bank')
+    pools=inventory.get('background_pools',registry.default_background_pools(base))
+    metadata=[fb.repo_path(pool[key]) for pool in pools for key in ['manifest','review']]
+    metadata.extend([foreground_dir/'manifest.json',foreground_dir/'source_quality_review.csv'])
+    for path in metadata:protected[str(path.relative_to(REPO_ROOT))]=fb.sha256(path)
+    for row in backgrounds+foregrounds:protected[row['image_path']]=row['sha256']
     fb.require_foreground_gate_before_backgrounds(base,{'accepted_foregrounds_per_class':1},root/'pilot')
     # Preserve the exact existing selections/masks and accepted composition provenance.
     for directory in ['pilot/segmented_foregrounds','pilot/final_placement_v3','pilot/final_placement_v4','pilot/reproductions']:
@@ -123,7 +124,7 @@ def build_plan(fb,config,path,base):
         pairs.append(dict(class_id=class_id,scene_name=scene))
     existing_seeds={r['seed'] for r in state.get('background_source_records',[])}
     if existing_seeds & {j['seed'] for j in jobs}:raise ValueError('Diagnostic seeds overlap existing backgrounds')
-    for item in [path,fb.repo_path(config['base_config']),fb.repo_path(base['models_config']),fb.repo_path(base['scene_policy']),fb.repo_path(config['source_inventory']),Path(__file__),REPO_ROOT/'src/generation/run_sdxl_fb2048_pipeline.py',REPO_ROOT/'src/generation/complete_fb2048_backgrounds.py',REPO_ROOT/'src/generation/generate_sdxl_fb2048_controlled_retries.py',REPO_ROOT/'src/generation/extend_sdxl_fb2048_candidates.py',REPO_ROOT/'src/generation/retry_fb2048_background_scenes.py']:
+    for item in [path,fb.repo_path(config['base_config']),fb.repo_path(base['models_config']),fb.repo_path(base['scene_policy']),fb.repo_path(config['source_inventory']),Path(__file__),REPO_ROOT/'src/generation/run_sdxl_fb2048_pipeline.py',REPO_ROOT/'src/generation/complete_fb2048_backgrounds.py',REPO_ROOT/'src/generation/generate_sdxl_fb2048_controlled_retries.py',REPO_ROOT/'src/generation/extend_sdxl_fb2048_candidates.py',REPO_ROOT/'src/generation/retry_fb2048_background_scenes.py',REPO_ROOT/'src/maintenance/audit_fb2048_sources.py']:
         protected[str(item.relative_to(REPO_ROOT))]=fb.sha256(item)
     return dict(format_version=1,completion_id=config['experiment_id'],experiment_id=config['experiment_id'],status='paired_diagnostic_not_a_release',software_versions={n:importlib.metadata.version(n) for n in ['diffusers','transformers','torch','Pillow']},source_state=state,protected_files=protected,output_root=str(output.relative_to(REPO_ROOT)),pairs=pairs,jobs=jobs,candidates=len(jobs),output_size=base['output_size'],inference_steps=base['inference_steps'],control=config['control'],layouts=config['layouts'],acceptance=config['acceptance'],training_use_forbidden=True,production_locked=True,paired_seed_correlation_note='Same-prompt same-seed arms are development pairs, not independent source instances. At most one may enter a later final release after review.')
 
@@ -223,6 +224,13 @@ def generate(fb,completion,controlled,scoped,plan,output,base,gpu,limit):
         ext.save_retry_sheet([r for r in old+added if r['pair_id']==pair],output/'review_sheets'/f'{pair}.jpg')
 
 
+def closed_experiment_audit(fb,completion,output):
+    closed=json.loads((output/'experiment_closed.json').read_text())
+    completion.require_snapshot(fb,closed['artifact_hashes'])
+    report=json.loads((output/'final_diagnostic_audit.json').read_text())
+    return dict(report,audit_mode='closed_experiment_artifact_integrity',source_counts_are_at_launch=True,closed_experiment_artifacts_unchanged=True)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',type=Path,default=DEFAULT_CONFIG)
@@ -232,7 +240,11 @@ def main():
     args=parser.parse_args()
     if args.limit<2 or args.limit>16 or args.limit%2:parser.error('--limit must be even and between 2 and 16')
     completion,fb,controlled,scoped=helpers();path=fb.repo_path(args.config);config=fb.load_yaml(path);base=fb.load_yaml(fb.repo_path(config['base_config']))
-    expected=build_plan(fb,config,path,base);output=fb.repo_path(config['output_root'])
+    output=fb.repo_path(config['output_root'])
+    if (output/'experiment_closed.json').exists():
+        if args.stage!='audit':raise RuntimeError('This diagnostic is complete and closed. Use a new versioned config/output and unused seeds for any further experiment.')
+        print(json.dumps(closed_experiment_audit(fb,completion,output),indent=2));return
+    expected=build_plan(fb,config,path,base)
     with fb.stage_lock(output,'background_layout_pilot'):
         plan_path=output/'plan.json'
         if args.stage=='plan':

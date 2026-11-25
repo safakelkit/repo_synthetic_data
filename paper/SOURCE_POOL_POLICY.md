@@ -20,7 +20,8 @@ claim. Manuscript-ready English text is in `source_pool_policy.tex`.
 - Freeze final selection/allocation before detector training and target-domain
   evaluation. Target-test results must not guide generator or source acceptance.
 - Current 16-image pilot and all upcoming layout trials remain separate from
-  detector effectiveness claims. The new layout trial has not run on GPU yet.
+  detector effectiveness claims. The layout trial is now complete; its 1/8 controlled versus 4/8 uncontrolled
+  joint passes failed the expansion gate. See `BACKGROUND_LAYOUT_DIAGNOSTIC_20261125.md`.
 
 The new trial has 8 matched scene pairs (16 candidates), with the same prompt,
 seed, SDXL model and settings within a pair. Only Canny conditioning strength
@@ -38,3 +39,9 @@ These thresholds and settings are local diagnostic design choices, not values
 validated by the cited literature. ControlNet's spatial-conditioning mechanism
 and API are documented in the [original paper](https://openaccess.thecvf.com/content/ICCV2023/html/Zhang_Adding_Conditional_Control_to_Text-to-Image_Diffusion_Models_ICCV_2023_paper.html)
 and [Diffusers documentation](https://huggingface.co/docs/diffusers/api/pipelines/controlnet_sdxl).
+
+Outcome update: 5 candidates passed source quality; 4 independent sources were
+registered (one per passing matched pair). Active backgrounds are now 94, with
+the original 90 preserved. The controlled configuration is not approved for
+expansion; valid individual outputs remain eligible under the cross-version
+source policy. This update adds no detector-effectiveness claim.

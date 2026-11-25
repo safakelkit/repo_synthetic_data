@@ -21,11 +21,11 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
   Battery. Qwen remains pending.
 - The SDXL-FB2048 follow-up has an assistant-reviewed 16-image
   `final_placement_v4` pilot. After source review and authorized cleanup,
-  **90 backgrounds and 75 quality-screened foreground candidates remain**.
+  **94 registered backgrounds and 75 quality-screened foreground candidates remain**.
   The pilot keeps its original 16 selected foregrounds and 16 accepted masks;
   59 additional source-quality passes still need selection and segmentation.
   Eight prior background support rejections were corrected. Background quota
-  readiness is 82/128 slots (46 missing); foreground count shortage is at
+  readiness is 86/128 slots (42 missing); foreground count shortage is at
   least 53 before final placement review. Production remains locked.
 - Cleanup removed 122 background images, 89 object images, 67 obsolete preview
   artifacts and 132 periodic training checkpoints: 410 files / 10.34 GB.
@@ -36,9 +36,9 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
   `docs/reviews/artifact_cleanup_20261125.json`.
 - Earlier qualified backgrounds remain eligible alongside later generator
   revisions under common final-composite QC and revision/lineage reporting (D037).
-  A paired scene/support diagnostic is prepared: 8 scenes, 16 candidates, identical
-  prompts/seeds with Canny tabletop conditioning off/on. GPU generation has not
-  run; current source counts and detector results are unchanged.
+  The paired 8-scene diagnostic is complete: uncontrolled 4/8 and Canny 1/8
+  joint passes. It failed the controlled expansion gate; 4 independent sources
+  were registered after review. Existing sources and detector results are unchanged.
 - The revised FB2048 workflow gates background generation on reviewed
   foreground masks, checks background schedule diversity, and preserves a clean
   final set before any optional 75% clean / 25% light degradation experiment.

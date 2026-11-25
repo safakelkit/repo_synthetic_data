@@ -8,11 +8,11 @@ and has no detector result until generation, QC, release, and training finish.
 
 `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/` is the current
 assistant-reviewed 16-image pilot, still `pilot_accepted` and training-forbidden.
-After authorized review and cleanup, active pools hold 90 background images and
+After authorized review and cleanup, active registered pools hold 94 background images and
 75 source-quality accepted foregrounds. The exact 16 selected foregrounds and
 16 masks remain unchanged; 59 additional quality passes await new-batch selection
-and segmentation. The 128-image allocation has 82 eligible background slots and
-46 shortages, plus a minimum foreground count shortage of 53. The legacy thin
+and segmentation. The 128-image allocation has 86 eligible background slots and
+42 shortages, plus a minimum foreground count shortage of 53. The legacy thin
 Saw support is preserved but excluded from generic composition readiness.
 
 Eight background support rejections were corrected; 122 rejected background
@@ -657,3 +657,43 @@ joint passes are >=6/8 and >=2 above the uncontrolled count, and sleeping,
 washroom and workshop scenes pass. Expansion remains limited to passing scenes;
 unresolved scenes stay blocked. These 8 development pairs cannot demonstrate
 production reliability, statistical significance or detector improvements.
+
+## Completed layout diagnostic and registered source pools — 2026-11-25
+
+The researcher generated all 16 matched candidates. Assistant visual review,
+including native support crops and an ambiguous-container crop, accepted 5 and
+rejected 11. Joint passes were 4/8 uncontrolled and 1/8 Canny; the latter failed
+all predeclared expansion conditions. Do not expand this controlled configuration
+or rerun its completed output folder. The difference is descriptive for these
+8 scene/seed pairs and does not establish a general ranking of methods.
+
+The storage pair passed in both arms; the controlled source was selected for its
+larger verified clear support. Workshop, desk and common-room uncontrolled
+sources were the sole passes in their pairs. Exactly 4 independent sources were
+registered, 3 uncontrolled + 1 controlled, under D037. Their `source_manifest.json`
+and `source_review.csv` reference existing candidate PNGs without copying them.
+`source_selection.json` records the unselected valid storage reference and the
+selection rationale. Active backgrounds are 94; quota readiness is 86/128,
+leaving 42 slots. Foregrounds remain 75 and accepted masks 16. Source acceptance
+is not final-placement approval; no detector result changed.
+
+`background_pools` in the active inventory registers each pool's manifest,
+review path and extra checks. `src/maintenance/audit_fb2048_sources.py` validates
+all registered pools, hashes, IDs, lineage, perceptual duplicates and quotas;
+matched-pair members and same-parent derivatives cannot both count as independent
+sources. Future layout plans read this registry instead of a fixed pool list.
+
+```bash
+cd /data/skelkit/repo_synthetic_data
+../env_sam3/bin/python src/maintenance/audit_fb2048_sources.py
+```
+
+The layout experiment's `experiment_closed.json` freezes candidate/comparison
+artifacts. Its `--stage audit` now checks closed-experiment integrity and reports
+launch-time source counts; plan/preflight/generate are blocked for that output.
+The original launch inventory is archived as `source_inventory_at_launch.json`.
+The prior source-image hashes were verified unchanged after registration;
+only the inventory and diagnostic maintenance code changed intentionally.
+All 16 trial images remain comparison evidence; 12 do not count in the active
+source bank. Full review: `docs/reviews/background_layout_review_20261125.json`.
+Next verify object placement on the four selected sources before further scaling.
