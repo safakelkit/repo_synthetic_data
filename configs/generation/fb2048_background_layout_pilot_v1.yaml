@@ -1,0 +1,100 @@
+format_version: 1
+experiment_id: background_layout_pilot_v1
+status: diagnostic_only
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+source_inventory: docs/reviews/active_source_inventory_20261125.json
+output_root: data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1
+seed: 1174000
+control:
+  kind: synthetic_tabletop_canny
+  conditioning_scale: 0.65
+  guidance_start: 0.0
+  guidance_end: 0.70
+  canny_thresholds: [80, 160]
+  source_pixels: procedural_geometry_only
+# Proposed geometry is not an observed support box in a generated image.
+layouts:
+  front:
+    tabletop_xy: [[80, 600], [870, 600], [1000, 900], [24, 900]]
+    proposed_support_xyxy: [0.20, 0.66, 0.78, 0.83]
+  left:
+    tabletop_xy: [[70, 590], [740, 550], [970, 870], [35, 930]]
+    proposed_support_xyxy: [0.20, 0.63, 0.66, 0.81]
+  right:
+    tabletop_xy: [[284, 550], [954, 590], [989, 930], [54, 870]]
+    proposed_support_xyxy: [0.34, 0.63, 0.80, 0.81]
+  elevated:
+    tabletop_xy: [[100, 510], [900, 540], [980, 900], [36, 940]]
+    proposed_support_xyxy: [0.22, 0.60, 0.76, 0.82]
+scenes:
+  cell_sleeping_area:
+    context: small detention sleeping cell, steel bunk with bedding and a barred window
+    required_fixture_evidence: bed or bunk and detention-room furnishings
+    layout: left
+    material: scratched pale laminate
+  cell_storage_area:
+    context: compact detention storage room, steel lockers and closed storage cupboards
+    required_fixture_evidence: lockers, shelving or storage cabinets
+    layout: right
+    material: matte gray composite
+  cell_wash_area:
+    context: tiled institutional washroom, ceramic washbasin and taps against the back wall
+    required_fixture_evidence: washbasin or plumbing and a separate dry placement area
+    layout: front
+    material: white laminate
+  correctional_workshop:
+    context: vocational workshop, closed material cupboards and empty wall pegboard without tools
+    required_fixture_evidence: workshop furnishings with no visible project-class tools
+    layout: elevated
+    material: worn solid timber
+  cell_desk_area:
+    context: small detention cell, fixed wall writing desk, stool and barred window
+    required_fixture_evidence: desk or writing ledge within a detention-room layout
+    layout: right
+    material: pale wood laminate
+  communal_day_room:
+    context: correctional common room, mixed institutional seating and a notice board
+    required_fixture_evidence: shared seating or common-room furnishings
+    layout: left
+    material: gray laminate
+  property_inspection_station:
+    context: property intake inspection room, closed storage lockers and an empty sorting counter
+    required_fixture_evidence: plausible inspection/sorting station with storage context
+    layout: elevated
+    material: brushed steel
+  maintenance_service_area:
+    context: utility maintenance room, exposed pipework and closed steel storage cabinets
+    required_fixture_evidence: service-room storage or utility fittings
+    layout: front
+    material: matte gray laminate
+prompt_template: >-
+  Documentary photo: {context}. One broad empty {material} worktable in the
+  foreground, with a clear deep tabletop and its back edge visible.
+  Worn practical furniture, natural perspective, no people.
+prompt_2_template: >-
+  Photograph inside a correctional facility: {context}. A separate empty
+  worktable close to the camera. Clear dry surface, realistic materials,
+  diffuse indoor light, sharp detail, no objects on the table.
+negative_prompt: >-
+  person, hand, lighter, matches, scissors, pliers, knife, razor, hammer,
+  cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+  phone, laptop, text, logo, watermark, collage, sketch, CGI, blur
+negative_prompt_2: >-
+  people, silhouette, loose tools, portable electronics, bottles, toiletries,
+  clutter, classroom, rows of school desks, collage, panels, drawing, render,
+  floating furniture, obstructed worktop, readable text, logo, watermark
+acceptance:
+  review_required: true
+  min_controlled_joint_passes: 6
+  min_gain_over_uncontrolled: 2
+  mandatory_pass_scenes: [cell_sleeping_area, cell_wash_area, correctional_workshop]
+  expansion_allowed_only_for_passing_scenes: true
+  require_both_scene_and_support: true
+  required_extra_checks: [scene_valid, surface_geometry_valid]
+  geometry_measurement_is_diagnostic_only: true
+  target_test_feedback_allowed: false
+  training_use_forbidden: true
+  production_locked: true
+references:
+  - https://openaccess.thecvf.com/content/ICCV2023/html/Zhang_Adding_Conditional_Control_to_Text-to-Image_Diffusion_Models_ICCV_2023_paper.html
+  - https://huggingface.co/docs/diffusers/api/pipelines/controlnet_sdxl

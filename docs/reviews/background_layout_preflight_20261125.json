@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-25",
+  "status": "cpu_preflight_passed_gpu_not_run",
+  "experiment_id": "background_layout_pilot_v1",
+  "planned_candidates": 16,
+  "matched_scene_pairs": 8,
+  "control_strengths": [
+    0,
+    0.65
+  ],
+  "control_step_interval": [
+    0,
+    0.7
+  ],
+  "layout_names": [
+    "front",
+    "left",
+    "right",
+    "elevated"
+  ],
+  "protected_files_verified": 365,
+  "source_backgrounds_unchanged": 90,
+  "source_foregrounds_unchanged": 75,
+  "accepted_masks_unchanged": 16,
+  "software_versions": {
+    "diffusers": "0.40.0",
+    "transformers": "5.5.4",
+    "torch": "2.7.1+cu118",
+    "Pillow": "12.1.1"
+  },
+  "tokenizer_lengths": {
+    "tokenizer": {
+      "limit": 77,
+      "max_positive": 54,
+      "max_negative": 56
+    },
+    "tokenizer_2": {
+      "limit": 77,
+      "max_positive": 55,
+      "max_negative": 50
+    }
+  },
+  "tests_passed": 45,
+  "gpu_generation_run": false,
+  "retained_source_policy": "D037; paper/source_pool_policy.tex",
+  "acceptance": {
+    "review_required": true,
+    "min_controlled_joint_passes": 6,
+    "min_gain_over_uncontrolled": 2,
+    "mandatory_pass_scenes": [
+      "cell_sleeping_area",
+      "cell_wash_area",
+      "correctional_workshop"
+    ],
+    "expansion_allowed_only_for_passing_scenes": true,
+    "require_both_scene_and_support": true,
+    "required_extra_checks": [
+      "scene_valid",
+      "surface_geometry_valid"
+    ],
+    "geometry_measurement_is_diagnostic_only": true,
+    "target_test_feedback_allowed": false,
+    "training_use_forbidden": true,
+    "production_locked": true
+  },
+  "plan_path": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/plan.json",
+  "control_preview_path": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/review_sheets/planned_layouts.jpg",
+  "source_protection_snapshot_sha256": "141138f84c4999329385e299e959e03136578c2ce771b1381f42b422a51cf748",
+  "training_use_forbidden": true,
+  "production_locked": true
+}

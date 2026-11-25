@@ -435,3 +435,31 @@ This file records decisions that Codex must preserve unless the researcher expli
 - **Evidence:** `reviews/artifact_cleanup_20261125.json` and
   `reviews/active_source_inventory_20261125.json`; 410 deletions / 10.34 GB,
   4,992 protected files unchanged, 41 tests passed.
+
+## D037 - Accumulate qualified sources across generator revisions
+
+- **Status:** User-directed reporting and selection policy recorded, 2026-11-25.
+- **Retention:** The existing 90 backgrounds are eligible source material for
+  future datasets, not solely disposable tests. Later successful generator
+  revisions do not automatically replace or disqualify earlier qualified sources.
+- **Common acceptance:** All versions must meet the same final-composite scene,
+  target-free/no-human, realism, visibility, scale, contact/perspective, annotation
+  and uniqueness/diversity checks. Initial source screening does not guarantee
+  final use. Preserve the 75 reviewed foregrounds and existing 16 masks/pilot.
+- **Traceability:** Record source/parent/pair IDs, prompts, seeds, model/code/config
+  revisions and review history; final release must report selection and exclusions
+  by generator revision. Freeze selection before detector training/evaluation.
+- **Development separation:** Report attempted conditions and their acceptance
+  denominators. At most one member of a matched off/on pair, or derivative of a
+  shared parent, may count as an independent background in a final release.
+  No target-test result may tune generation, stopping or source acceptance.
+- **Next diagnostic:** `fb2048_background_layout_pilot_v1.yaml` defines 8 matched
+  scene pairs, Canny table-layout conditioning off/on, same model/prompts/seeds.
+  Four procedural worktable layouts test joint scene/support preservation; no
+  real source pixels or previously accepted source pixels are composited.
+- **Boundary:** Six of eight controlled joint passes, at least two more than the
+  baseline, and passes for sleeping/wash/workshop are required before a larger
+  scene-specific pilot. These are local diagnostic thresholds, not literature
+  guarantees. No GPU outputs or detector results exist for this diagnostic yet.
+- **Manuscript note:** `paper/source_pool_policy.tex` and
+  `paper/SOURCE_POOL_POLICY.md`; inserted into the draft's ongoing-work section.

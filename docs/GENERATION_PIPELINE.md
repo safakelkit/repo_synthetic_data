@@ -592,3 +592,68 @@ cd /data/skelkit/repo_synthetic_data
 Historical source-dependent tests inspect the retained frozen schedule metadata;
 active-source integrity and mask alignment were independently revalidated after
 pruning. All 41 tests passed after cleanup. Production stays locked.
+
+## Retained-source policy and paired layout diagnostic — 2026-11-25
+
+D037 keeps earlier qualified backgrounds eligible alongside later revisions.
+All sources undergo common final-composite acceptance; only the final selected
+subset contributes training data. Track generator version and lineage and report
+selection/exclusion counts by version. Do not conflate development success with
+final release, and do not use target-test performance to choose the generator.
+Manuscript wording is stored in `paper/source_pool_policy.tex` and
+`paper/SOURCE_POOL_POLICY.md`.
+
+`pilot_fb2048_background_layouts.py` is the next isolated improvement. The two
+failed text-only retries alternated between losing scene identity and losing a
+usable foreground surface. This diagnostic holds each scene's prompt, seed,
+SDXL model/settings and pipeline fixed, while changing only the Canny residual
+strength: 0 (uncontrolled) versus 0.65 (controlled). Both arms use the same SDXL
+ControlNet pipeline, with control steps 0–70% of denoising. These values are
+experimental choices; they are not claimed to solve the problem before review.
+Spatial conditioning and the control-strength/step API are described in the
+[ControlNet paper](https://openaccess.thecvf.com/content/ICCV2023/html/Zhang_Adding_Conditional_Control_to_Text-to-Image_Diffusion_Models_ICCV_2023_paper.html)
+and [Diffusers documentation](https://huggingface.co/docs/diffusers/api/pipelines/controlnet_sdxl).
+
+The config `fb2048_background_layout_pilot_v1.yaml` schedules 16 candidates:
+one off/on pair for each of eight scenes. Four convex procedural tabletop/leg
+layouts vary foreground geometry; no photograph or source-bank pixel supplies
+the control. Planned inset support rectangles are checked for polygon containment
+and substantial depth. Diagram/mask/control files are planning aids, not generated
+backgrounds, measured supports, foreground masks or object labels. Observed support
+coordinates remain blank until visual inspection of the output.
+
+Existing 90 backgrounds, 75 foregrounds, 16 masks and accepted pilot provenance
+are protected by hashes. Output is isolated at
+`data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/`. The CPU preflight
+checks active source/mask alignment, inventory/quotas, procedural geometry, both
+CLIP token limits, the frozen person-screen hash and installed runtime control
+arguments. Generation requires committed runtime inputs; unrelated paper edits
+are permitted. Image fingerprints support resuming, manifest/review publication
+is recoverable, and manual decisions are preserved. The audit reports potential
+near duplicates against retained sources and within the candidate batch.
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/pilot_fb2048_background_layouts.py --stage plan && \
+../env_sam3/bin/python src/generation/pilot_fb2048_background_layouts.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/pilot_fb2048_background_layouts.py --stage generate --gpu 0 --limit 16
+```
+
+Use an available physical GPU in `CUDA_VISIBLE_DEVICES`; `--gpu 0` is its logical
+index. The local preparation session cannot access the NVIDIA driver and did
+not launch GPU generation. Pair sheets appear in the isolated `review_sheets/`.
+
+Review both arms for scene cues, a clear actual dry support with enough object
+scale/depth, target-free content, no people and photographic realism. Accepted
+rows require ordinary background checks plus `scene_valid`,
+`surface_geometry_valid`, observed `fixture_evidence` and actual support coordinates.
+The proposed rectangle must not be copied blindly. A matched pair can have two
+quality-passing development images, but at most one can enter a later final
+release; candidate acceptance never auto-merges into the active source bank.
+
+A larger pilot is qualified only after all 16 reviews are complete, controlled
+joint passes are >=6/8 and >=2 above the uncontrolled count, and sleeping,
+washroom and workshop scenes pass. Expansion remains limited to passing scenes;
+unresolved scenes stay blocked. These 8 development pairs cannot demonstrate
+production reliability, statistical significance or detector improvements.

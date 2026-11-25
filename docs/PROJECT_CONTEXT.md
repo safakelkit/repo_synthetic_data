@@ -102,6 +102,12 @@ model feasibility is established, but its canonical work remains pending.
    generic composer gate. Failed completion schedules are retired, not resumable
    after pruning. Plan from the active inventory, then review scale, geometry,
    masks and final placement before any 128-image release or production unlock.
+   D037 retains earlier qualified backgrounds alongside later revisions under
+   common final-composite QC and revision/lineage reporting. The next isolated
+   layout diagnostic is prepared: 8 matched scene pairs (16 candidates), identical
+   prompts/seeds/model per pair, Canny tabletop conditioning off/on. All retained
+   sources are protected; no new GPU image exists yet. Manuscript wording is in
+   `paper/source_pool_policy.tex`; expansion requires predeclared joint checks.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 

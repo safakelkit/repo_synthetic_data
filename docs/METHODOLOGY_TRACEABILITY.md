@@ -380,3 +380,14 @@ The 132 removed periodic checkpoints belonged to completed runs; every `best.pt`
 Cut-paste source use was recomputed from all 2,048 metadata rows: 497 unique
 backgrounds and 1,744 unique object assets (527 background / 2,750 object eligible
 pools). Nested quantities are overlapping prefixes, not disjoint generated sets.
+
+Source-pool reporting amendment (D037, 2026-11-25): accepted earlier backgrounds
+remain eligible when later generator revisions are developed. The final dataset
+may therefore combine sources from several revisions after common final-composite
+QC; it is not required to contain only the last generator's output. Report final
+source counts/exclusions by revision, preserve candidate/parent/pair IDs and seed,
+prompt and model/code/config provenance, and freeze selection before detector
+training and target-test evaluation. Source acceptance is not final-use approval.
+Matched off/on development pairs and same-parent derivatives cannot both count
+as independent final backgrounds. No detector-effectiveness claim follows from
+this source-pool policy or the prepared 16-candidate layout diagnostic.

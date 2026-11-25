@@ -14,6 +14,19 @@ below retain earlier milestones. Active sources after cleanup: 90 backgrounds,
 There are no pending source-quality decisions. New-batch selection and final
 placement approval remain separate gates.
 
+## Active — joint scene/support layout diagnostic
+
+- [x] Record D037: retain earlier qualified backgrounds and combine eligible
+  revisions only after common final-composite QC; report lineage/version counts.
+- [x] Add manuscript wording in `paper/source_pool_policy.tex` and the source-pool
+  note; connect it to the ongoing-work paragraph without changing detector claims.
+- [x] Prepare paired 8-scene / 16-candidate spatial-control diagnostic with four
+  procedural tabletop layouts, retained-source guards and CPU preflight.
+- [ ] Run and review all 16 off/on candidates. Require >=6/8 controlled joint
+  passes, gain >=2 and sleeping/wash/workshop passes before a larger pilot.
+- [ ] Select at most one eligible member per pair; inspect duplicates and final
+  placement before assigning candidates to the remaining source quotas.
+
 ## Active — 128-image diversity pilot preparation
 
 - [x] Extend the background pool by 128 candidates (8/class, 2/class-scene),

@@ -1,5 +1,36 @@
 # Experiment Log
 
+## 2026-11-25 — Record retained-source policy and prepare paired layout diagnostic
+
+- User explicitly requested paper documentation of retaining earlier qualified
+  backgrounds alongside later generator outputs. Recorded D037 and manuscript
+  wording in `paper/source_pool_policy.tex` / `SOURCE_POOL_POLICY.md`; draft
+  ongoing-work text calls the new paragraph. Numerical results and claims remain
+  unchanged; the existing Overleaf package was not rebuilt.
+- Earlier text-only diagnostic failures motivate a spatial-control comparison:
+  8 scenes x 2 arms = 16 candidates, same prompts/seed/model per pair, same
+  ControlNet pipeline with conditioning strength 0 versus 0.65, ending at 70%
+  of denoising steps. Four procedural tabletop layouts provide convex planned
+  surfaces; no real or retained source pixels supply control.
+- Joint acceptance is predeclared: ordinary background checks plus observed
+  scene evidence, surface geometry and actual manual support coordinates. A
+  larger scene-specific pilot requires >=6/8 controlled joint passes, >=2 gain
+  over baseline and sleeping/wash/workshop passes, after all reviews complete.
+  These are local diagnostic thresholds, not literature-validated performance.
+- Existing 90 backgrounds, 75 foregrounds, 16 masks and accepted pilot provenance
+  are read-only/protected; candidate output is in `background_layout_pilot_v1/`.
+  Candidate fingerprint resuming and recoverable review publication preserve
+  previous decisions. Near-duplicate audit and parent/pair lineage remain part
+  of final selection; at most one correlated member per pair enters a release.
+- Tests cover inset support geometry, matched prompts/seeds/token lengths,
+  incomplete/critical-scene gate failure and actual control arguments plus resume
+  preservation. No GPU generation was launched: NVIDIA driver unavailable.
+  Production stays locked; no detector or dataset release count changed.
+- CPU preflight passed, including installed runtime API and both 77-token
+  limits (max positive 54/55; max negative 56/50). All 45 tests passed.
+  Verified 365 protected inputs unchanged; preparation evidence is in
+  `docs/reviews/background_layout_preflight_20261125.json`.
+
 ## 2026-11-25 — Full source review and user-authorized artifact cleanup
 
 - User requested source review, direct deletion of rejected/unused files, and
