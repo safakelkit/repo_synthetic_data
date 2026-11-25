@@ -101,6 +101,11 @@ model feasibility is established, but its canonical work remains pending.
    color/shadow repair, with close framing for Shaver/Hammer. Production remains
    locked and training forbidden. Next freeze a scalable placement/diversity/QC
    policy; the pilot-specific rectangles/crops are not a 2,048-image policy.
+   An isolated background-completion runner is now prepared: 106 candidates
+   target the 53 missing slots without editing the pilot tree. Start with a
+   12-candidate framing check; no completion images have been generated. After
+   background acceptance, select 8 distinct valid foregrounds/class from the
+   164 existing candidates before generating measured object shortages.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 

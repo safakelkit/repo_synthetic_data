@@ -1,5 +1,29 @@
 # Experiment Log
 
+## 2026-11-25 — Additive background-completion preparation
+
+- Added a separate completion runner/config; no changes to the original pipeline
+  implementation, model config, original review CSVs or generated pilot assets.
+  The plan protects 729 source/code/config files with hashes and writes only to
+  `sdxl_fb2048_v2/background_completion_v1/`.
+- Recomputed 53 missing background slots across 35 class-scene pairs; scheduled
+  106 candidates (2 per missing slot), distinct seeds and prompt pairs. Empty
+  foreground table framing is emphasized before background scene context.
+- CPU preflight checks both cached CLIP tokenizer limits, the frozen person
+  detector hash, source/mask alignment and protected source hashes. Resumable
+  PNG provenance, recoverable manifest/review publication and preservation of
+  existing manual decisions have automated coverage. Candidate duplicate audit
+  includes original backgrounds; accepted duplicates cannot fill quotas.
+- All 31 repository tests passed; all 722 pre-existing pilot file hashes and
+  all 164 foreground source hashes were verified unchanged/valid. Preflight
+  evidence: `docs/reviews/background_completion_preflight_20261125.json`.
+- First 12 candidates form a diagnostic batch. No new background image has been
+  generated or accepted here: NVIDIA driver access was unavailable. The quota
+  remains 75 eligible slots / 53 shortages; production remains locked.
+- Foreground inventory is 164 candidates, with 8–20/class. Review 8 distinct
+  valid objects/class before generating additional objects or masks. Existing
+  16 accepted foregrounds/masks and the v4 release remain preserved.
+
 ## 2026-11-24 — Final background screening for the 128-image diversity pilot
 
 - Completed all 152 previously pending decisions: 64 accepted and 88 rejected.

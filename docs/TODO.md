@@ -23,6 +23,12 @@ accepted masks. No background decisions remain pending.
 - [x] Finish all 152 pending background decisions using scene sheets and native
   support/suspicious-object crops: 64 accepted, 88 rejected this pass. Complete
   pool: 80 accepted / 112 rejected / 0 pending; prior 16 accepts preserved.
+- [x] Implement isolated, hash-guarded background completion without changing
+  original assets/reviews: 106 candidates targeted to 53 missing slots across
+  35 pairs, with CPU preflight, resumable output and duplicate/acceptance audit.
+- [ ] Run and review the first 12 completion candidates; continue the frozen
+  schedule only after framing passes. GPU execution was unavailable in the
+  preparation session. See `GENERATION_PIPELINE.md` for commands.
 - [ ] Complete the 128-background class-scene allocation: 75 eligible slots,
   53 shortages across 35 pairs. Review/re-mark the legacy Saw support
   `bg_c08_0001` (too thin for generic composition), or replace it. Conservative

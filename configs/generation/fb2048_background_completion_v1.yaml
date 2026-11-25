@@ -1,0 +1,37 @@
+format_version: 1
+completion_id: background_completion_v1
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+review_evidence: docs/reviews/background_review_20261124.json
+output_root: data/synthetic/sdxl_fb2048_v2/background_completion_v1
+candidates_per_missing_slot: 2
+seed: 974000
+# Additive diagnostic batch: no change to the frozen pilot or production config.
+prompt_template: >-
+  Documentary photo of a broad empty {material} table in the foreground.
+  Entire clear tabletop visible, including its back edge. {view}.
+  {context} in the background. No objects on the table.
+prompt_2_template: >-
+  Real indoor correctional facility photograph. {context} behind a large
+  empty table. {lighting}. Worn practical furniture, natural perspective,
+  sharp details. Table fills the lower half, clear depth, no people.
+negative_prompt: >-
+  person, hand, tools, lighter, matches, scissors, pliers, knife, razor,
+  hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery,
+  alcohol bottle, phone, laptop, clutter, collage, sketch, CGI, blur
+negative_prompt_2: >-
+  people, silhouette, tools, electronics, bottles, clutter, text, logo,
+  watermark, panels, collage, drawing, render, blur, fisheye, glass table,
+  bed in foreground, sink in foreground, obstructed tabletop
+materials: [pale laminate, scratched wood, matte gray composite, brushed steel]
+views: [elevated oblique view, gentle diagonal view, off-center three-quarter view]
+lighting: [diffuse window daylight, neutral overhead light, soft mixed indoor light]
+guidance_scales: [4.2, 4.6, 5.0]
+contexts:
+  cell_sleeping_area: detention cell bunks and a barred window
+  cell_desk_area: detention cell walls and fixed shelving
+  cell_storage_area: detention storage lockers and closed cupboards
+  cell_wash_area: institutional wash basins against the far wall
+  communal_day_room: correctional day room chairs and windows
+  property_inspection_station: property inspection room lockers and storage racks
+  correctional_workshop: correctional workshop cabinets and empty wall panels
+  maintenance_service_area: institutional maintenance room cabinets and pipework

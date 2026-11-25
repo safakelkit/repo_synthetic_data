@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-25",
+  "status": "cpu_preflight_passed_no_gpu_generation",
+  "plan_path": "data/synthetic/sdxl_fb2048_v2/background_completion_v1/plan.json",
+  "protected_file_count": 729,
+  "original_pilot_files_verified_unchanged": 722,
+  "original_foreground_hashes_verified": 164,
+  "missing_background_slots": 53,
+  "deficient_pairs": 35,
+  "planned_candidates": 106,
+  "diagnostic_candidate_count": 12,
+  "tokenizer_lengths": {
+    "tokenizer": {
+      "limit": 77,
+      "max_positive": 52,
+      "max_negative": 53
+    },
+    "tokenizer_2": {
+      "limit": 77,
+      "max_positive": 49,
+      "max_negative": 48
+    }
+  },
+  "tests_passed": 31,
+  "cuda_execution": "not_run_nvidia_driver_unavailable",
+  "production_locked": true,
+  "training_use_forbidden": true,
+  "outputs_generated": 0
+}

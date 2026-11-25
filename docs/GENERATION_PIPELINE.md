@@ -428,3 +428,67 @@ On 2026-11-24, unused PNG outputs/controls from the separate experiments
 request. Their manifests and generation code are retained. Their old output
 paths below/in historical logs are not live image evidence. The entire current
 `sdxl_fb2048_v2` pipeline, including v3 parent artifacts, remains preserved.
+
+## Isolated background completion — 2026-11-25
+
+`complete_fb2048_backgrounds.py` and
+`configs/generation/fb2048_background_completion_v1.yaml` address only the
+measured background shortages. They leave the main configuration, original
+pilot tree, accepted finals and review CSVs unchanged. New assets live under
+`data/synthetic/sdxl_fb2048_v2/background_completion_v1/`.
+
+The plan derives 53 missing slots across 35 class-scene pairs from the recorded
+review and the current generic support gate. It schedules 106 candidates,
+2/missing slot, only for those pairs. A broad empty foreground table takes
+priority in both SDXL text encoders; scene context stays behind it. Materials,
+views, lighting and seeds vary. This is a diagnostic prompt change, not evidence
+that all new candidates will pass or that the 128-image quota is complete.
+
+`--stage plan` freezes all 729 current protected source/code/config file hashes.
+`--stage preflight` validates those hashes, foreground-mask/source alignment,
+source hashes, the frozen person-detector hash, deterministic deficit coverage,
+unique prompt pairs/seeds and both locally cached CLIP token limits on CPU.
+Generation additionally requires a clean Git tree, an available CUDA device and
+runtime tokenizer validation. It uses verified PNG provenance for restart and
+a recoverable transaction for manifest/review publication. Rerunning preserves
+already generated records and manual decisions. A conflicting partial PNG or
+source edit stops the run. Do not regenerate the plan after a source edit without
+reviewing the new source state.
+
+Start with 12 candidates to inspect whether the empty-table framing fixes the
+observed support failures:
+
+```bash
+cd /data/skelkit/repo_synthetic_data
+../env_sam3/bin/python src/generation/complete_fb2048_backgrounds.py --stage plan && \
+../env_sam3/bin/python src/generation/complete_fb2048_backgrounds.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/complete_fb2048_backgrounds.py --stage generate --gpu 0 --limit 12
+```
+
+Choose an available physical GPU for `CUDA_VISIBLE_DEVICES`; `--gpu 0` is its
+logical index. The first 12 candidates are a framing diagnostic, not a final
+selection. Inspect `background_completion_v1/review_sheets/`; record target-free,
+no-human, photorealistic and safe support-box checks in that pool's `review.csv`.
+Person-detector negatives still require visual screening. If the framing passes,
+continue the same schedule without overwriting the first batch:
+
+```bash
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/complete_fb2048_backgrounds.py --stage generate --gpu 0 && \
+../env_sam3/bin/python src/generation/complete_fb2048_backgrounds.py --stage audit
+```
+
+`audit.json` records generated/pending/accepted counts, candidate near-duplicate
+pairs against all original backgrounds and remaining class-scene slots. Accepted
+exact/perceptual duplicates cannot count toward completion. Manual acceptance
+also needs support coordinates; original thin Saw support stays excluded. The
+new pool is not merged into the original CSV or passed to the existing 16-image
+composer automatically. A later explicit pairing schedule must select distinct
+reviewed sources across the pools before any 128-image final release.
+
+After background screening, review the existing 164 foregrounds (8–20 candidates
+per class) for 8 distinct valid instances/class, then generate only actual
+shortages and segment the new selections. The existing 16 accepted foregrounds
+and masks remain intact. This session verified CPU preparation; CUDA generation
+was unavailable because the NVIDIA driver could not be accessed.
