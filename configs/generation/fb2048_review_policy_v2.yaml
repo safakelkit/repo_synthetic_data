@@ -1,0 +1,33 @@
+policy_id: fb2048_review_policy_v2
+status: prospective_review_policy
+recorded_date: '2026-11-25'
+basis: user_requested_calibration_against_accepted_cut_paste_limitations
+historical_reviews_are_immutable: true
+source_gate:
+  require_usable_for_every_class: false
+  require_large_empty_table: false
+  require_exact_prompt_fixture_match: false
+  allowed_supports: [tabletop, dry_counter, shelf, bed_top]
+  support_geometry: object_specific_bbox_or_polygon
+  global_rectangle_minimum_is_quality_rejection: false
+  insufficient_current_composer_geometry: conditional_pairing_trial
+  uncertain_small_background_objects: conditional_native_inspection
+  visible_extra_project_targets: conditional_extra_annotation
+  mild_rendering_or_perspective_artifacts: record_not_automatic_rejection
+  confirmed_humans: reject
+  confirmed_wrong_target_identity: reject
+  severe_geometry_defect: reject
+final_gate:
+  require_target_recognizable: true
+  require_all_visible_project_targets_annotated: true
+  require_valid_visible_object_labels: true
+  require_no_humans: true
+  allow_minor_shadow_color_perspective_scale_imperfections: true
+  reject_severe_floating_embedding_or_topology_failure: true
+  reject_unresolved_extra_targets: true
+  evaluate_actual_object_placement_not_background_perfection: true
+reporting:
+  do_not_rescore_original_paired_trial_as_if_predeclared: true
+  identify_policy_revision_for_source_and_final_reviews: true
+  describe_cut_paste_and_genai_residual_artifacts: true
+  target_test_feedback_allowed: false

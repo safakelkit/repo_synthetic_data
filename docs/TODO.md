@@ -30,6 +30,17 @@ placement approval remain separate gates.
   before a larger batch using the working reference path. Sleeping/washroom
   failures remain unresolved; no production-wide reliability claim is supported.
 
+## Active — pragmatic object-specific review (D039)
+
+- [x] Record prospective v2 criteria calibrated to accepted cut-paste limitations;
+  preserve original diagnostic results and source counts.
+- [x] Reclassify bed-top / discussion D / discussion E as conditional trials in a
+  separate review record; no automatic bank acceptance or deletion.
+- [ ] Trial a suitable lying object on the bed and a small object on D's counter;
+  inspect E's small vessels before deciding target-free status or extra labels.
+- [ ] Record actual target visibility/labels and the severity of imperfections;
+  do not use the old global rectangle minimum as source-quality rejection.
+
 ## Active — 128-image diversity pilot preparation
 
 - [x] Extend the background pool by 128 candidates (8/class, 2/class-scene),

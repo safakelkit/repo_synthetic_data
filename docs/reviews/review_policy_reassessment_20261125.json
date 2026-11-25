@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-25",
+  "policy_id": "fb2048_review_policy_v2",
+  "status": "prospective_policy_and_separate_reassessment",
+  "basis": "User requested less perfection-driven filtering, calibrated to documented accepted cut-paste limitations.",
+  "historical_paired_review_unchanged": true,
+  "historical_gate_unchanged": true,
+  "active_background_count_unchanged": 94,
+  "active_foreground_count_unchanged": 75,
+  "conditional_pairing_candidates": [
+    {
+      "candidate_id": "bg_layout_00_c00_uncontrolled",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/images/bg_layout_00_c00_uncontrolled.png",
+      "image_sha256": "5b140c602d62ddd831cd5219e40c40b7eaf7bbbf8e7616a871055939d089a4bc",
+      "original_review_status": "rejected",
+      "revised_source_review": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "trial_object_specific_support_and_scale"
+        ],
+        "minor_imperfections_recorded": [],
+        "final_composite_review_required": true
+      },
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": false,
+        "minor_imperfections": []
+      },
+      "next_action": "Bed-top trial for a suitable lying object; standing placement is not implied."
+    },
+    {
+      "candidate_id": "bg_layout_06_c08_uncontrolled",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/images/bg_layout_06_c08_uncontrolled.png",
+      "image_sha256": "1bea22b9db53b93012f4cc8200adc46b747660818c4fd6b12accf844c93e4ae5",
+      "original_review_status": "rejected",
+      "revised_source_review": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "trial_object_specific_support_and_scale"
+        ],
+        "minor_imperfections_recorded": [],
+        "final_composite_review_required": true
+      },
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": false,
+        "minor_imperfections": []
+      },
+      "next_action": "Trial a small object on a side counter; failed global box size is not a visual-quality rejection."
+    },
+    {
+      "candidate_id": "bg_layout_07_c03_uncontrolled",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_layout_pilot_v1/images/bg_layout_07_c03_uncontrolled.png",
+      "image_sha256": "008976c678d0b276a3a3e18afa100851dea0905375166cde67f2f9b1158b6e7c",
+      "original_review_status": "rejected",
+      "revised_source_review": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "inspect_or_annotate_extra_targets",
+          "trial_object_specific_support_and_scale"
+        ],
+        "minor_imperfections_recorded": [],
+        "final_composite_review_required": true
+      },
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "uncertain",
+        "object_specific_support_verified": false,
+        "minor_imperfections": []
+      },
+      "next_action": "Inspect small vessels, then use an empty counter patch; do not guess target identity."
+    }
+  ],
+  "not_training_ready": true,
+  "no_images_deleted": true
+}

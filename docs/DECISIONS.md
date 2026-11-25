@@ -486,3 +486,30 @@ This file records decisions that Codex must preserve unless the researcher expli
   selected sources before any larger reference-path generation batch.
 - **Evidence:** `reviews/background_layout_review_20261125.json`, active source
   inventory and `paper/BACKGROUND_LAYOUT_DIAGNOSTIC_20261125.md`; 48 tests passed.
+
+## D039 - Calibrate review strictness to usable composites, not ideal backgrounds
+
+- **Status:** User-directed prospective review revision, 2026-11-25; policy
+  `configs/generation/fb2048_review_policy_v2.yaml`.
+- **Rationale:** Accepted cut-paste data already contain approximate perspective,
+  weak/missing contact shadows and some scale/contact artifacts. Do not demand
+  perfect furniture, exact prompt fixtures or studio-quality scenes from GenAI.
+  This calibrates future review; it does not imply identical historical QC.
+- **Source decision:** A source need only support a suitable compatible object,
+  not every class. Small desks, shelves, dry counters and bed-tops can qualify.
+  A global rectangle limit or missing ideal table means a conditional pairing
+  trial, not automatic image-quality rejection. Object-specific geometry and
+  readable size are judged on the actual composite.
+- **Minor artifacts:** Record mild rendering, shadow, color, scale or perspective
+  imperfections without automatically rejecting the source/final image.
+- **Retained boundaries:** Confirmed humans, wrong target identity, severe shape
+  or placement failures, invalid labels and unresolved unannotated extra targets
+  remain failures. Uncertain small objects require inspection; annotatable extra
+  targets require complete annotation before any final acceptance.
+- **Traceability:** Keep historical thresholds and the original 4/8 vs 1/8 result.
+  Reassessment under v2 is separate, not a retrospective predeclared result.
+  No detector test performance is used to calibrate these decisions.
+- **Current cases:** Sleeping-cell bed-top plus discussion examples D/E are now
+  conditional pairing/inspection cases in
+  `reviews/review_policy_reassessment_20261125.json`; they are not yet accepted
+  training sources. Active counts remain 94 backgrounds / 75 foregrounds.

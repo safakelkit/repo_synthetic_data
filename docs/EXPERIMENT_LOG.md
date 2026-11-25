@@ -1,5 +1,27 @@
 # Experiment Log
 
+## 2026-11-25 — User-directed relaxation of perfection-driven source screening
+
+- User requested more tolerant review, noting that accepted cut-paste examples
+  are imperfect. Checked documented baseline perspective/contact/scale limitations.
+  Recorded D039 and prospective `fb2048_review_policy_v2`; no target-test metric
+  influenced this change and historical methods are not relabeled as identical QC.
+- Implemented source/composite assessment helpers: technical geometry mismatch,
+  uncertain small objects and object-specific fit can be conditional rather than
+  source rejection; mild artifacts do not alone fail a source/composite. Humans,
+  wrong identity, severe failures, invalid labels and unannotated extra targets
+  remain failures. Helpers do not infer visual facts or auto-admit sources.
+- Separately reassessed three retained images: sleeping-cell bed-top, discussion
+  D inspection counter, discussion E utility room. They now require object-specific
+  trial/native inspection under v2; they are not new accepted bank members.
+  No images were deleted and no GPU generation or composite was run in this step.
+- Kept original matched diagnostic 4/8 uncontrolled vs 1/8 Canny and the failed
+  predeclared gate unchanged. Active bank remains 94 backgrounds / 75 foregrounds.
+- Evidence: `reviews/review_policy_reassessment_20261125.json`, policy config and
+  `paper/REVIEW_POLICY_CALIBRATION_20261125.md`. All 54 tests passed, including
+  tolerance of mild artifacts, conditional small supports/uncertain objects,
+  and retained final annotation/human safeguards.
+
 ## 2026-11-25 — Review matched layout pilot and register independent source passes
 
 - Researcher generated all 16 off/on candidates. Image fingerprints, frozen

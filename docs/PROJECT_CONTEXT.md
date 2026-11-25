@@ -111,6 +111,12 @@ model feasibility is established, but its canonical work remains pending.
    integrity. Use `src/maintenance/audit_fb2048_sources.py` for current pool counts.
    Next validate real object placement on the newly selected sources before a
    larger reference-path batch. Manuscript notes record the failed condition.
+   D039 prospectively relaxes perfection-driven review: small desks, narrow
+   counters, shelves and bed-tops can be tried with suitable objects; minor
+   shadow/perspective/scale artifacts are recorded rather than auto-rejected.
+   Identity, labels, no-human and complete extra-target annotation remain gates.
+   The bed-top and discussion D/E images are conditional trials, not new bank
+   accepts. Keep original paired acceptance counts; v2 reassessment is separate.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 

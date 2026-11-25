@@ -697,3 +697,32 @@ only the inventory and diagnostic maintenance code changed intentionally.
 All 16 trial images remain comparison evidence; 12 do not count in the active
 source bank. Full review: `docs/reviews/background_layout_review_20261125.json`.
 Next verify object placement on the four selected sources before further scaling.
+
+## Prospective review calibration — D039, 2026-11-25
+
+The user requested more tolerant criteria, referencing accepted cut-paste
+imperfections. `fb2048_review_policy_v2.yaml` and `fb2048_review_policy.py` separate
+human source assessments from final-composite validity. These helpers classify
+recorded assessments; they do not infer image content or automatically admit
+conditional sources to the active registry. Existing generators, frozen reviews
+and strict composer geometry remain unchanged until object-specific placement
+is validated. A composer limitation is no longer itself an image-quality failure.
+
+A background may work for a small lighter/pack but not a laptop. Bed-tops,
+shelves and narrow dry worktops are allowed when the chosen object/pose is
+plausible. Missing ideal fixtures or slight rendering/shadow/perspective/scale
+imperfections are recorded rather than used as automatic rejection grounds.
+Final targets must still be recognizable and correctly labeled; all visible
+project targets need annotation, humans are excluded and severe geometry failures
+remain unacceptable. Ambiguous small vessels are conditional inspection cases,
+not confirmed targets and not automatically certified target-free backgrounds.
+
+Three retained diagnostic images were separately reassessed as conditional:
+`bg_layout_00_c00_uncontrolled` (lying-object bed-top trial),
+`bg_layout_06_c08_uncontrolled` (discussion D: small-object counter trial), and
+`bg_layout_07_c03_uncontrolled` (discussion E: inspect small vessels, then verify
+an empty counter patch). No new final acceptances or image deletions occurred;
+active source counts remain 94/75. Review under v2 does not alter the original
+matched-trial 4/8 vs 1/8 counts or make the failed controlled setting successful.
+The next step is actual object-specific composition, not another broad generation
+batch or a retrospective threshold change. Record policy IDs with future reviews.
