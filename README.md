@@ -19,19 +19,21 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
 - SDXL improves Aerosol can across all three domains at several quantities, but
   does not resolve the hard-domain collapse for Matches, Pliers, Shaver, and
   Battery. Qwen remains pending.
-- The SDXL-FB2048 follow-up has an assistant-reviewed, finalized 16-image
-  `final_placement_v4` pilot. Current pools contain 212 backgrounds across the
-  original and completion pools, plus 164 foreground candidates; 82 backgrounds, 16
-  foregrounds and 16 masks are accepted. Background screening is complete
-  (130 rejected, none pending). The 128-image allocation has 77 eligible
-  class-scene slots and 51 shortages. One preserved pilot support box needs re-review before general composition.
-  Twelve final images are unchanged from v3; four use deterministic geometry
-  repair. Production remains locked and no FB2048 detector has been trained.
-  The first 12 completion candidates yielded 2 accepts; the table-first
-  diagnostic failed scene fidelity. The v2 scene-first diagnostic produced
-  8 rejects (support/target contamination). Both unfinished schedules are
-  stopped after diagnosis; prioritize existing-source reframing/support review.
-  Next freeze a scalable placement/diversity/QC policy before production.
+- The SDXL-FB2048 follow-up has an assistant-reviewed 16-image
+  `final_placement_v4` pilot. After source review and authorized cleanup,
+  **90 backgrounds and 75 quality-screened foreground candidates remain**.
+  The pilot keeps its original 16 selected foregrounds and 16 accepted masks;
+  59 additional source-quality passes still need selection and segmentation.
+  Eight prior background support rejections were corrected. Background quota
+  readiness is 82/128 slots (46 missing); foreground count shortage is at
+  least 53 before final placement review. Production remains locked.
+- Cleanup removed 122 background images, 89 object images, 67 obsolete preview
+  artifacts and 132 periodic training checkpoints: 410 files / 10.34 GB.
+  Accepted pilot sources/finals, v3 provenance, all cut-paste data, evaluation
+  plots and every completed run's `best.pt`/`last.pt` were preserved. Failed
+  v1/v2 completion schedules are retired; new schedules must use active inventories.
+  Evidence: `docs/reviews/active_source_inventory_20261125.json` and
+  `docs/reviews/artifact_cleanup_20261125.json`.
 - The revised FB2048 workflow gates background generation on reviewed
   foreground masks, checks background schedule diversity, and preserves a clean
   final set before any optional 75% clean / 25% light degradation experiment.

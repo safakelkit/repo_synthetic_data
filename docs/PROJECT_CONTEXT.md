@@ -88,30 +88,20 @@ model feasibility is established, but its canonical work remains pending.
 
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
-2. The current FB2048 pools contain 212 backgrounds (192 original + 12 v1
-   completion + 8 v2) and 164 foreground candidates, with 82 accepted backgrounds,
-   16 accepted foregrounds and 16 accepted masks. Background decisions are
-   complete: 130 rejected, none pending. For the 128-image plan, 77 class-scene
-   slots pass the current support gate; 51 slots need replacement or further
-   support review. The preserved Saw background `bg_c08_0001` has a legacy support box below the
-   generic composer minimum; the v4 custom placement remains unchanged.
-   `pilot/final_placement_v4/release_manifest.json` records `pilot_accepted`
-   after assistant screening of all 16 finals. Twelve finals are inherited
-   byte-identically from v3; Scissors, Shaver, Hammer and Saw use deterministic
-   color/shadow repair, with close framing for Shaver/Hammer. Production remains
-   locked and training forbidden. Next freeze a scalable placement/diversity/QC
-   policy; the pilot-specific rectangles/crops are not a 2,048-image policy.
-   The first 12 isolated completion candidates were reviewed: 2 accepted and
-   10 rejected. Table-first prompts lost scene identity, so the remaining 94
-   v1 candidates must not be continued unchanged. The separate v2 scene-first
-   plan accounts for those 2 accepts: 102 candidates target 51 open slots,
-   starting with 8 candidates covering every scene family. Those 8 are now
-   reviewed: 0 accepted / 8 rejected; support is missing/thin or target objects
-   contaminate the scene. Do not continue the remaining 94 v2 jobs unchanged.
-   A desk-crop feasibility preview is promising but not an accepted source;
-   prioritize measured non-destructive framing/support rescue before another batch.
-   After background acceptance, select 8 distinct valid foregrounds/class from
-   the 164 existing candidates before generating measured object shortages.
+2. After full object-source review and background rejection recheck, active
+   FB2048 pools contain 90 backgrounds and 75 quality-screened foregrounds.
+   122 background images and 89 foreground images were pruned; metadata is in
+   each pool's `.history/cleanup_20261125/` and `pruned_records`. Eight background
+   support boxes were corrected before deletion. All source-quality decisions
+   are complete. `foregrounds/source_quality_review.csv` is the 75-source bank;
+   `foregrounds/review.csv` deliberately retains the exact 16 pilot selections.
+   Its 59 pending rows mean pending new-batch selection, not unreviewed quality.
+   Sixteen masks and the 16-image v4 release remain unchanged. Background quota
+   readiness is 82/128, with 46 open slots; the source-count foreground shortage
+   is at least 53 for 8/class. The legacy Saw support remains excluded from the
+   generic composer gate. Failed completion schedules are retired, not resumable
+   after pruning. Plan from the active inventory, then review scale, geometry,
+   masks and final placement before any 128-image release or production unlock.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 
@@ -129,11 +119,14 @@ model feasibility is established, but its canonical work remains pending.
 - Do not claim planned components as implemented without code and verified run
   evidence.
 
-## Local artifact status (verified 2026-11-24)
+## Local artifact status (verified 2026-11-25)
 
 The historical canonical SDXL image files were deleted in the earlier requested
-reset; its 11-run combined detector evidence is preserved in `runs/train/` and
-`runs/evaluation/`. The current FB2048 root, source candidates, masks, v3 parent,
-v4 release and review figures remain local. Retired standalone shape-guided
-preview images were cleaned on 2026-11-24; their manifests remain as historical
-metadata. See `RESULTS_SUMMARY.md` for the figure locations.
+reset; detector results, evaluation plots, and all `best.pt`/`last.pt` files are
+preserved. Authorized cleanup now removed 410 obsolete/rejected files (10.34 GB),
+including 132 periodic optimizer-bearing checkpoints from completed runs. Active
+FB2048 sources, masks, v3 parent, v4 release and the saw replay remain local.
+Cut-paste images/labels, the 527 eligible background pool and 2,750 object assets
+are unchanged. Its 2,048-image release used 497 backgrounds and 1,744 object assets.
+See `reviews/artifact_cleanup_20261125.json` for exact deletions and
+`reviews/active_source_inventory_20261125.json` for current source counts.

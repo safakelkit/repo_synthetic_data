@@ -414,3 +414,24 @@ This file records decisions that Codex must preserve unless the researcher expli
   code/configuration history, detector checkpoints and evaluation plots.
   Retired standalone shape-guided PNGs were deleted on 2026-11-24 as requested;
   their manifest metadata and path/hash deletion inventory are preserved.
+
+## D036 - Retain reviewed active sources and prune rejected/obsolete bytes
+
+- **Status:** User-authorized and completed, 2026-11-25.
+- **Source retention:** Keep 90 background images and 75 source-quality accepted
+  foreground images. Preserve exact 16 pilot foreground selections, masks and
+  v4 release. Eight earlier background support rejections were corrected.
+- **Deletion:** Remove 122 rejected background images, 89 rejected object images,
+  obsolete unaccepted/duplicate previews and periodic checkpoints from completed
+  training. Keep best/last checkpoints, cut-paste assets/data, real source data,
+  evaluation evidence, v3 provenance and saw replay.
+- **Provenance:** Keep original manifests/reviews in `.history/cleanup_20261125/`,
+  plus generation/review tombstones in `pruned_records`. Reserve deleted attempts
+  in the candidate extender. Failed completion plans are retired after pruning;
+  new generation schedules must use current active inventories.
+- **Boundary:** Source-quality acceptance does not select a source for a batch,
+  approve a mask or approve final placement. Existing pilot selections remain
+  frozen. Production stays locked and no detector-result claim changes.
+- **Evidence:** `reviews/artifact_cleanup_20261125.json` and
+  `reviews/active_source_inventory_20261125.json`; 410 deletions / 10.34 GB,
+  4,992 protected files unchanged, 41 tests passed.

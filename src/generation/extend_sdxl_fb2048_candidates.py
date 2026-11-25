@@ -64,6 +64,11 @@ def next_attempts(records: list[dict[str, Any]], class_id: int, count: int) -> l
     return attempts
 
 
+def next_manifest_attempts(manifest: dict[str, Any], class_id: int, count: int) -> list[int]:
+    """Reserve pruned candidate IDs so cleanup never recycles their seeds/paths."""
+    return next_attempts(manifest["records"] + manifest.get("pruned_records", []), class_id, count)
+
+
 def append_review_rows(
     existing: list[dict[str, str]], records: list[dict[str, Any]], reason: str,
     fields: list[str],
@@ -162,7 +167,7 @@ def main() -> None:
     prompts = []
     negative_prompts = []
     attempts_by_class = {
-        class_id: next_attempts(records, class_id, count_per_class)
+        class_id: next_manifest_attempts(manifest, class_id, count_per_class)
         for class_id in class_ids
     }
     assignments = {int(key): value for key, value in scenes["class_to_scene_families"].items()}

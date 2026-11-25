@@ -9,9 +9,10 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
 training is forbidden, and no FB2048 detector result exists. Historical entries
-below retain earlier milestones; current candidate counts are 212 backgrounds
-(192 original + 12 v1 completion + 8 v2), 164 foregrounds, 82 accepted backgrounds,
-16 accepted foregrounds and 16 accepted masks. No background decisions remain pending.
+below retain earlier milestones. Active sources after cleanup: 90 backgrounds,
+75 quality-screened foregrounds, 16 selected foregrounds and 16 accepted masks.
+There are no pending source-quality decisions. New-batch selection and final
+placement approval remain separate gates.
 
 ## Active — 128-image diversity pilot preparation
 
@@ -34,18 +35,28 @@ below retain earlier milestones; current candidate counts are 212 backgrounds
 - [x] Review the first 8 v2 candidates: 0 accepted / 8 rejected (6 insufficient
   supports, 2 target-free failures/uncertainty). Preserve outputs; do not run
   the remaining 94 v2 candidates with unchanged conditioning.
-- [ ] Review crop/reframing feasibility on existing support rejects before
-  another generation batch. One desk-crop analysis preview is promising, but
-  remains unaccepted and uncounted; validate source fidelity and object scale.
-- [ ] Complete the 128-background class-scene allocation: 77 eligible slots,
-  51 shortages. Review/re-mark the legacy Saw support
-  `bg_c08_0001` (too thin for generic composition), or replace it. Conservative
-  support rejections can be revisited with a better placement method before
-  generating measured replacements. The earlier five-slot estimate was only
-  an initial-triage lower bound; no replacement generation was launched.
-  See `reviews/background_review_20261124.json` for decisions and quotas.
-- [ ] Review the existing 164 foreground candidates to select 8 distinct objects
-  per class; generate only measured shortages, then segment and review them.
+- [x] Recheck prior support rejects before cleanup; rescue 8 native-verified
+  surface boxes. The earlier desk-crop overlay remains analysis evidence only;
+  its rejected source was pruned and is not an active dataset candidate.
+- [ ] Validate object scale/contact on retained supports before preparing new
+  targeted candidates for the remaining allocation gaps.
+- [x] Complete full foreground source-quality review and background rejection
+  recheck: retain 75 objects and 90 backgrounds; rescue 8 support rejections.
+- [x] Delete 122 rejected background images, 89 rejected object images, obsolete
+  preview assets and 132 completed-run periodic checkpoints; verify 4,992 protected
+  files unchanged and preserve cut-paste/evaluation/best/last artifacts.
+- [ ] Complete the 128-background class-scene allocation: 82 eligible slots,
+  46 shortages. Review/re-mark the legacy Saw support
+  `bg_c08_0001` (too thin for generic composition), or replace it. Rejected raw
+  files have been pruned; archived generation metadata is historical evidence,
+  and new source proposals require fresh review. The earlier five-slot estimate was only
+  an initial-triage lower bound; subsequent diagnostics and cleanup are recorded
+  in the experiment log.
+  See `reviews/active_source_inventory_20261125.json` for current quotas.
+- [ ] Build a new selection from the 75 source-quality passes for 8/class:
+  minimum count shortage 53; 59 retained additional candidates still need masks.
+  Preserve the exact existing 16 pilot selections/masks. Failed v1/v2 completion
+  schedules are retired after pruning; replan from active inventories.
 - [ ] Implement/review source-specific support placement and assemble 128
   distinct pairs. No 128-image composition has been run; production stays locked.
 

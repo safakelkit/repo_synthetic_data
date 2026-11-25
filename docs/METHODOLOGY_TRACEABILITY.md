@@ -350,9 +350,9 @@ Pilot and source-pool evidence, updated 2026-11-25:
 
 | Item | Value / boundary |
 |---|---|
-| Current source pools | 212 backgrounds across original + v1/v2 completion (82 accepted / 130 rejected / 0 pending); 164 foregrounds (16 accepted) |
-| 128-image background readiness | 77/128 class-scene slots; 51 shortages; includes exclusion of legacy thin Saw support |
-| Review evidence | `docs/reviews/background_review_20261124.json` plus v1/v2 diagnostic reports; all 212 source reviews complete |
+| Current source pools | 90 retained backgrounds; 75 source-quality accepted foregrounds; original 16 pilot foreground selections preserved |
+| 128-image background readiness | 82/128 class-scene slots; 46 shortages; includes exclusion of legacy thin Saw support |
+| Review and retention evidence | `docs/reviews/active_source_inventory_20261125.json`, `foreground_source_review_20261125.json`, `artifact_cleanup_20261125.json`; 8 background rejections rescued |
 | Segmentation | 16 accepted masks, current source alignment verified |
 | Final pilot | 16 images at 1024x1024, one per class; assistant review accepted |
 | Repair | 12 finals copied from v3; 4 deterministic color/shadow repairs |
@@ -370,3 +370,13 @@ inherited from the reviewed source pools and supplemented by manual final checks
 No detector effectiveness result follows from this pilot. Historical canonical
 SDXL images and the retired standalone shape-guided preview images are no longer
 local; method/configuration history, checkpoints and numerical evaluations remain.
+
+Cleanup provenance amendment (2026-11-25): 122 background source images and
+89 foreground source images were removed after review, with active manifests
+filtered and all original generation/review metadata archived. Foreground bank
+quality (75) is separate from frozen pilot selection (16) and accepted masks (16).
+The 132 removed periodic checkpoints belonged to completed runs; every `best.pt`,
+`last.pt`, evaluation artifact and cut-paste output was hash-verified unchanged.
+Cut-paste source use was recomputed from all 2,048 metadata rows: 497 unique
+backgrounds and 1,744 unique object assets (527 background / 2,750 object eligible
+pools). Nested quantities are overlapping prefixes, not disjoint generated sets.

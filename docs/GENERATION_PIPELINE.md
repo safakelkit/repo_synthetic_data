@@ -7,27 +7,25 @@ and has no detector result until generation, QC, release, and training finish.
 ## Current checkpoint — verified 2026-11-25
 
 `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/` is the current
-assistant-reviewed pilot: 16 images, 16 accepted review rows and a
-`release_manifest.json` with `status: pilot_accepted` and
-`training_use_forbidden: true`. Production remains locked. Source pools contain
-192 original background candidates plus 20 completion candidates, 164 foreground
-candidates and 16 accepted masks.
-The v4 repair copies 12 finals from v3 and rebuilds four deterministically;
-the v3 parent and source pools are required provenance, not cleanup targets.
-Next freeze a scalable geometry/diversity/QC policy before production. The
-128-background extension completed; it is source-pool expansion, not a 128-image
-final release. The original 192-image pool remains at 80 accepted / 112 rejected.
-The first 12 v1 completion candidates add 2 accepts and 10 rejects; the v2
-diagnostic adds 8 rejects: 212 total, 82 accepted / 130 rejected / none pending. All 152 former pending rows have recorded decisions
-and accepted new rows have verified support rectangles. Under the 2-per-class-scene
-allocation, 77 slots meet the current support gate and 51 slots
-need replacement or further support review. The preserved pilot Saw support
-`bg_c08_0001` is too thin for the generic composer and excluded from that quota
-readiness count; do not change its existing v4 provenance. The 16-image default
-source gate is not a 128-image pairing schedule. No 128-image composition ran.
-Evidence: `backgrounds/review_sheets/pilot128/final_review/` and versioned
-`docs/reviews/background_review_20261124.json`. The absence of dHash collisions does not establish
-semantic diversity or final composition correctness.
+assistant-reviewed 16-image pilot, still `pilot_accepted` and training-forbidden.
+After authorized review and cleanup, active pools hold 90 background images and
+75 source-quality accepted foregrounds. The exact 16 selected foregrounds and
+16 masks remain unchanged; 59 additional quality passes await new-batch selection
+and segmentation. The 128-image allocation has 82 eligible background slots and
+46 shortages, plus a minimum foreground count shortage of 53. The legacy thin
+Saw support is preserved but excluded from generic composition readiness.
+
+Eight background support rejections were corrected; 122 rejected background
+images and 89 rejected foreground images were deleted. Active manifests and
+review IDs match retained files; original metadata and deletion records are
+archived. `pruned_records` reserve deleted candidate IDs/seeds. Foreground bank
+quality is in `foregrounds/source_quality_review.csv`; the separate `review.csv`
+retains the frozen 16-image pilot selection (its other pending rows mean pending
+new-batch selection). Neither source-quality acceptance nor a crop proposal is
+final-composite approval. No 128-image final composition or detector run exists.
+Failed v1/v2 completion commands below are historical and cannot resume after
+cleanup. Current evidence: `docs/reviews/active_source_inventory_20261125.json`,
+`foreground_source_review_20261125.json` and `artifact_cleanup_20261125.json`.
 
 ## Executed SDXL baseline — preserved
 
@@ -555,3 +553,42 @@ quota counts. Prioritize such measured non-destructive source reframing before
 another broad text-only batch; validate framing, retained context, readability
 and object scale before accepting derived assets. Foreground generation remains
 behind background acceptance and existing-object selection.
+
+## Authorized source and storage cleanup — 2026-11-25
+
+Source review covered all 164 foreground candidates and rechecked all 130 prior
+background rejections. Seventy-five foreground sources passed; 89 source images
+were deleted. Eight previously rejected backgrounds were recovered with visually
+checked native-resolution surface rectangles; 122 remaining rejected background
+images were deleted. The final active background count is 90 (88 original + 2
+v1 completion). Original accepted pilot sources/reviews and all 16 masks/finals
+were retained. Selected pilot source rows were preserved; additional quality
+passes are not automatically selected or segmented.
+
+Each affected pool stores its original manifest/review under
+`.history/cleanup_20261125/`. Active `records` and CSV rows contain retained sources;
+`pruned_records` retain deleted identities, generation parameters and prior review
+metadata. Candidate extension reserves those attempts to prevent ID/seed reuse.
+Failed completion folders have `retired_after_cleanup.json`; their frozen plans
+are historical evidence, not executable continuation plans after source pruning.
+The main generation configuration and core pipeline are unchanged.
+
+`src/maintenance/prune_reviewed_artifacts.py` applied an exact SHA-256/size checked
+plan. It removed 410 files / 10,343,657,584 bytes, including 67 obsolete unaccepted
+or duplicate preview assets and 132 periodic checkpoints from 11 completed runs.
+All evaluation evidence, cut-paste outputs, best/last checkpoints, accepted v3/v4
+artifacts, masks and saw replay were protected (4,992 files verified unchanged).
+The original real datasets and cut-paste object/background banks were not pruned.
+Review contact sheets and small provenance records remain as audit evidence.
+
+The cleanup application plan represents the pre-cleanup state and must not be
+reapplied. A read-only post-cleanup audit is available:
+
+```bash
+cd /data/skelkit/repo_synthetic_data
+../env_sam3/bin/python src/maintenance/prune_reviewed_artifacts.py --audit-only
+```
+
+Historical source-dependent tests inspect the retained frozen schedule metadata;
+active-source integrity and mask alignment were independently revalidated after
+pruning. All 41 tests passed after cleanup. Production stays locked.

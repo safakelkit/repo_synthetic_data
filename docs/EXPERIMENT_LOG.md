@@ -1,5 +1,42 @@
 # Experiment Log
 
+## 2026-11-25 — Full source review and user-authorized artifact cleanup
+
+- User requested source review, direct deletion of rejected/unused files, and
+  cut-paste inventory counts. Reviewed all 164 foreground candidates on class
+  sheets with a targeted native battery-terminal check; 75 quality passes,
+  89 rejects. Preserved all original 16 pilot selections. Prior phone source
+  `fg_c14_0131` passes bank identity but remains unselected for the frozen pilot.
+- Rechecked all 130 prior background rejects, with native surface crops for
+  rescue proposals. Corrected 8 support-box false rejections; retained 90 total
+  backgrounds and deleted the other 122 source images. Historical counts below
+  describe the pre-cleanup state and are superseded for active inventory.
+- Applied SHA-256/size checked cleanup: 410 files, 10,343,657,584 bytes removed.
+  Besides source rejects, removed 67 obsolete unaccepted/duplicate preview assets
+  and 132 periodic optimizer-bearing checkpoints from 11 completed 60-epoch runs.
+  Kept best/last checkpoints, all cut-paste outputs, evaluation plots/data,
+  original real datasets, accepted v3/v4 artifacts, masks and saw replay.
+  Verified 4,992 protected file hashes unchanged. User paper edits were untouched.
+- Active manifests/review IDs now match retained bytes. Archived original metadata
+  under each pool's `.history/cleanup_20261125/`; `pruned_records` retain generation
+  history and reserve deleted IDs in the candidate extender. Failed v1/v2 plans
+  are explicitly retired. The original core pipeline/config remain unchanged.
+- Source quality is fully reviewed: foreground `source_quality_review.csv` has
+  75 accepts; canonical `review.csv` keeps exact 16 pilot selections and 59 rows
+  pending new-batch selection. These are not pending quality judgments. No new
+  masks or final composites were produced. Mask/source alignment still passes.
+- Background quota readiness: 82/128 slots, 46 shortages. Minimum object-count
+  shortage: 53 for 8/class. No retained background dHash <=4 collision or retained
+  within-class foreground dHash <=3 pair was found; this is not semantic-diversity
+  or final-placement proof. Thin legacy Saw support remains excluded.
+- Cut-paste metadata confirms 2,048 image/label pairs, 497 unique backgrounds and
+  1,744 unique object assets; eligible pools contain 527 backgrounds and 2,750
+  objects. The 512/1,024/1,536/2,048 manifests are nested prefixes.
+- Evidence: `docs/reviews/artifact_cleanup_20261125.json`,
+  `active_source_inventory_20261125.json`, `foreground_source_review_20261125.json`.
+  Forty-one tests passed after pruning; production remains locked and detector
+  results are unchanged.
+
 ## 2026-11-25 — V2 eight-scene diagnostic completed and reviewed
 
 - Researcher generated all 8 diagnostic candidates. Audit verified original/v1

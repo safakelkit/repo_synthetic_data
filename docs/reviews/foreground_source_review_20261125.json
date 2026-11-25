@@ -1,0 +1,664 @@
+{
+  "date": "2026-11-25",
+  "scope": "full_source_quality_review_not_mask_or_final_placement_approval",
+  "accepted": 75,
+  "rejected": 89,
+  "decisions": {
+    "fg_c00_0000": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c00_0049": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c00_0098": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c00_0147": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c00_0036": {
+      "decision": "rejected",
+      "reason": "multi_panel_collage"
+    },
+    "fg_c00_0045": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c00_0094": {
+      "decision": "rejected",
+      "reason": "separate_parts"
+    },
+    "fg_c00_0143": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c01_0043": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c01_0092": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c01_0141": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c01_0030": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c01_0079": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c01_0080": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c01_0129": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c01_0018": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0086": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0135": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0016": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0065": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0114": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0123": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0012": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_0061": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c02_control_0000": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c02_control_0001": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c02_control_0002": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c02_control_0003": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_0121": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c03_0010": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_0059": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_0108": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c03_0157": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_0006": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_0055": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c03_0096": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c03_control_0000": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c03_control_0001": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_control_0002": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c03_control_0003": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0004": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0053": {
+      "decision": "rejected",
+      "reason": "blade_only_missing_handle"
+    },
+    "fg_c04_0102": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0151": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0032": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0041": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0090": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c04_0139": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0047": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0088": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0137": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0026": {
+      "decision": "rejected",
+      "reason": "not_a_recognizable_shaving_razor"
+    },
+    "fg_c05_0075": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0084": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0133": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c05_0022": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c06_0082": {
+      "decision": "rejected",
+      "reason": "cropped_and_malformed_head"
+    },
+    "fg_c06_0131": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c06_0020": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c06_0069": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c06_0118": {
+      "decision": "rejected",
+      "reason": "wrong_class_pliers"
+    },
+    "fg_c06_0127": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c06_0008": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c06_0057": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c07_0125": {
+      "decision": "rejected",
+      "reason": "exploded_packaging_and_multiple_parts"
+    },
+    "fg_c07_0014": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c07_0063": {
+      "decision": "rejected",
+      "reason": "generic_box_without_verified_cigarette_identity"
+    },
+    "fg_c07_0104": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c07_0153": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c07_0002": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c07_0051": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c07_0100": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0000": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0049": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0098": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0147": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0036": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0045": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0094": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_0143": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_control_0001": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_control_0002": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_control_0003": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_control_0004": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c08_control_0005": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c08_control_0006": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c08_control_0007": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c08_control_0008": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c09_0043": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c09_0092": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c09_0141": {
+      "decision": "rejected",
+      "reason": "visible_human_hand"
+    },
+    "fg_c09_0030": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c09_0079": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c09_0080": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c09_0129": {
+      "decision": "rejected",
+      "reason": "wrong_class_chisel_or_fork_tip"
+    },
+    "fg_c09_0018": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c10_0086": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c10_0135": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c10_0016": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c10_0065": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c10_0114": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c10_0123": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c10_0012": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c10_0061": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_0145": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c11_0010": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_0067": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c11_0124": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_0181": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_0046": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_0055": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_0104": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_control_0000": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_control_0001": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c11_control_0002": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_control_0003": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c11_retry_0004": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_retry_0005": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_retry_0006": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_retry_0007": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_retry_0008": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_retry_0009": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c11_retry_0011": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c11_retry_0012": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c12_0004": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0053": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0102": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0151": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0032": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0041": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0090": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_0139": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0000": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0001": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0002": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0003": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0005": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0006": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0007": {
+      "decision": "rejected",
+      "reason": "malformed_or_ambiguous_class_identity_or_multiple_objects"
+    },
+    "fg_c12_control_0008": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c13_0047": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c13_0088": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c13_0137": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c13_0026": {
+      "decision": "rejected",
+      "reason": "decanter_like_identity_not_single_spirits_bottle"
+    },
+    "fg_c13_0075": {
+      "decision": "rejected",
+      "reason": "open_bottle_missing_stop_or_cap"
+    },
+    "fg_c13_0084": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c13_0133": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c13_0022": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c14_0082": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c14_0131": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c14_0020": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c14_0069": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c14_0118": {
+      "decision": "rejected",
+      "reason": "two_phones"
+    },
+    "fg_c14_0127": {
+      "decision": "rejected",
+      "reason": "two_phones"
+    },
+    "fg_c14_0008": {
+      "decision": "rejected",
+      "reason": "stacked_phones"
+    },
+    "fg_c14_0057": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0125": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0014": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0063": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0104": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0153": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0002": {
+      "decision": "rejected",
+      "reason": "detached_extra_keyboard_or_screen_components"
+    },
+    "fg_c15_0051": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    },
+    "fg_c15_0100": {
+      "decision": "accepted",
+      "reason": "single_recognizable_complete_object_source_quality_pass"
+    }
+  }
+}

@@ -125,3 +125,10 @@ FB2048 v4 has 16 assistant-reviewed pilot images and a pilot acceptance
 manifest, but no trained detector or performance plot. Its images illustrate
 generation/QC only. Do not combine them with the completed SDXL baseline metrics
 as though that baseline was retrained using this pipeline.
+
+Storage audit on 2026-11-25 preserved every evaluation artifact and all completed
+runs' `best.pt`/`last.pt`; only periodic epoch checkpoints were pruned. Cut-paste
+still has 2,048 generated image/label pairs, using 497 unique backgrounds from
+527 eligible and 1,744 unique object assets from 2,750 eligible. Its four quantities
+are nested subsets. Current FB2048 source retention (90 backgrounds / 75 objects)
+is generation-preparation evidence, not new detector training or performance.
