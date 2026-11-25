@@ -1,0 +1,746 @@
+{
+  "date": "2026-11-25",
+  "reviewer": "assistant_visual_screen_not_researcher_approval",
+  "policy_id": "fb2048_review_policy_v2",
+  "original_trial": {
+    "images": 12,
+    "accepted": 4,
+    "rejected_for_overscale": 8
+  },
+  "post_review_scale_repair": {
+    "images": 8,
+    "accepted": 4,
+    "review_pending": 4,
+    "predeclared": false,
+    "inspection_size_divisor": 3,
+    "utility_size_divisor": 4
+  },
+  "scale_basis": "Visual ratio to cabinets/counter height; no calibrated metric depth. Reductions chosen after v1 review.",
+  "paired_method_finding": "No clear categorical pass/fail advantage of mild color/shadow in this small visual diagnostic. Not detector evidence.",
+  "active_registered_backgrounds": 94,
+  "quality_screened_foregrounds": 75,
+  "accepted_masks": 16,
+  "no_sources_registered": true,
+  "training_use_forbidden": true,
+  "target_test_used": false,
+  "historical_canny_trial_unchanged": true,
+  "source_reviews": [
+    {
+      "candidate_id": "bg_layout_00_c00_uncontrolled",
+      "tested_class_ids": [
+        1,
+        14
+      ],
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [],
+        "final_composite_review_required": true
+      },
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_layout_06_c08_uncontrolled",
+      "tested_class_ids": [
+        0,
+        12
+      ],
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [],
+        "final_composite_review_required": true
+      },
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_layout_07_c03_uncontrolled",
+      "tested_class_ids": [
+        0,
+        12
+      ],
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "uncertain",
+        "object_specific_support_verified": true
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "inspect_or_annotate_extra_targets"
+        ],
+        "minor_imperfections_recorded": [],
+        "final_composite_review_required": true
+      },
+      "registered_in_active_bank": false
+    }
+  ],
+  "records": [
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "bed_phone_paste",
+      "bbox_xyxy": [
+        352,
+        844,
+        446,
+        922
+      ],
+      "image_sha256": "418fd923c716437a5fd0f5ddd115f03ebb5cd01243cf92b99fc79c3c02f229e8",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "bed_phone_mild_match_shadow",
+      "bbox_xyxy": [
+        352,
+        844,
+        446,
+        922
+      ],
+      "image_sha256": "823d9ef368e0ba4f161e7324819fd310db53fb7e4dba8eb50b4b0e38cfcd9293",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "bed_matches_paste",
+      "bbox_xyxy": [
+        347,
+        844,
+        451,
+        922
+      ],
+      "image_sha256": "e323a0063668ad1286423c22fa1cb8206806c68e167ad16fb423418ad3371979",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "bed_matches_mild_match_shadow",
+      "bbox_xyxy": [
+        347,
+        844,
+        451,
+        922
+      ],
+      "image_sha256": "9dbdcd67799de4d9234b171f2a84eef6a7082cfb74f47ae4cbc58623d67f31f9",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "inspection_lighter_paste",
+      "bbox_xyxy": [
+        807,
+        505,
+        841,
+        572
+      ],
+      "image_sha256": "0cb8cb12fed5bedc3af799d96abbecedc2b5cd74fc54e1f1ba47ad7b2371321a",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "inspection_lighter_mild_match_shadow",
+      "bbox_xyxy": [
+        807,
+        505,
+        841,
+        572
+      ],
+      "image_sha256": "1b52c2d6876cb7830abc29b8cab5bc92460cfa70fac8de4f84c66f7994a48715",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "inspection_battery_paste",
+      "bbox_xyxy": [
+        807,
+        521,
+        840,
+        572
+      ],
+      "image_sha256": "15af41cba6ac2b56c86f548003ba72d470cb3780715db2f6c0c62665d619731a",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "inspection_battery_mild_match_shadow",
+      "bbox_xyxy": [
+        807,
+        521,
+        840,
+        572
+      ],
+      "image_sha256": "4d6aa3e0417c3f368cf89f85484513c8ba3204c8a55ba994f53a913bb3023f0d",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "utility_lighter_paste",
+      "bbox_xyxy": [
+        700,
+        453,
+        734,
+        520
+      ],
+      "image_sha256": "ace00f799df491155eb51cbcd604b292165a3c9e6711ff8835f9b9ab46d8689d",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "utility_lighter_mild_match_shadow",
+      "bbox_xyxy": [
+        700,
+        453,
+        734,
+        520
+      ],
+      "image_sha256": "9ada02679bf61b6b6a0decc310d7516809236afb53fbb6757eb03b190b4d2f6b",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "utility_battery_paste",
+      "bbox_xyxy": [
+        700,
+        469,
+        733,
+        520
+      ],
+      "image_sha256": "8301a74ce17a3502a0dcb79124fc36d3eb98ff3c740afbd949b976a9530b7e47",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_pilot_v1",
+      "candidate_id": "utility_battery_mild_match_shadow",
+      "bbox_xyxy": [
+        700,
+        469,
+        733,
+        520
+      ],
+      "image_sha256": "49a117ba4a30f0515f6d0e8a90e27f5c8e3d6ce42f1f6ec6f2273e06bba4ac4c",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": false,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "rejected",
+        "reasons": [
+          "no_severe_geometry_failure"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization"
+        ]
+      },
+      "notes": "Oversized versus cabinet/counter height; revise object size, do not reject background. Superseded by separate scale_v2 diagnostic."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "inspection_lighter_paste",
+      "bbox_xyxy": [
+        818,
+        550,
+        829,
+        572
+      ],
+      "image_sha256": "b829812bf2db5028e64bdc4a0215f662c7d8093068a93366970e5e4d583eb25b",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "inspection_lighter_mild_match_shadow",
+      "bbox_xyxy": [
+        818,
+        550,
+        829,
+        572
+      ],
+      "image_sha256": "8eb2ea5d9676a193c14b7021fce69ff4035f664f76752f38ca75605efb403901",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "inspection_battery_paste",
+      "bbox_xyxy": [
+        818,
+        555,
+        829,
+        572
+      ],
+      "image_sha256": "4bd9167797cd126a1319fde30f8b5460c15c8fe7a29c265d9fdca779e3633a8c",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "inspection_battery_mild_match_shadow",
+      "bbox_xyxy": [
+        818,
+        555,
+        829,
+        572
+      ],
+      "image_sha256": "0ad217b4c5ef2fcf3ac363e8e43cd0bf16d1b8d05632ae33df1305d6a6ed3e24",
+      "assessment": {
+        "target_recognizable": true,
+        "all_project_targets_annotated": true,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "accepted",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "small target; approximate perspective/lean"
+        ]
+      },
+      "notes": "Assistant visual diagnostic pass; no researcher production approval or training release."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "utility_lighter_paste",
+      "bbox_xyxy": [
+        712,
+        503,
+        721,
+        520
+      ],
+      "image_sha256": "c5cb71d56da79de7e69ade4cb5d05f37a226e2edfa422161bf732af8480a5ae0",
+      "assessment": {
+        "target_recognizable": null,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "review_pending",
+        "reasons": [
+          "target_recognizable",
+          "all_project_targets_annotated"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "notes": "Small primary object: class readability requires researcher check. Background vessels unresolved; inserted-primary-only annotation cannot certify full-scene coverage."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "utility_lighter_mild_match_shadow",
+      "bbox_xyxy": [
+        712,
+        503,
+        721,
+        520
+      ],
+      "image_sha256": "9ffd5f0cbc1f23787d18f1f95d6e44516bcee87b8e3ec1f2a9f8e8c220ba98a8",
+      "assessment": {
+        "target_recognizable": null,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "review_pending",
+        "reasons": [
+          "target_recognizable",
+          "all_project_targets_annotated"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "notes": "Small primary object: class readability requires researcher check. Background vessels unresolved; inserted-primary-only annotation cannot certify full-scene coverage."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "utility_battery_paste",
+      "bbox_xyxy": [
+        713,
+        507,
+        721,
+        520
+      ],
+      "image_sha256": "681b72661bc1199e0a901fbcb3d0aacdd9d25a0499ca4815f5d34959b8d0b0d4",
+      "assessment": {
+        "target_recognizable": null,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "review_pending",
+        "reasons": [
+          "target_recognizable",
+          "all_project_targets_annotated"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "notes": "Small primary object: class readability requires researcher check. Background vessels unresolved; inserted-primary-only annotation cannot certify full-scene coverage."
+    },
+    {
+      "experiment": "relaxed_composition_scale_v2",
+      "candidate_id": "utility_battery_mild_match_shadow",
+      "bbox_xyxy": [
+        713,
+        507,
+        721,
+        520
+      ],
+      "image_sha256": "2b7759685b2060991e0ce672c2b3404d9fece063c6d7db174f3eba6a009abb3d",
+      "assessment": {
+        "target_recognizable": null,
+        "all_project_targets_annotated": null,
+        "visible_object_labels_valid": true,
+        "no_humans": true,
+        "no_severe_geometry_failure": true,
+        "minor_imperfections": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "review_pending",
+        "reasons": [
+          "target_recognizable",
+          "all_project_targets_annotated"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate lighting/contact; no generative harmonization",
+          "very small target"
+        ]
+      },
+      "notes": "Small primary object: class readability requires researcher check. Background vessels unresolved; inserted-primary-only annotation cannot certify full-scene coverage."
+    }
+  ],
+  "artifacts": {
+    "data/synthetic/sdxl_fb2048_v2/relaxed_composition_pilot_v1/manifest.json": "c661fa3f8618544a312e5a3a42c7201e0f336907ab90b84643a7eaa4a34ce0ac",
+    "data/synthetic/sdxl_fb2048_v2/relaxed_composition_scale_v2/manifest.json": "c3e2087d06d97770489eccb08a13a15b31e77f4fcce401a4341ef0e928610a67",
+    "data/synthetic/sdxl_fb2048_v2/relaxed_composition_pilot_v1/review.csv": "5d4a529833f6ee11c09966e9140891eb67a7256183bcfd0bce9f3c4af700f30f",
+    "data/synthetic/sdxl_fb2048_v2/relaxed_composition_scale_v2/review.csv": "4d159ddbb5beddfe441c85de2b052183167b5a486e6d37ba2677856bdca39024"
+  }
+}

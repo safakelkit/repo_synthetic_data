@@ -1,5 +1,28 @@
 # Experiment Log
 
+## 2026-11-25 — Review relaxed placement trial and repair counter scale
+
+- Researcher completed all 12 v1 composites. Frozen input/output hashes and all
+  visible-mask-derived primary labels verified. Reviewed all six paired sheets
+  and contact crops. Bed phone/matches pass in both arms (4); eight counter
+  composites fail excessive size relative to cabinets, not source suitability.
+- Preserved v1 images/manifest and recorded decisions in its editable review.csv.
+  Prepared separate scale_v2 plan: inspection objects threefold smaller and utility
+  objects fourfold smaller, without aspect distortion. Rendered eight CPU-only
+  replacements locally, then verified artifact hashes, labels and paired sheets.
+- Corrected inspection lighter/battery pass in both arms (4). Utility examples
+  remain review_pending (4): tiny target readability and unresolved background
+  vessels. Mild color/shadow provides no clear categorical advantage here.
+- Four current pairings pass, two remain conditional; two arms do not represent
+  independent source diversity. Scale choice was post-review visual calibration,
+  not a predeclared success or detector finding. Training remains forbidden.
+- Bed and inspection sources are object-specifically eligible under v2, but are
+  not registered in the active bank. No change to 94 backgrounds / 75 foregrounds
+  / 16 masks or the historical closed Canny experiment. Next priority is source
+  expansion/review and segmentation of additional retained foregrounds.
+- Evidence: reviews/relaxed_composition_review_20261125.json and separate
+  configs/generation/fb2048_relaxed_composition_scale_v2.yaml.
+
 ## 2026-11-25 — Prepare isolated object-specific composition diagnostic
 
 - Prepared six pairings on the three conditional v2 sources: bed-top phone and

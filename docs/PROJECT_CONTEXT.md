@@ -157,3 +157,18 @@ Output is isolated at `data/synthetic/sdxl_fb2048_v2/relaxed_composition_pilot_v
 canonical rendering has not yet been run. Review six sheets after researcher run.
 All labels are primary-only and pending full-scene review; utility vessels are
 still uncertain. No new source admission; 94 backgrounds / 75 foregrounds remain.
+
+
+### Completed relaxed trial review (supersedes pending command above)
+
+Researcher produced all 12 v1 composites. Assistant verified hashes/labels and
+reviewed all six pairs: four bed composites pass; eight counter composites are
+oversized. Preserved v1 and rendered eight replacements on CPU using separate
+`fb2048_relaxed_composition_scale_v2.yaml` / `relaxed_composition_scale_v2/`.
+Four corrected inspection composites pass; four utility composites remain pending
+small-target readability and unidentified background vessels. Evidence:
+`docs/reviews/relaxed_composition_review_20261125.json`. No training release or
+source registration: active counts still 94 / 75 / 16 masks. Next focus is source
+bank completion, compatible pairing bookkeeping and additional foreground masks,
+not a broad composition run. Both arms of one pair share sources and do not add
+to source diversity. Do not rerun v1 to fix scale; original outputs are evidence.

@@ -28,3 +28,18 @@ held-out detector performance informed this calibration.
 
 Evidence: `configs/generation/fb2048_review_policy_v2.yaml` and
 `docs/reviews/review_policy_reassessment_20261125.json`.
+
+
+### Object-specific diagnostic follow-up
+
+The researcher completed six pairings with paste and mild color/shadow arms
+(12 composites). Bed-top phone/matches passed assistant visual review in both
+arms; eight counter composites had excessive object scale. A separate, post-review
+CPU correction reduced object size threefold in the inspection room and fourfold
+in the utility room. Corrected inspection composites passed (4); utility outputs
+remain conditional (4) because of small-target readability and unidentified
+background vessels. These replacements are not independent source samples or a
+predeclared acceptance-rate experiment. No categorical advantage of mild matching
+was established, no detector was trained, and active source counts remain 94/75.
+All composites remain forbidden for training. Decisions and hashes are recorded
+in `docs/reviews/relaxed_composition_review_20261125.json`.

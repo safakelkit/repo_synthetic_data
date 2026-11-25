@@ -38,10 +38,14 @@ placement approval remain separate gates.
   separate review record; no automatic bank acceptance or deletion.
 - [x] Prepare isolated 6-pair / 12-image CPU diagnostic with paste versus mild
   color/shadow, source guards, primary-only labels and review sheets.
-- [ ] Researcher: run `pilot_fb2048_relaxed_compositions.py`, then review all pairs.
-- [ ] Trial a suitable lying object on the bed and a small object on D's counter;
-  inspect E's small vessels before deciding target-free status or extra labels.
-- [ ] Record actual target visibility/labels and the severity of imperfections;
+- [x] Researcher completed 12 images; assistant reviewed all pairs and verified hashes/labels.
+- [x] Repair oversized counter objects in isolated CPU scale_v2: 4 inspection
+  composites pass; 4 utility composites remain pending vessels/readability.
+- [ ] Integrate eligible bed/inspection sources with versioned lineage and
+  object-specific class compatibility before recomputing diversity deficits.
+- [x] Trial lying phone/matches on bed and small lighter/battery on D counter.
+- [ ] Resolve E utility vessels and very small primary-target readability.
+- [x] Record actual target visibility/labels and the severity of imperfections;
   do not use the old global rectangle minimum as source-quality rejection.
 
 ## Active — 128-image diversity pilot preparation
