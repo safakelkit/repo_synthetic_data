@@ -88,12 +88,12 @@ model feasibility is established, but its canonical work remains pending.
 
 1. Preserve the complete SDXL-M seed-0 result matrix without test-driven
    generator retuning.
-2. The current FB2048 pools contain 192 backgrounds and 164 foreground
-   candidates, with 80 accepted backgrounds, 16 accepted foregrounds and 16
-   accepted masks. Background decisions are complete: 112 rejected, none pending.
-   For the 128-image plan, 75 class-scene slots pass the current support gate;
-   53 slots across 35 pairs need replacement or further support review. The
-   preserved Saw background `bg_c08_0001` has a legacy support box below the
+2. The current FB2048 pools contain 204 backgrounds (192 original + 12 v1
+   completion) and 164 foreground candidates, with 82 accepted backgrounds,
+   16 accepted foregrounds and 16 accepted masks. Background decisions are
+   complete: 122 rejected, none pending. For the 128-image plan, 77 class-scene
+   slots pass the current support gate; 51 slots need replacement or further
+   support review. The preserved Saw background `bg_c08_0001` has a legacy support box below the
    generic composer minimum; the v4 custom placement remains unchanged.
    `pilot/final_placement_v4/release_manifest.json` records `pilot_accepted`
    after assistant screening of all 16 finals. Twelve finals are inherited
@@ -101,11 +101,13 @@ model feasibility is established, but its canonical work remains pending.
    color/shadow repair, with close framing for Shaver/Hammer. Production remains
    locked and training forbidden. Next freeze a scalable placement/diversity/QC
    policy; the pilot-specific rectangles/crops are not a 2,048-image policy.
-   An isolated background-completion runner is now prepared: 106 candidates
-   target the 53 missing slots without editing the pilot tree. Start with a
-   12-candidate framing check; no completion images have been generated. After
-   background acceptance, select 8 distinct valid foregrounds/class from the
-   164 existing candidates before generating measured object shortages.
+   The first 12 isolated completion candidates were reviewed: 2 accepted and
+   10 rejected. Table-first prompts lost scene identity, so the remaining 94
+   v1 candidates must not be continued unchanged. The separate v2 scene-first
+   plan accounts for those 2 accepts: 102 candidates target 51 open slots,
+   starting with 8 candidates covering every scene family. No v2 image has run.
+   After background acceptance, select 8 distinct valid foregrounds/class from
+   the 164 existing candidates before generating measured object shortages.
 3. Complete the planned Qwen baseline under the same detector protocol.
 4. Decide additional detector seeds and the numerical clean-loss tolerance.
 

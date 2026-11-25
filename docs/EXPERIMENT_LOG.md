@@ -1,5 +1,30 @@
 # Experiment Log
 
+## 2026-11-25 — Review table-first diagnostic and prepare scene-first correction
+
+- Researcher generated the first 12 v1 completion candidates. Image provenance,
+  frozen-source guards, person-screen metadata and near-duplicate audit passed;
+  no automatic person detection or dHash <=4 candidate collision was reported.
+- Assistant inspected all scenes, plus native-resolution utility/inspection/day
+  room images and support crops. Accepted 2 utility/inspection sources with safe
+  support rectangles; rejected 8 for unsupported assigned scene (classroom-like
+  collapse), and 2 for absent/occluded usable support. No candidate was relabeled
+  merely to fill quotas. All 12 review decisions are recorded.
+- Original pool remains 192 images / 80 accepts / 112 rejects. Combined with v1:
+  204 images / 82 accepts / 122 rejects / 0 pending; generic-support readiness
+  is now 77/128 slots, leaving 51. Existing 16-image v4 release is unchanged.
+- V1 diagnostic failed. Do not continue its remaining 94 candidates unchanged.
+  A separate scene-first v2 config/runner reuses the frozen generator without
+  altering it, preserves v1 files and accounts for the 2 prior accepts. Planned:
+  102 candidates for 51 missing slots, first 8 covering all scene families.
+- Evidence: `docs/reviews/background_completion_diagnostic_20261125.json`;
+  source scenes and accepted-support sheets under v1 `review_sheets/diagnostic_review/`.
+  No v2 GPU generation, foreground generation or detector training occurred;
+  production remains locked. NVIDIA driver access remains unavailable here.
+- All 37 tests passed. CPU preflight checks both CLIP token limits and all
+  protected original/v1 inputs; runtime generation files must be committed,
+  while unrelated concurrent paper edits are preserved and do not block launch.
+
 ## 2026-11-25 — Additive background-completion preparation
 
 - Added a separate completion runner/config; no changes to the original pipeline

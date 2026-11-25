@@ -4,14 +4,14 @@ This file contains the active queue and milestone summary only. Run history is
 in `EXPERIMENT_LOG.md`; accepted methodology is in `DECISIONS.md`; exact paper
 values are in `METHODOLOGY_TRACEABILITY.md`.
 
-## Verified current checkpoint — 2026-11-24
+## Verified current checkpoint — 2026-11-25
 
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
 training is forbidden, and no FB2048 detector result exists. Historical entries
-below retain earlier milestones; current candidate counts are 192 backgrounds,
-164 foregrounds, 80 accepted backgrounds, 16 accepted foregrounds and 16
-accepted masks. No background decisions remain pending.
+below retain earlier milestones; current candidate counts are 204 backgrounds
+(192 original + 12 completion), 164 foregrounds, 82 accepted backgrounds,
+16 accepted foregrounds and 16 accepted masks. No background decisions remain pending.
 
 ## Active — 128-image diversity pilot preparation
 
@@ -26,11 +26,15 @@ accepted masks. No background decisions remain pending.
 - [x] Implement isolated, hash-guarded background completion without changing
   original assets/reviews: 106 candidates targeted to 53 missing slots across
   35 pairs, with CPU preflight, resumable output and duplicate/acceptance audit.
-- [ ] Run and review the first 12 completion candidates; continue the frozen
-  schedule only after framing passes. GPU execution was unavailable in the
-  preparation session. See `GENERATION_PIPELINE.md` for commands.
-- [ ] Complete the 128-background class-scene allocation: 75 eligible slots,
-  53 shortages across 35 pairs. Review/re-mark the legacy Saw support
+- [x] Review the first 12 completion candidates: 2 accepted / 10 rejected.
+  Diagnostic failed scene fidelity; preserve all outputs and do not continue
+  the remaining 94 v1 candidates with the same prompts.
+- [x] Prepare separate v2 scene-first retries accounting for the 2 v1 accepts:
+  102 candidates for 51 remaining slots; first 8 cover all scene families.
+- [ ] Run and review the first 8 v2 candidates before continuing that batch.
+  GPU execution remains unavailable here. See `GENERATION_PIPELINE.md`.
+- [ ] Complete the 128-background class-scene allocation: 77 eligible slots,
+  51 shortages. Review/re-mark the legacy Saw support
   `bg_c08_0001` (too thin for generic composition), or replace it. Conservative
   support rejections can be revisited with a better placement method before
   generating measured replacements. The earlier five-slot estimate was only

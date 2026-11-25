@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-25",
+  "status": "scene_first_v2_cpu_preflight_passed_no_gpu_generation",
+  "diagnostic_review": "docs/reviews/background_completion_diagnostic_20261125.json",
+  "original_pool_candidates": 192,
+  "previous_completion_candidates": 12,
+  "accepted_all_pools": 82,
+  "eligible_quota_slots": 77,
+  "remaining_slots": 51,
+  "planned_candidates": 102,
+  "diagnostic_candidates": 8,
+  "diagnostic_scenes": [
+    "cell_sleeping_area",
+    "cell_storage_area",
+    "cell_desk_area",
+    "cell_wash_area",
+    "correctional_workshop",
+    "maintenance_service_area",
+    "communal_day_room",
+    "property_inspection_station"
+  ],
+  "protected_file_count": 764,
+  "tests_passed": 37,
+  "audit": {
+    "stage": "preflight",
+    "protected_sources_unchanged": true,
+    "generated": 0,
+    "planned": 102,
+    "ungenerated": 102,
+    "review_counts": {},
+    "accepted_new": 0,
+    "remaining_class_scene_slots": 51,
+    "near_duplicate_candidates_for_review": [],
+    "background_quota_complete": false,
+    "production_locked": true,
+    "training_use_forbidden": true,
+    "previous_accepted": 2,
+    "accepted_all_pools": 82
+  },
+  "plan_path": "data/synthetic/sdxl_fb2048_v2/background_completion_v2/plan.json",
+  "cuda_generation_run": false
+}

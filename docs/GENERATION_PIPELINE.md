@@ -4,21 +4,23 @@ This file separates the executed SDXL baseline from the prospective
 foreground/background-separated follow-up. Planned work is not canonical data
 and has no detector result until generation, QC, release, and training finish.
 
-## Current checkpoint — verified 2026-11-24
+## Current checkpoint — verified 2026-11-25
 
 `data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/` is the current
 assistant-reviewed pilot: 16 images, 16 accepted review rows and a
 `release_manifest.json` with `status: pilot_accepted` and
 `training_use_forbidden: true`. Production remains locked. Source pools contain
-192 background candidates, 164 foreground candidates and 16 accepted masks.
+192 original background candidates plus 12 completion candidates, 164 foreground
+candidates and 16 accepted masks.
 The v4 repair copies 12 finals from v3 and rebuilds four deterministically;
 the v3 parent and source pools are required provenance, not cleanup targets.
 Next freeze a scalable geometry/diversity/QC policy before production. The
 128-background extension completed; it is source-pool expansion, not a 128-image
-final release. Final assistant background screening is complete: 80 accepted,
-112 rejected, none pending. All 152 former pending rows have recorded decisions
+final release. The original 192-image pool remains at 80 accepted / 112 rejected.
+The first 12 completion candidates add 2 accepts and 10 rejects: 204 total,
+82 accepted / 122 rejected / none pending. All 152 former pending rows have recorded decisions
 and accepted new rows have verified support rectangles. Under the 2-per-class-scene
-allocation, 75 slots meet the current support gate and 53 slots across 35 pairs
+allocation, 77 slots meet the current support gate and 51 slots
 need replacement or further support review. The preserved pilot Saw support
 `bg_c08_0001` is too thin for the generic composer and excluded from that quota
 readiness count; do not change its existing v4 provenance. The 16-image default
@@ -492,3 +494,39 @@ per class) for 8 distinct valid instances/class, then generate only actual
 shortages and segment the new selections. The existing 16 accepted foregrounds
 and masks remain intact. This session verified CPU preparation; CUDA generation
 was unavailable because the NVIDIA driver could not be accessed.
+
+## Scene-first correction after the v1 diagnostic — 2026-11-25
+
+The executed v1 diagnostic produced 12 candidates: 2 accepted, 10 rejected.
+Eight rejections concern insufficient assigned-scene cues (generic classroom-like
+layouts); two concern unusable support/occlusion. Accepted utility and inspection
+worktables have native-crop verified safe rectangles. The original pilot tree
+and every generated v1 image remain unchanged; only v1 manual review rows were
+completed. Evidence: `docs/reviews/background_completion_diagnostic_20261125.json`.
+The v1 commands above are historical: do not execute its remaining 94 candidates
+with the same prompts after the failed scene-fidelity check.
+
+`retry_fb2048_background_scenes.py` and
+`configs/generation/fb2048_background_completion_v2.yaml` put scene-defining cues
+before worktop requirements in both encoders. A separate output pool preserves
+all v1 provenance. It subtracts reviewed v1 accepts from current shortages:
+51 slots / 102 candidates, starting with one candidate from each of eight scene
+families. Planning requires completed previous-pool reviews and freezes their
+files as well as the original sources; do not alter the v1 pool after v2 planning.
+Auditing accounts for all accepted pools and rejects duplicate accepted sources.
+The v2 launch gate requires committed generation inputs while allowing unrelated
+concurrent paper edits; those files are neither staged nor modified by the runner.
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/retry_fb2048_background_scenes.py --stage plan && \
+../env_sam3/bin/python src/generation/retry_fb2048_background_scenes.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/retry_fb2048_background_scenes.py --stage generate --gpu 0 --limit 8
+```
+
+Inspect `data/synthetic/sdxl_fb2048_v2/background_completion_v2/review_sheets/`
+for both correct assigned-scene cues and sufficient unoccluded dry support before
+continuing. No v2 image or new foreground has been generated in this session.
+Production stays locked. Hard process termination can leave a stage lock; verify
+that its process is no longer active before removing such a lock to restart.

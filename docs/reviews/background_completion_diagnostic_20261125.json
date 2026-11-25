@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-25",
+  "status": "diagnostic_failed_do_not_continue_remaining_94_with_same_prompts",
+  "reviewer": "assistant",
+  "generated": 12,
+  "accepted": 2,
+  "rejected": 10,
+  "pending": 0,
+  "decisions": [
+    {
+      "candidate_id": "bg_completion_c00_cell_sleeping_area_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c00_cell_storage_area_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c01_cell_desk_area_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c02_cell_wash_area_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c03_cell_storage_area_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c03_correctional_workshop_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c03_maintenance_service_area_00",
+      "decision": "accepted",
+      "scene_valid": true,
+      "reason": "assistant_visual_scene_and_clear_support_screen_2026-11-25_institutional_utility_worktables",
+      "support_xyxy": [
+        0.35,
+        0.635,
+        0.56,
+        0.675
+      ]
+    },
+    {
+      "candidate_id": "bg_completion_c04_cell_sleeping_area_00",
+      "decision": "rejected",
+      "scene_valid": true,
+      "reason": "assistant_visual_screen_2026-11-25_bunk_frame_dominates_no_clear_foreground_worktop",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c04_communal_day_room_00",
+      "decision": "rejected",
+      "scene_valid": true,
+      "reason": "assistant_visual_screen_2026-11-25_chair_occlusion_and_shallow_distant_tabletops_no_verified_safe_patch",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c05_cell_sleeping_area_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c06_correctional_workshop_00",
+      "decision": "rejected",
+      "scene_valid": false,
+      "reason": "assistant_visual_screen_2026-11-25_assigned_scene_not_supported_generic_classroom_layout",
+      "support_xyxy": null
+    },
+    {
+      "candidate_id": "bg_completion_c06_property_inspection_station_00",
+      "decision": "accepted",
+      "scene_valid": true,
+      "reason": "assistant_visual_scene_and_clear_support_screen_2026-11-25_plain_institutional_inspection_tables",
+      "support_xyxy": [
+        0.725,
+        0.595,
+        0.85,
+        0.626
+      ]
+    }
+  ],
+  "issue": "Foreground-table emphasis collapsed multiple assigned scene families into generic classroom-like rooms; clear support still failed in some scenes.",
+  "next_action": "Use a separate scene-first diagnostic plan preserving v1 assets and decisions. Do not silently relabel scene assignments.",
+  "protected_sources_unchanged": true,
+  "training_use_forbidden": true,
+  "production_locked": true
+}

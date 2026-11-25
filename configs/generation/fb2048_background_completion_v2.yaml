@@ -1,0 +1,46 @@
+# Scene-first diagnostic; v1 files and its frozen runner remain unchanged.
+format_version: 1
+completion_id: background_completion_v2
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+review_evidence: docs/reviews/background_review_20261124.json
+output_root: data/synthetic/sdxl_fb2048_v2/background_completion_v2
+candidates_per_missing_slot: 2
+seed: 1074000
+prompt_template: 'Documentary photograph: {context}. One clear empty {material} worktop close to the camera,
+  with visible tabletop depth. {view}. Natural worn furniture, no people.'
+prompt_2_template: 'Photographic interior: {context}. A clear dry worktop in front, back edge visible.
+  {lighting}. Practical institutional room, sharp detail, no people.'
+negative_prompt: person, hand, tools, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes,
+  saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, clutter, collage, sketch,
+  CGI, blur
+negative_prompt_2: classroom, lecture hall, rows of school desks, dining hall, people, tools, electronics,
+  bottles, clutter, text, logo, watermark, collage, sketch, CGI, blur, obstructed worktop
+materials:
+- pale laminate
+- scratched wood
+- matte gray composite
+- brushed steel
+views:
+- elevated oblique view
+- gentle diagonal view
+- off-center three-quarter view
+lighting:
+- diffuse window daylight
+- neutral overhead light
+- soft mixed indoor light
+guidance_scales:
+- 4.2
+- 4.6
+- 5.0
+contexts:
+  cell_sleeping_area: small detention sleeping cell, steel bunk with bedding at the back, barred window
+  cell_desk_area: small detention cell, fixed writing desk, stool, barred window
+  cell_storage_area: compact detention storage alcove, steel lockers and shelving along the back wall
+  cell_wash_area: compact tiled institutional washroom, ceramic washbasin and tap at the back
+  communal_day_room: correctional common room, chairs by windows and a notice board
+  property_inspection_station: small property intake inspection room, sorting counter and closed storage
+    lockers
+  correctional_workshop: vocational workshop, thick timber workbench, closed material cupboards, empty
+    pegboard
+  maintenance_service_area: compact utility maintenance room, exposed pipework and steel storage cabinets
+previous_pool: data/synthetic/sdxl_fb2048_v2/background_completion_v1
