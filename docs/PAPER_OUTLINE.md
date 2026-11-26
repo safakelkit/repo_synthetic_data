@@ -4,6 +4,15 @@
 
 The experimental scope covers real-only, cut-paste, Stable Diffusion + ControlNet, Qwen + ControlNet, and the prospective SDXL-FB2048 follow-up. Report only completed experiments.
 
+The first English IEEE working draft is now in [`../paper/main.tex`](../paper/main.tex)
+(2026-11-25). It covers all 11 completed seed-0 runs, with generated tables,
+a quantity-response figure candidate, and 14 primary-source references.
+Writing boundaries, figure placement proposals, reference-to-claim mapping,
+and remaining verification work are in
+[`../paper/REVISION_NOTES.md`](../paper/REVISION_NOTES.md).
+No target conference or page limit has been fixed. LaTeX compilation has not
+been verified because this environment has no TeX/BibTeX toolchain.
+
 ## 1. Introduction
 
 - Clean-to-video domain shift and practical motivation.

@@ -1,0 +1,137 @@
+{
+  "verified_on": "2026-11-25",
+  "detector_runs": 11,
+  "per_class_rows": 528,
+  "domains": {
+    "clean": "insp_det",
+    "easy": "insp_mot_det_easy",
+    "hard": "insp_mot_det_hard"
+  },
+  "datasets": [
+    {
+      "name": "INSP-DET train",
+      "role": "Training",
+      "images": 2215,
+      "boxes": 4435
+    },
+    {
+      "name": "INSP-DET validation",
+      "role": "Checkpoint selection",
+      "images": 276,
+      "boxes": 530
+    },
+    {
+      "name": "INSP-DET test",
+      "role": "Clean reporting",
+      "images": 278,
+      "boxes": 546
+    },
+    {
+      "name": "INSP-MOT-DET easy",
+      "role": "Target reporting",
+      "images": 352,
+      "boxes": 750
+    },
+    {
+      "name": "INSP-MOT-DET hard",
+      "role": "Target reporting",
+      "images": 457,
+      "boxes": 1172
+    }
+  ],
+  "evaluation_sources": [
+    {
+      "run_id": "E000",
+      "path": "runs/evaluation/baseline/E000_results.json",
+      "sha256": "4b0a0d8ed13c736030042317b0a8657038d92034614cafdcc2f14cb27e962783",
+      "training_args": "runs/train/real_only_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "56ff9ecb96356c8e76e6d88a3b772784902945ac443e0ad7c30d1804864e1588"
+    },
+    {
+      "run_id": "CP-B0512",
+      "path": "runs/evaluation/cut_paste/CP-B0512_yolo11s_seed0_results.json",
+      "sha256": "10f5b355d19a233c351ecbb2dbc3902eb64fcd75018cee52f1eb981b24c5545d",
+      "training_args": "runs/train/CP-B0512_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "5e7421a595443e56fe579c57c50797605ceacd9d984646a526ab89c2e63e04fc"
+    },
+    {
+      "run_id": "CP-B1024",
+      "path": "runs/evaluation/cut_paste/CP-B1024_yolo11s_seed0_results.json",
+      "sha256": "991eb361159d928cfdaeb1f34275583e047e59ee9d2e0e5bb887b531ece94977",
+      "training_args": "runs/train/CP-B1024_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "9e005657c316111463265cb645b8e70adaad3b993c23ab790610cf1ef39dd8ce"
+    },
+    {
+      "run_id": "CP-B1536",
+      "path": "runs/evaluation/cut_paste/CP-B1536_yolo11s_seed0_results.json",
+      "sha256": "b231ffd6c65da93e74697e6c60b49c890294fd0168f976a2ae3a7412ef341e1a",
+      "training_args": "runs/train/CP-B1536_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "84a1dd8c261efbe788b9a65d0193f0429a67a6167cea472a0f319d7704d1fb1f"
+    },
+    {
+      "run_id": "CP-B2048",
+      "path": "runs/evaluation/cut_paste/CP-B2048_yolo11s_seed0_results.json",
+      "sha256": "9de19abf705238a1497f2ecffa9a2e700c61c64caed1732d98e7f208880dd4dc",
+      "training_args": "runs/train/CP-B2048_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "fa7c1805cbf1926711bff461534eab512423488ff3ff94a5042342802cd77456"
+    },
+    {
+      "run_id": "SDXL-M0512",
+      "path": "runs/evaluation/sdxl/mixed_degradation/SDXL-M0512_yolo11s_seed0_results.json",
+      "sha256": "5e048aced83812f4ed1f35adfcbbcad11fc1c5aa7a3fb1c4cf644e74ebb81369",
+      "training_args": "runs/train/SDXL-M0512_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "83cb817be500a93cb33a4e84698941931f1efff63ee3d4073e3e8d0f40e0eed8"
+    },
+    {
+      "run_id": "SDXL-M1024",
+      "path": "runs/evaluation/sdxl/mixed_degradation/SDXL-M1024_yolo11s_seed0_results.json",
+      "sha256": "74f873072b14ec25833109fc2eae776d1b088f23aa334cf7d1dd77a22147be25",
+      "training_args": "runs/train/SDXL-M1024_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "70c3ea5b722f2bf983106dc235a41df37df92015846aa9b7a300eb1504877ddb"
+    },
+    {
+      "run_id": "SDXL-M1536",
+      "path": "runs/evaluation/sdxl/mixed_degradation/SDXL-M1536_yolo11s_seed0_results.json",
+      "sha256": "8bc2c5df13591f9c79779409cebdf5db2f9cf6074433792d828fed2fee572ccc",
+      "training_args": "runs/train/SDXL-M1536_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "1500f0b809c8f16968f983145704992e73d3b4cc9a68a7910740a6f9f4a05a26"
+    },
+    {
+      "run_id": "SDXL-M2048",
+      "path": "runs/evaluation/sdxl/mixed_degradation/SDXL-M2048_yolo11s_seed0_results.json",
+      "sha256": "76ef27adfdfc45075f4f6cf587eec3004e8ba4f92812c13bf39c802ed149ff88",
+      "training_args": "runs/train/SDXL-M2048_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "33ae3d89e9fcea2e53bd0112d09180fe23ecfb4a17ccfd1515b9869cc79b05fa"
+    },
+    {
+      "run_id": "SDXL-C0512",
+      "path": "runs/evaluation/sdxl/clean/SDXL-C0512_yolo11s_seed0_results.json",
+      "sha256": "4b9bb52ffbdf453146b4888f8c14263fd492c686b512dc11d1e232ffa756362b",
+      "training_args": "runs/train/SDXL-C0512_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "04daad1608f3454c2b1c952d03ff93faee7fb5a031cd8865aeb1da3817544060"
+    },
+    {
+      "run_id": "SDXL-C2048",
+      "path": "runs/evaluation/sdxl/clean/SDXL-C2048_yolo11s_seed0_results.json",
+      "sha256": "4d08dcef6f726d8fd77791d6296dd7ef34b6809764d4f9f1ae4cda58a651851b",
+      "training_args": "runs/train/SDXL-C2048_yolo11s_seed0/args.yaml",
+      "training_args_sha256": "f7d6386a8517be8287d2cbbbcd2af06d2711886316d2baf209cc7d7d3c31cfc5"
+    }
+  ],
+  "legacy_combined_csv": {
+    "path": "runs/evaluation/comparisons/augmentation_matrix_overall.csv",
+    "rows": 9,
+    "sha256": "94286aed9d877881a410cce6e05e89df1876edb56b032bcf5463bff52e4c9df5"
+  },
+  "object_bank": {
+    "assets": 2750,
+    "all_source_paths_in_training": true,
+    "sha256": "2d1b1ba9039192c7e5aab1398c5f88de33e7605683f06d77af86fa6cfe7a2999"
+  },
+  "limitations": [
+    "One detector seed",
+    "No LaTeX compiler available in this environment",
+    "Historical canonical SDXL image files not locally retained",
+    "Input provenance paths verified; raw image pixels not decoded by this script"
+  ]
+}

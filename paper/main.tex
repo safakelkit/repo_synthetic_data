@@ -1,0 +1,356 @@
+\documentclass[conference]{IEEEtran}
+% Working draft, 2026-11-25. Title, authors, and abstract remain provisional.
+% Compile from paper/: pdflatex main; bibtex main; pdflatex main; pdflatex main.
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Synthetic Data for Object Detection under Clean-to-Video Domain Shift: A Controlled Comparison}
+\author{\IEEEauthorblockN{Author information to be added}}
+\maketitle
+
+\begin{abstract}
+Object detectors trained on curated photographs can lose substantial accuracy
+on video-derived inspection images. We investigate whether class-balanced
+synthetic training data reduces this domain gap while retaining source-domain
+performance. Using a fixed pretrained YOLO11s detector, we compare
+support-constrained cut-paste augmentation with source-initialized Stable
+Diffusion XL generation guided by Canny ControlNet. Both methods supply nested
+budgets of 512, 1024, 1536, and 2048 images across sixteen classes. We evaluate
+source-validation-selected checkpoints on clean INSP-DET and video-derived
+INSP-MOT-DET easy and hard test sets. In the completed single-seed experiments,
+cut-paste improves both target domains at every budget. Its strongest hard
+result increases mean average precision from 11.10 to 16.18, with a 0.24
+percentage-point clean-domain decrease. The strongest easy result increases
+from 41.43 to 47.07. The executed diffusion pipeline exhibits a different
+quantity response: larger mixed-degradation datasets reduce hard-domain
+performance, and clean-only ablations outperform their degraded counterparts
+on both target domains. These findings support reporting synthetic-data
+quantity, class-wise behavior, and source-domain cost jointly. Additional
+detector seeds are needed to assess stability.
+\end{abstract}
+
+\begin{IEEEkeywords}
+object detection, synthetic data, domain shift, copy-paste augmentation,
+diffusion models, video inspection
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:introduction}
+Mobile inspection places object detectors in conditions that differ from
+curated training photographs. Camera motion, small apparent object size,
+compression, clutter, partial occlusion, and varying illumination can obscure
+the features used for recognition. The MAIJA project investigates mobile
+assistance in correctional facilities~\cite{maija}. Its detention-room-search
+setting motivates the INSP detection and tracking datasets~\cite{bernhart2025}.
+Here, we study object detection on individual images and video-derived frames;
+temporal tracking is outside the experimental scope.
+
+Synthetic augmentation offers a way to vary training content without collecting
+and labeling every additional scene. Cut-paste methods combine extracted
+objects with background images~\cite{dwibedi2017,ghiasi2021}, whereas diffusion
+models can synthesize or modify scene appearance under spatial
+conditioning~\cite{rombach2022,podell2024,zhang2023}. However, visual plausibility
+does not by itself establish that generated images improve a downstream
+detector. The amount of synthetic data and its relation to the source and
+target distributions must be evaluated explicitly.
+
+We ask whether adding equal quantities of class-balanced synthetic images
+improves detection on both easy and hard video-derived domains, and what
+source-domain cost accompanies those gains. We compare a support-constrained
+cut-paste baseline with the executed SDXL pipeline, which uses generated
+background plates and real-object initialization followed by controlled
+inpainting. Detector architecture, initialization, training settings, and
+evaluation remain fixed. Smaller synthetic budgets are nested subsets of the
+largest dataset for each method.
+
+The completed experiments contribute: (1) an equal-quantity comparison at four
+synthetic budgets under one detector protocol; (2) joint clean, easy, and hard
+evaluation showing that quantity responses depend on the generator; and
+(3) paired clean-only SDXL ablations and class-wise analysis identifying
+benefits that aggregate scores alone can conceal. These contributions describe
+the completed seed-0 study. The planned Qwen comparison and the separate
+foreground/background generation follow-up have no detector results in this
+draft.
+
+\section{Related Work}\label{sec:related}
+\subsection{Compositional Synthetic Training Data}
+Dwibedi et al.~\cite{dwibedi2017} demonstrated synthetic instance-detection
+training data assembled from object cutouts and backgrounds. Dvornik et
+al.~\cite{dvornik2018} studied how context-aware placement affects detection
+augmentation. Ghiasi et al.~\cite{ghiasi2021} showed that simple random
+copy-paste can also benefit instance segmentation. Together, these findings
+motivate testing composition in the intended task rather than assuming a
+universal requirement for scene realism. Our baseline restricts placement to
+reviewed bed and table support regions. This is an engineering choice for the
+inspection setting; its individual effect is not isolated by an ablation.
+
+\subsection{Diffusion-Based Detection Data}
+Latent diffusion enables high-resolution synthesis in a learned latent
+space~\cite{rombach2022}, and SDXL extends this approach for high-resolution
+text-to-image generation~\cite{podell2024}. ControlNet adds spatial conditioning,
+including edge maps, to pretrained diffusion models~\cite{zhang2023}.
+GeoDiffusion translates geometric conditions into text prompts for detection
+data generation~\cite{chen2024geodiffusion}. InstaGen adds an instance grounding
+head to a diffusion model to generate detection training
+data~\cite{feng2024instagen}. These approaches address both image content and
+localization. Our study instead evaluates a frozen SDXL/Canny implementation
+with source-object initialization and pose-derived boxes; it does not train a
+new grounding model.
+
+\subsection{Robustness under Image Degradation}
+Common-corruption benchmarks demonstrate that clean image accuracy and
+robustness to image corruption require separate evaluation~\cite{hendrycks2019}.
+Our degradation schedule includes blur, resolution loss, photometric changes,
+compression, and noise. Evaluation uses the actual video-derived inspection
+splits rather than a synthetic corruption benchmark. The study therefore
+measures transfer across these recorded domains, without attributing the
+observed gap to a single corruption type.
+
+\section{Data and Evaluation Protocol}\label{sec:data}
+\subsection{Datasets and Label Space}
+INSP-DET supplies real training data, source validation, and clean test data.
+INSP-MOT-DET easy and hard supply video-derived target test images.
+Table~\ref{tab:datasets} reports the locally verified split inventory; these
+counts describe the experimental copy used here, rather than all versions of
+the original datasets~\cite{bernhart2025}.
+
+\input{tables/datasets}
+
+The fixed class order is Lighter, Matches, Scissors, Pliers, Knife, Shaver,
+Hammer, Cigarettes, Saw, Screwdriver, Wrench, Aerosol can, Battery, Alcohol,
+Mobile phone, and Laptop. Class IDs remain 0--15 throughout. The hard split
+contains no Lighter annotations; its class-wise AP is unavailable. The
+evaluator's domain-level mean consequently covers the annotated classes of
+each domain. Absolute cross-domain gaps should be interpreted with this
+difference in class coverage in mind.
+
+\subsection{Training and Checkpoint Selection}
+All experiments fine-tune the same pretrained YOLO11s
+checkpoint~\cite{ultralytics_yolo11} for 60 epochs at image size 640 and batch
+size 16, using detector seed 0 and deterministic execution. Each run uses one
+RTX 3090 without distributed training. The implementation uses Ultralytics
+8.4.46 and PyTorch 2.7.1 with CUDA 11.8.
+
+AdamW uses an initial learning rate of $5\times10^{-4}$, final learning-rate
+factor 0.01, first-moment coefficient 0.9, and weight decay
+$5\times10^{-4}$. Warmup lasts three epochs. Common detector augmentation
+includes HSV perturbations, translation 0.1, scale 0.5, horizontal flipping
+with probability 0.5, and mosaic, disabled for the final ten epochs.
+MixUp, CutMix, and the detector library's built-in copy-paste are disabled.
+Our synthetic cut-paste images are prepared offline.
+
+Only INSP-DET validation selects the official \texttt{best.pt} checkpoint.
+Clean, easy, and hard test sets are used for reporting and do not select
+checkpoints or tune the executed generation pipelines. The primary metric is
+mean average precision over intersection-over-union thresholds 0.50 to 0.95
+in steps of 0.05, denoted mAP$_{50:95}$. AP$_{50}$, precision, recall, and
+per-class AP are retained as supporting metrics. Evaluation uses confidence
+threshold 0.001, non-maximum suppression IoU 0.7, and at most 300 detections.
+
+Let $M_d(g,N)$ denote mAP$_{50:95}$ in domain $d$ after adding $N$ images
+from generator $g$. We report changes against the real-only model as
+\begin{equation}
+ \Delta_d(g,N)=100\left[M_d(g,N)-M_d(\mathrm{E000},0)\right],
+ \label{eq:delta}
+\end{equation}
+in percentage points. Scores in tables and figures are also multiplied by
+100. The desired behavior is positive easy and hard changes accompanied by
+a limited clean-domain decrease. Because a numerical clean-loss tolerance
+has not been fixed, the results describe trade-offs without assigning a
+binary acceptable/unacceptable outcome.
+
+\section{Synthetic Training Data}\label{sec:methods}
+\subsection{Class-Balanced Nested Budgets}
+Each method contributes one canonical 2048-image dataset with 128 primary
+targets per class. Nested subsets contain 512, 1024, and 1536 images, or
+32, 64, and 96 primary targets per class. All 2215 real training images are
+retained, giving total training sizes of 2727, 3239, 3751, and 4263.
+Balance applies to the added synthetic component, rather than the combined
+real and synthetic label distribution.
+
+\subsection{Support-Constrained Cut-Paste}
+The object bank contains 2750 researcher-cleaned SAM3
+assets~\cite{carion2026sam3}. A local audit verifies readable, aligned
+RGB/mask/RGBA triplets, binary-mask agreement with alpha, and no exact RGBA
+duplicates. All source-image paths in the audit belong to INSP-DET training.
+Assets are sampled in deterministic shuffled class-wise cycles, avoiding reuse
+within a class until its available pool is exhausted.
+
+Backgrounds originate from Places365~\cite{zhou2018places}. Of 1166 locally
+available bedroom, dining-room, and hotel-room images, the support review
+retained 527 backgrounds: 306 bed-top and 221 table-top regions. SAM3 proposes
+semantic masks, followed by geometry processing and visual verification.
+Floor placement is excluded. Lying objects must fit within their support
+region; upright or pose-preserved objects use a bottom-contact constraint.
+Object sizes follow observed class-specific normalized bounding-box area
+templates within the training-set 10th--90th percentile range, with aspect
+ratio preserved. Boxes are derived from the visible alpha extent.
+
+The canonical release uses generator seed 42 and passes complete automatic
+integrity, label, duplicate, and nested-balance checks. A deterministic
+256-image review samples four images per class and degradation level. The
+researcher accepted the dataset before detector results were observed, with
+documented limitations in perspective, contact, orientation, and scale.
+
+\subsection{Source-Initialized SDXL with Canny ControlNet}
+The executed SDXL baseline uses 32 reviewed generated background plates across
+eight correctional-facility scene families: sleeping, desk, storage, wash,
+communal, property-inspection, workshop, and maintenance areas. Each class is
+assigned four compatible families. Property inspection is shared across all
+classes, while other families overlap across classes. This avoids a unique
+class-to-scene mapping but does not establish the absence of context shortcuts.
+
+A training-source RGBA object initializes each scene. Flat objects are warped
+toward the support plane; upright and hinged objects retain their camera pose
+with support-aware anchoring. Target-only Canny geometry conditions SDXL
+inpainting, while the generated plate supplies the surrounding context.
+Class-specific settings preserve difficult object identities. Aerosol can
+uses an upright spray-can treatment with explicit cap/nozzle wording.
+This executed method reuses real-object appearance at initialization.
+
+Generation uses SDXL 1.0 with the SDXL Canny ControlNet, FP16, no refiner,
+30 configured inference steps, and guidance scale 6.0. Pose-mode defaults for
+inpainting strength are 0.42 for flat/hinged objects and 0.48 for upright
+objects; Canny scales are 0.82 and 0.84, respectively. Class-specific overrides
+are retained in the versioned configuration. The canonical output contains
+2048 clean RGB images at $1024\times1024$ resolution.
+
+YOLO boxes are derived from the transformed initialization alpha mask, followed
+by visibility and box review. These are pose-derived annotations: diffusion
+can alter the final visible object, so their agreement with the final image
+remains a potential source of label error. The executed baseline does not
+recover every final object through a new segmentation pass.
+
+\subsection{Shared Degradation and Clean-Only Ablations}
+Both mixed-degradation methods use the same exact allocation within each
+32-image class block: eight clean, twelve light, eight medium, and four heavy.
+Degradation is applied to the complete image after composition or generation.
+Operations include Gaussian or motion blur, downscale--upscale resolution
+loss, brightness/contrast variation, JPEG compression, and Gaussian noise.
+Non-clean levels apply at least one operation; the configured probabilities
+and ranges increase corruption severity. No geometric label transformation
+is applied. Explicit occlusion synthesis is not part of this executed schedule.
+
+For SDXL, the clean scenes and their degraded counterparts share identical
+labels and subset membership. Clean-only detector ablations at 512 and 2048
+images therefore assess the complete degradation policy at two budgets.
+They do not isolate individual corruption operations.
+
+\section{Results and Analysis}\label{sec:results}
+\input{tables/main_results}
+
+\subsection{Multi-Domain Performance and Synthetic Quantity}
+Table~\ref{tab:main_results} includes all eleven completed seed-0 configurations:
+nine core runs and two clean-only SDXL ablations. The real-only model scores
+68.84 on clean data, 41.43 on easy, and 11.10 on hard. The low hard score
+provides the reference for evaluating transfer.
+
+Cut-paste improves both target domains at every quantity. CP-B1024 incurs
+the smallest clean decrease among cut-paste configurations, at 0.17
+percentage points, while improving easy by 4.53 and hard by 2.02 points.
+CP-B1536 reaches the highest observed hard score, 16.18, a 5.08-point increase
+with a 0.24-point clean decrease. CP-B2048 reaches the highest easy score,
+47.07, but has a larger clean decrease of 1.31 points. These are descriptive
+extrema of the reported matrix, rather than test-selected deployment settings.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/quantity_response.pdf}
+ \caption{Synthetic-quantity response on the three reporting domains.
+ Each point represents one detector run with seed 0. The horizontal reference
+ is the real-only model. Clean-only SDXL ablations exist at 512 and 2048
+ images and are shown as unconnected markers. Lines connect completed
+ mixed-degradation configurations as a visual guide; no uncertainty estimate
+ is available. Panel vertical scales differ.}
+ \label{fig:quantity}
+\end{figure*}
+
+The mixed-degradation SDXL response differs (Fig.~\ref{fig:quantity}).
+SDXL-M0512 improves clean and hard but reduces easy. SDXL-M1024 improves
+both target domains with a 0.38-point clean decrease. At 1536 and 2048,
+easy improves over E000 while clean and hard decline. At equal quantities,
+cut-paste exceeds mixed-degradation SDXL on both target domains in all four
+comparisons. The evidence concerns these implementations and one detector
+seed; it does not establish a general ranking of compositing and diffusion.
+
+\subsection{Effect of the SDXL Degradation Policy}
+At 512 images, clean-only SDXL improves easy by 2.35 and hard by 0.81 points
+over its mixed-degradation counterpart, while clean decreases by 0.35 points.
+At 2048 images, the clean-only version exceeds the mixed version on all three
+domains: clean by 2.32, easy by 0.49, and hard by 2.43 points. Thus, applying
+the same degradation schedule to both generators does not ensure that it
+benefits each generator. Replication is needed to establish the stability
+of these paired differences.
+
+\subsection{Class-Wise Behavior}
+Aggregate outcomes conceal class-specific benefits. For Aerosol can, every
+mixed-degradation SDXL quantity exceeds the real-only AP$_{50:95}$ on all
+three domains. Its highest observed easy value is 67.88 at 1536 images,
+compared with 62.29 for E000; its highest hard value is 28.00 at 1024,
+compared with 23.30 for E000. These observations support examining class
+behavior separately, but there is no controlled ablation attributing the
+gain specifically to the spray-can prompt or geometry treatment.
+
+Matches, Pliers, Shaver, and Battery remain difficult on hard images.
+Their real-only hard AP$_{50:95}$ values are approximately 0.00, 0.35, 0.00,
+and 0.02 on the 0--100 scale. The corresponding annotation counts are
+69, 29, 21, and 276. In particular, Battery's low AP cannot be explained
+solely by a tiny hard-test sample. Neither completed method resolves these
+persistent class failures.
+
+\section{Limitations and Ongoing Work}\label{sec:limitations}
+All results use one detector seed. The nested datasets reduce one source of
+subset variation, but neither statistical significance nor training stability
+can be inferred. The protocol fixes epochs, not optimizer steps or total
+compute: larger training sets receive more updates. Equal-quantity method
+comparisons are therefore the strongest controlled comparisons in this study.
+
+The generators also differ in background source, scene coverage, source-asset
+reuse, and rendering. Their comparison evaluates complete pipelines, rather
+than isolating the generative model alone. Class balance in added images does
+not guarantee appearance diversity. The limited SDXL plate pool and
+class-specific source initialization can constrain coverage. Increasing the
+synthetic share may amplify these constraints, but the present experiments
+do not identify a causal explanation for the declining hard-domain scores.
+
+Cut-paste retains visible contact and perspective artifacts. Its reviewed
+background pool can still contain small or occluded unlabeled targets.
+SDXL annotations inherit initialization geometry and may diverge from the
+rendered object. Historical extraction settings are not fully recoverable
+for every SAM3 crop, and the original Places365 download revision was not
+recorded. Historical canonical SDXL image files are no longer retained
+locally, although detector checkpoints, evaluations, code, and configuration
+history remain. This limits retrospective image-level auditing.
+
+The Qwen baseline remains planned. A separate fully generated
+foreground/background pipeline has a sixteen-image pilot accepted through
+assistant screening, with production and detector evaluation still pending.
+That pilot supplies no evidence of detection improvement and is excluded from
+the performance comparison.
+
+\input{source_pool_policy}
+
+Further work should complete the planned methods,
+repeat predeclared detector seeds, and define the clean-domain tolerance
+before assigning an overall success label. Any new generator must be
+versioned separately and evaluated without tuning on these target test results.
+
+\section{Conclusion}\label{sec:conclusion}
+The completed experiments show that synthetic-data quantity alone does not
+predict transfer to video-derived inspection images. Support-constrained
+cut-paste improves both target domains across all four tested budgets, with
+different budgets favoring clean preservation, easy performance, and hard
+performance. The executed SDXL mixture has a less favorable response at larger
+budgets, while clean-only ablations recover target-domain performance.
+These single-seed findings motivate joint reporting of domain trade-offs,
+quantity response, and class-wise failures as the study continues.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{All completed experiments: mAP$_{50:95}$ on a 0--100 scale and changes from E000 in percentage points (pp). Bold marks the highest observed score per domain. One detector seed; no significance claim.}
+\label{tab:main_results}
+\centering
+\small
+\begin{tabular}{lr rr rr rr}
+\toprule
+Run & Synthetic & Clean & $\Delta$ (pp) & Easy & $\Delta$ (pp) & Hard & $\Delta$ (pp) \\
+\midrule
+E000 & 0 & 68.84 & --- & 41.43 & --- & 11.10 & --- \\
+\midrule
+CP-B0512 & 512 & 67.81 & -1.03 & 45.56 & +4.13 & 12.72 & +1.62 \\
+CP-B1024 & 1,024 & 68.67 & -0.17 & 45.96 & +4.53 & 13.12 & +2.02 \\
+CP-B1536 & 1,536 & 68.61 & -0.24 & 45.51 & +4.08 & \textbf{16.18} & +5.08 \\
+CP-B2048 & 2,048 & 67.53 & -1.31 & \textbf{47.07} & +5.64 & 14.63 & +3.53 \\
+\midrule
+SDXL-M0512 & 512 & \textbf{69.71} & +0.87 & 40.91 & -0.53 & 12.18 & +1.08 \\
+SDXL-M1024 & 1,024 & 68.46 & -0.38 & 42.04 & +0.61 & 11.82 & +0.72 \\
+SDXL-M1536 & 1,536 & 67.31 & -1.53 & 43.35 & +1.92 & 10.00 & -1.10 \\
+SDXL-M2048 & 2,048 & 66.46 & -2.38 & 42.81 & +1.38 & 9.09 & -2.01 \\
+\midrule
+SDXL-C0512 & 512 & 69.36 & +0.52 & 43.26 & +1.82 & 12.99 & +1.88 \\
+SDXL-C2048 & 2,048 & 68.78 & -0.06 & 43.31 & +1.87 & 11.52 & +0.42 \\
+\bottomrule
+\end{tabular}
+\end{table*}
