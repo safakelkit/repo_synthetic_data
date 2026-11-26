@@ -20,10 +20,13 @@ placement approval remain separate gates.
   config hashes plus source PNG generation fingerprints.
 - [x] Freeze isolated 8-replay + 16-variant plan; pass token/source preflight and
   all 66 tests. Preserve existing generation pipelines and source banks.
-- [ ] Researcher: run prompt pilot --stage replay (8 GPU images).
-- [ ] Inspect original/replay sheets and exact-pixel/error reports; investigate
-  discrepancies and record hash-bound reproduction decisions before comparisons.
-- [ ] Run gated surface / surface_camera variants at matched seeds (16 images).
+- [x] Researcher completed eight reference replays; all are pixel-identical.
+- [x] Inspect all eight pairs, independently recompute zero RGB error and record
+  hash-bound reproduction approvals. Original source decisions remain unchanged.
+- [x] Handle unordered Diffusers metadata through separately frozen continuation
+  adapter; original generator/plan/runtime retained; 69 tests passed.
+- [ ] Run 16 matched-seed variants using continue_fb2048_background_prompts.py
+  --stage compare --gpu 0 with CUDA_VISIBLE_DEVICES=1 as in the replay runtime.
 - [ ] Review scene, object-specific support and extra-target status under v2;
   freeze selected prompts for new-seed stability tests before pool expansion.
 

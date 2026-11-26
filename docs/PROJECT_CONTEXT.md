@@ -190,3 +190,22 @@ support/view sentence; negatives/settings fixed, runtime frozen. Preserve 94/75
 sources and 16 masks. Correlated replay/variant jobs do not add source diversity.
 Further expansion waits for visual comparison and new-seed testing. Relevant
 paper preparation files remain unrelated user changes and must be preserved.
+
+
+### Latest checkpoint — 2026-11-26: replay gate passed
+
+Researcher generated eight replays, all native decoded RGB pixel-identical to
+original accepted sources (independently recomputed); all paired sheets inspected,
+source/output hashes verified, no automatic person flags. replay_review.csv now
+has eight hash-bound reproduction approvals. This is not fresh source-quality
+acceptance. Bank stays 94/75. Prompt variants are still ungenerated.
+
+Next command uses `continue_fb2048_background_prompts.py --stage compare --gpu 0`
+with CUDA_VISIBLE_DEVICES=1. Fresh Python process exposed nondeterministic ordering
+of informational scheduler_config._use_default_values. Separate receipt-frozen
+adapter normalizes only identical unique metadata members before the original
+strict runtime check; any real setting change still fails. Do not alter original
+runner, plan or runtime. Adapter preflight and fresh scheduler probe pass, along
+with all 69 tests. Evidence: background_prompt_replay_review_20261126.json and
+output execution_compatibility.json. Follow up by reviewing all 16 variants under
+v2, then plan new-seed stability tests; no broad pool expansion yet.

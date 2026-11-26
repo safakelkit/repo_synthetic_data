@@ -797,3 +797,27 @@ then changes only the short support/view sentence in prompt_2. Negative prompts,
 scene sentences, capture/light/material wording, CFG, seeds and model stay fixed.
 All arms require v2 visual review; source counting and registration are separate.
 Do not expand to new seeds until reviewed prompts are frozen in a separate plan.
+
+
+### Replays verified; continuation command (2026-11-26)
+
+All eight replays were independently verified pixel-identical to their original
+sources and reproduction approvals recorded. Use the continuation adapter for
+next-stage execution; a fresh Python process can reorder Diffusers' informational
+_use_default_values list. The adapter freezes its own hash receipt and normalizes
+only order of the same unique string members; the original runner, plan, stored
+runtime, actual inference settings and their strict guards remain unchanged.
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/continue_fb2048_background_prompts.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/continue_fb2048_background_prompts.py --stage compare --gpu 0
+```
+
+This generates only the 16 remaining variants. Keep CUDA_VISIBLE_DEVICES=1 for
+this frozen experiment, matching the recorded replay runtime. Compare original,
+replay, surface and surface_camera in the same output review_sheets directory.
+The replay approvals certify reproducibility; they neither certify every inherited
+scene's fidelity nor add eight independent backgrounds. Review all new variants
+under v2 before selecting prompts for another plan with new seeds.

@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-26",
+  "status": "eight_reproductions_verified_prompt_comparison_gate_passed",
+  "reviewer": "assistant",
+  "scope": "reproduction_only_not_new_source_or_final_composite_acceptance",
+  "plan_sha256": "44c02804d543021683ca4327148b9823c305f701dec634f66c6ecf0ff9f10de2",
+  "manifest_sha256": "50f01a214c5685eeafc267564773866eac9f1658f0530d3d8b34024ba8134b8c",
+  "runtime_sha256": "e67f42e68228b96ce56e9de11704c65b8ad4250cc732ce7bc0befb69e119255a",
+  "replay_review_sha256": "2ebfb9deee13d18a799e510f90f53f3a003f4c108c4615034d7219548c5becb0",
+  "original_source_bank_unchanged": true,
+  "training_use_forbidden": true,
+  "generated": 8,
+  "exact_rgb_matches": 8,
+  "mean_absolute_channel_error": 0.0,
+  "automatic_person_flags": 0,
+  "method": "All eight paired sheets inspected; native decoded RGB equality independently recomputed against all original sources; source/output hashes and PNG provenance checked.",
+  "runtime": [
+    {
+      "stage": "replay",
+      "gpu_name": "NVIDIA GeForce RTX 3090",
+      "logical_gpu": 0,
+      "cuda": "11.8",
+      "pipeline_class": "StableDiffusionXLPipeline",
+      "scheduler_class": "EulerDiscreteScheduler",
+      "scheduler_config": {
+        "num_train_timesteps": 1000,
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "beta_schedule": "scaled_linear",
+        "trained_betas": null,
+        "prediction_type": "epsilon",
+        "interpolation_type": "linear",
+        "use_karras_sigmas": false,
+        "use_exponential_sigmas": false,
+        "use_beta_sigmas": false,
+        "sigma_min": null,
+        "sigma_max": null,
+        "timestep_spacing": "leading",
+        "timestep_type": "discrete",
+        "steps_offset": 1,
+        "rescale_betas_zero_snr": false,
+        "final_sigmas_type": "zero",
+        "_use_default_values": [
+          "sigma_min",
+          "use_beta_sigmas",
+          "timestep_type",
+          "sigma_max",
+          "final_sigmas_type",
+          "rescale_betas_zero_snr",
+          "use_exponential_sigmas"
+        ],
+        "_class_name": "EulerDiscreteScheduler",
+        "_diffusers_version": "0.19.0.dev0",
+        "clip_sample": false,
+        "sample_max_value": 1.0,
+        "set_alpha_to_one": false,
+        "skip_prk_steps": true
+      },
+      "torch_dtype": "torch.float16",
+      "software_versions": {
+        "diffusers": "0.40.0",
+        "transformers": "5.5.4",
+        "torch": "2.7.1+cu118",
+        "Pillow": "12.1.1"
+      },
+      "random_generator_device": "cpu",
+      "cuda_visible_devices": "1",
+      "gpu_capability": [
+        8,
+        6
+      ],
+      "driver_versions": [
+        "620.70.06"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "candidate_id": "bg_prompt_00_replay",
+      "source_candidate_id": "bg_c00_0001",
+      "scene_name": "cell_desk_area",
+      "source_sha256": "4a7a29371b3ac8976d781884d362880927a6e4d2928114919d1bdd83a78bed1c",
+      "replay_sha256": "ecd6e93c1d2d23d587b18572888e31b4024e0d24146ccabe6d1373add21504a3",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_01_replay",
+      "source_candidate_id": "bg_c00_0003",
+      "scene_name": "property_inspection_station",
+      "source_sha256": "22516eb75e2f25619f2eb246cc1c5611401471066ef450c63a8571c7786c2e15",
+      "replay_sha256": "b27eb0f0cf8118ed4e9315d27437a909868f70387442ed99c8540ecd905e4aae",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_02_replay",
+      "source_candidate_id": "bg_c01_0000",
+      "scene_name": "cell_sleeping_area",
+      "source_sha256": "c10413c846c777de18680b5b346fe72e32b66812603cd76c7de21f48dc84754b",
+      "replay_sha256": "621134749f22975dafa9c9e20ac62c0efd1e939840f9bed68ff74ca564d4aa08",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_03_replay",
+      "source_candidate_id": "bg_c02_0003",
+      "scene_name": "correctional_workshop",
+      "source_sha256": "73689a8fa1a1e5569c1506d93732400cc3a24b457b73a423b341de381ada3220",
+      "replay_sha256": "5ef2d4f28366474a3578cba43cedbd21871ab583fffeed2f142419afebbe712b",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_04_replay",
+      "source_candidate_id": "bg_c03_0000",
+      "scene_name": "cell_storage_area",
+      "source_sha256": "2ab298eddf75a8cb7e5026a5b23452c02df641e1a961f7a91870268f1bfb0545",
+      "replay_sha256": "cb85edb0cfa2e998861b1c11a3521e326f2dec55b90110e62df78a3cfaae5442",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_05_replay",
+      "source_candidate_id": "bg_c04_0001",
+      "scene_name": "communal_day_room",
+      "source_sha256": "7322f1de969a3e71a5225348d088f96ca2a16ce90bc0bdbf83652fca6be8dab3",
+      "replay_sha256": "1bf9e9ca9fba5b9d770f644d8e4ea7c71ba102de15f15eb63e867d93b1e2a049",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_06_replay",
+      "source_candidate_id": "bg_c05_0002",
+      "scene_name": "cell_wash_area",
+      "source_sha256": "940fe190a31eff2889ebb9b5aa42fcd9dc256daf4d249df48f7a89a375cb60c0",
+      "replay_sha256": "292afaf73583d496011d81f7c68f147d85de5f2decc1068c6564175bc1ad6f6b",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    },
+    {
+      "candidate_id": "bg_prompt_07_replay",
+      "source_candidate_id": "bg_c06_0003",
+      "scene_name": "maintenance_service_area",
+      "source_sha256": "6717672354f617cb6212225c6aa32bedb45992988412f895e91f7ddf9cf4813f",
+      "replay_sha256": "5ae038e298e06c3020aa112f05ff86bec44482050e7d123ad59889c010e60f95",
+      "pixel_comparison": {
+        "exact_pixels": true,
+        "mean_absolute_channel_error": 0.0,
+        "max_channel_error": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Reproduction does not establish scene fidelity, broad seed robustness, or detector utility.",
+    "Historical source decisions are preserved. Some inherited references have generic furnishings or shallow supports; variants must be assessed independently under v2.",
+    "Eight same-source replays do not expand the 94-background/75-foreground bank."
+  ],
+  "manifest_sha256_after_compatibility_annotation": "3dd0d481cee684146e778ca273940ab353d1dec3d22eeb75efd6abce14421002",
+  "execution_compatibility_sha256": "8e68affba6292917c2d67f74ddcfe7e8670eb1d18da82e333a59b25642d7fb1d",
+  "compatibility_note": "Original runner and frozen plan unchanged. Separate hash-recorded adapter only normalizes order of identical scheduler _use_default_values metadata members; actual runtime settings retain strict equality.",
+  "tests_passed": 69
+}
