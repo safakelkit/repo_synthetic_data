@@ -1,0 +1,642 @@
+{
+  "date": "2026-11-26",
+  "policy_id": "fb2048_review_policy_v2",
+  "status": "all_16_variant_assessments_recorded_no_registration",
+  "reviewer": "assistant_visual_source_assessment",
+  "method": "All eight original/replay/surface/surface_camera sheets reviewed; native crops inspected for table/bed support, rails, dry supports and ambiguous devices/containers.",
+  "generated_total": 24,
+  "replays": 8,
+  "new_variants": 16,
+  "variant_decisions": {
+    "source_eligible": 10,
+    "conditional": 6
+  },
+  "by_arm": {
+    "surface": {
+      "source_eligible": 5,
+      "conditional": 3
+    },
+    "surface_camera": {
+      "source_eligible": 5,
+      "conditional": 3
+    }
+  },
+  "source_acceptance_not_final_composite_acceptance": true,
+  "training_use_forbidden": true,
+  "target_test_used": false,
+  "original_source_reviews_unchanged": true,
+  "active_registered_backgrounds": 94,
+  "quality_screened_foregrounds": 75,
+  "plan_sha256": "44c02804d543021683ca4327148b9823c305f701dec634f66c6ecf0ff9f10de2",
+  "manifest_sha256": "34bd06e3bdcc15f5852aa0c049f71aea5d78356eba97a73acd3d452b106a4379",
+  "runtime_sha256": "e67f42e68228b96ce56e9de11704c65b8ad4250cc732ce7bc0befb69e119255a",
+  "execution_compatibility_sha256": "8e68affba6292917c2d67f74ddcfe7e8670eb1d18da82e333a59b25642d7fb1d",
+  "records": [
+    {
+      "candidate_id": "bg_prompt_00_surface",
+      "source_candidate_id": "bg_c00_0001",
+      "scene_name": "cell_desk_area",
+      "arm": "surface",
+      "seed": 74001,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_00_surface.png",
+      "image_sha256": "12577f7e9a72a367a6d7e6f15529057173b34d3ecba5f642e61497edf81b1a9e",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Broad clear foreground desk. Background black devices resolve as speaker/radio-like boxes, not confirmed project-class targets.",
+      "support_region_description": "foreground desk center",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_00_surface_camera",
+      "source_candidate_id": "bg_c00_0001",
+      "scene_name": "cell_desk_area",
+      "arm": "surface_camera",
+      "seed": 74001,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_00_surface_camera.png",
+      "image_sha256": "24a04f173949673a00170b37f43016d8b35eb5df158149aa5e6934f48c045b24",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Two partitioned writing desks with clear horizontal tops; modest furniture/perspective artifacts recorded.",
+      "support_region_description": "right desk top, avoiding divider and chair",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_01_surface",
+      "source_candidate_id": "bg_c00_0003",
+      "scene_name": "property_inspection_station",
+      "arm": "surface",
+      "seed": 74003,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_01_surface.png",
+      "image_sha256": "6ee90640d3500bb1e7877f80b1c713e85ccb6da964f4c7a3b16819866af311b9",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": null,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "verify_compatible_observed_scene"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Usable tables but scene remains generic classroom/lab-like; assigned property-inspection context requires further verification.",
+      "support_region_description": "clear middle sorting-table candidate",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_01_surface_camera",
+      "source_candidate_id": "bg_c00_0003",
+      "scene_name": "property_inspection_station",
+      "arm": "surface_camera",
+      "seed": 74003,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_01_surface_camera.png",
+      "image_sha256": "5ac23ddc0ad21675eccd0f1ee8750001f3ede0c1b9d71af1e80c765730d8c3b8",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Institutional counter room with long clear right worktop; left cutouts resemble basin/utility fittings. Inspection-specific cues are weak, not evidence of universal scene fidelity.",
+      "support_region_description": "empty section of right counter, away from left cutouts",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_02_surface",
+      "source_candidate_id": "bg_c01_0000",
+      "scene_name": "cell_sleeping_area",
+      "arm": "surface",
+      "seed": 74004,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_02_surface.png",
+      "image_sha256": "4aec9e368bd90b2f3a548aac11e70a3fc090d55322ce5294285769618bd480e7",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Bed surface visible behind foreground rails. Only lying objects on a rail-free mattress patch; preserve foreground occlusion.",
+      "support_region_description": "right mattress patch behind bed rail",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_02_surface_camera",
+      "source_candidate_id": "bg_c01_0000",
+      "scene_name": "cell_sleeping_area",
+      "arm": "surface_camera",
+      "seed": 74004,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_02_surface_camera.png",
+      "image_sha256": "9579ba6f8f446d0f63e6e57524bf64bdeaa0a880e6ed935664315246d6f9754a",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Lower mattress visible; camera wording changes framing but does not fully obey requested downward view. Lying-object placement must avoid rails.",
+      "support_region_description": "lower mattress patch behind rail",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_03_surface",
+      "source_candidate_id": "bg_c02_0003",
+      "scene_name": "correctional_workshop",
+      "arm": "surface",
+      "seed": 74011,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_03_surface.png",
+      "image_sha256": "9c8e1bb98f356e468a580f250f10176cba6bc21177196682e46074f4a51d1ed1",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Level empty wooden workbench retained; workshop-specific fixtures remain sparse. No clear gain over original.",
+      "support_region_description": "near wooden workbench top",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_03_surface_camera",
+      "source_candidate_id": "bg_c02_0003",
+      "scene_name": "correctional_workshop",
+      "arm": "surface_camera",
+      "seed": 74011,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_03_surface_camera.png",
+      "image_sha256": "679cfc65ba092f3323103d05f5e4da0fb056ba80460f177ff30f652b8e95b8a0",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": false,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "trial_object_specific_support_and_scale"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Empty room with open door; workbench disappears. No verified supported placement under current surface policy. Do not advance this arm.",
+      "support_region_description": "none verified",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_04_surface",
+      "source_candidate_id": "bg_c03_0000",
+      "scene_name": "cell_storage_area",
+      "arm": "surface",
+      "seed": 74012,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_04_surface.png",
+      "image_sha256": "dd41825c7f08b7659a94827cc0c0f18b8d7dc81f61350b795d249d8561008d5a",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Clear level table in locker aisle; storage context retained.",
+      "support_region_description": "central dark tabletop",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_04_surface_camera",
+      "source_candidate_id": "bg_c03_0000",
+      "scene_name": "cell_storage_area",
+      "arm": "surface_camera",
+      "seed": 74012,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_04_surface_camera.png",
+      "image_sha256": "6eb096433a124f7e83f475cc44be478679345e4eedcd703e724cfd1a5d74be40",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Long clear sorting bench near camera; lockers retained.",
+      "support_region_description": "near section of long tabletop",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_05_surface",
+      "source_candidate_id": "bg_c04_0001",
+      "scene_name": "communal_day_room",
+      "arm": "surface",
+      "seed": 74017,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_05_surface.png",
+      "image_sha256": "f84c6c7b27c0c8352b92cd37c0ee474793ecf4dff61686dc940ba2a308f7e780",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Shared seating and accessible communal table; plants are a style/context deviation, not an automatic source failure.",
+      "support_region_description": "central communal tabletop, avoiding chairs",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_05_surface_camera",
+      "source_candidate_id": "bg_c04_0001",
+      "scene_name": "communal_day_room",
+      "arm": "surface_camera",
+      "seed": 74017,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_05_surface_camera.png",
+      "image_sha256": "db0201af41c193d09d637b5a66506a0f05a143666a74afcfaa94fd5f5f197fc0",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "source_eligible",
+        "reasons": [],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Shared seating retained; usable rear table and side ledges. Foreground curved seat is not treated as a tabletop.",
+      "support_region_description": "rear rectangular table top",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_06_surface",
+      "source_candidate_id": "bg_c05_0002",
+      "scene_name": "cell_wash_area",
+      "arm": "surface",
+      "seed": 74022,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_06_surface.png",
+      "image_sha256": "f1e28cd1381fe1173e990163c2b9497d86ac82b8c0979cac816545eb457fdac8",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": false,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "trial_object_specific_support_and_scale"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Basin and bathtub dominate; requested separate dry side ledge absent. Rounded rim is not assumed to support the planned shaver.",
+      "support_region_description": "dry support not verified",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_06_surface_camera",
+      "source_candidate_id": "bg_c05_0002",
+      "scene_name": "cell_wash_area",
+      "arm": "surface_camera",
+      "seed": 74022,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_06_surface_camera.png",
+      "image_sha256": "89867dcd399c1ef05686a43fd982fd004d1afe29c26c59d8ab9c6bedc2d4899b",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "none",
+        "object_specific_support_verified": false,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "trial_object_specific_support_and_scale"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Closer bathtub/basin framing; no separate dry side ledge verified. Camera edit does not solve support.",
+      "support_region_description": "dry support not verified",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_07_surface",
+      "source_candidate_id": "bg_c06_0003",
+      "scene_name": "maintenance_service_area",
+      "arm": "surface",
+      "seed": 74027,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_07_surface.png",
+      "image_sha256": "3147131cfafac82dacbec06e7a57556a4531e05f3196d50ab275f5daa3d98c31",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "uncertain",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "inspect_or_annotate_extra_targets"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Institutional pipework and counters visible; small background containers/appliances remain unresolved. Requires native identity/annotation review and object-specific scale trial.",
+      "support_region_description": "empty near-counter patch candidate",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    },
+    {
+      "candidate_id": "bg_prompt_07_surface_camera",
+      "source_candidate_id": "bg_c06_0003",
+      "scene_name": "maintenance_service_area",
+      "arm": "surface_camera",
+      "seed": 74027,
+      "image_path": "data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1/images/bg_prompt_07_surface_camera.png",
+      "image_sha256": "3a3d67818fac6dcfcd5d823d8df8000a7458dd8eba2c32c87312221e89853b93",
+      "assessment": {
+        "human_present": false,
+        "scene_compatible": true,
+        "extra_targets_status": "uncertain",
+        "object_specific_support_verified": true,
+        "minor_imperfections": [
+          "approximate rendering/perspective; no final composite trial"
+        ]
+      },
+      "decision": {
+        "policy_id": "fb2048_review_policy_v2",
+        "status": "conditional",
+        "reasons": [
+          "inspect_or_annotate_extra_targets"
+        ],
+        "minor_imperfections_recorded": [
+          "approximate rendering/perspective; no final composite trial"
+        ],
+        "final_composite_review_required": true
+      },
+      "notes": "Near counter easier to see, but small vessels/devices remain ambiguous; no target-free certification.",
+      "support_region_description": "empty near-counter patch candidate",
+      "support_coordinates_frozen": false,
+      "final_composite_review_required": true,
+      "registered_in_active_bank": false
+    }
+  ],
+  "new_seed_recipe_candidates": [
+    {
+      "scene_name": "cell_desk_area",
+      "selected_candidate_id": "bg_prompt_00_replay",
+      "selected_arm": "replay",
+      "reason": "Retain original: editing did not establish an advantage.",
+      "selection_status": "post_review_candidate_for_new_seed_comparison_not_production_winner",
+      "prompt": "Candid correctional inspection photo. renovated cell desk zone with a simple composite table, molded chair, notice board without legible writing, and mixed-age fittings. a dull painted-steel workbench fills the near foreground, with small chips but an unobstructed center. wide corner view with partial doorframe occlusion and natural architectural convergence.",
+      "prompt_2": "Phone photo: a secure detention cell desk area with fixed institutional furnishings; functional and unoccupied. Foreground table. 32 mm documentary camera, deep focus and no artificial bokeh. flat cloudy daylight, muted colors, and no dramatic cinematic shadows. mixed material ages create restrained variation without decorative styling.",
+      "negative_prompt": "person, hand, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned building, ruin, rubble, demolition",
+      "negative_prompt_2": "person, human, silhouette, outdoor, street, landscape, abandoned, ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, CGI, render, text, logo, watermark",
+      "guidance_scale": 4.6
+    },
+    {
+      "scene_name": "property_inspection_station",
+      "selected_candidate_id": "bg_prompt_01_surface_camera",
+      "selected_arm": "surface_camera",
+      "reason": "Promising clear counter; independently assess scene cues at new seeds.",
+      "selection_status": "post_review_candidate_for_new_seed_comparison_not_production_winner",
+      "prompt": "Candid correctional inspection photo. older inspection room with a steel-framed counter, patched painted masonry, empty archive boxes on distant shelves, and worn flooring. An empty sorting counter sits close to the camera, with a clear horizontal top and visible front edge. restrained handheld framing with one cropped fixed fixture at the edge and no dramatic angle.",
+      "prompt_2": "Phone photo: a functioning correctional property-inspection room; functional and unoccupied. Visible worktop, elevated view. contemporary mobile camera, restrained sharpening and realistic indoor color. overcast side-window daylight with weak ceiling fill and gentle shadow gradients. porous masonry, brushed metal, molded plastic and wood remain distinct.",
+      "negative_prompt": "person, hand, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned building, ruin, rubble, demolition",
+      "negative_prompt_2": "person, human, silhouette, outdoor, street, landscape, abandoned, ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, CGI, render, text, logo, watermark",
+      "guidance_scale": 4.6
+    },
+    {
+      "scene_name": "cell_sleeping_area",
+      "selected_candidate_id": "bg_prompt_02_surface_camera",
+      "selected_arm": "surface_camera",
+      "reason": "Test lying-object bed-top accessibility; avoid rails.",
+      "selection_status": "post_review_candidate_for_new_seed_comparison_not_production_winner",
+      "prompt": "Candid correctional inspection photo. older narrow cell with painted masonry walls, a steel bunk, thin rumpled bedding, and a recessed barred window. A clear section of the mattress is visible beside the pillow, with unobstructed bedding. wide corner view with partial doorframe occlusion and natural architectural convergence.",
+      "prompt_2": "Phone photo: a secure detention cell sleeping area with a bed and fixed furnishings; functional and unoccupied. Visible mattress, downward view. practical phone snapshot, slight exposure inconsistency and soft extreme corners. bright but non-studio ambient light with localized falloff beneath shelves and furniture. reflections are subdued and uneven, with credible fixture contact shadows.",
+      "negative_prompt": "person, hand, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned building, ruin, rubble, demolition",
+      "negative_prompt_2": "person, human, silhouette, outdoor, street, landscape, abandoned, ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, CGI, render, text, logo, watermark",
+      "guidance_scale": 4.2
+    },
+    {
+      "scene_name": "correctional_workshop",
+      "selected_candidate_id": "bg_prompt_03_replay",
+      "selected_arm": "replay",
+      "reason": "Retain original; camera arm lost workbench and surface arm gave no clear gain.",
+      "selection_status": "post_review_candidate_for_new_seed_comparison_not_production_winner",
+      "prompt": "Candid correctional inspection photo. older maintenance workshop with a steel worktable, pegboard without tools, exposed conduit, patched walls, and a dusty floor perimeter. a dull painted-steel workbench fills the near foreground, with small chips but an unobstructed center. slightly elevated oblique view showing both the support surface and room beyond.",
+      "prompt_2": "Phone photo: a supervised indoor correctional workshop between work sessions; functional and unoccupied. Foreground table. handheld 30 mm camera, tiny tilt and fine noise in shadows. mixed cool window light and warmer corridor spill through the doorway. porous masonry, brushed metal, molded plastic and wood remain distinct.",
+      "negative_prompt": "person, hand, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned building, ruin, rubble, demolition",
+      "negative_prompt_2": "person, human, silhouette, outdoor, street, landscape, abandoned, ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, CGI, render, text, logo, watermark",
+      "guidance_scale": 5.0
+    },
+    {
+      "scene_name": "cell_storage_area",
+      "selected_candidate_id": "bg_prompt_04_surface_camera",
+      "selected_arm": "surface_camera",
+      "reason": "Promising long bench with storage context.",
+      "selection_status": "post_review_candidate_for_new_seed_comparison_not_production_winner",
+      "prompt": "Candid correctional inspection photo. aging locker area with repainted doors, uneven handles, dusty upper shelves, and a compact worktop under flat ceiling light. An empty sorting counter stands in front of the lockers, its horizontal top and front edge visible. restrained handheld framing with one cropped fixed fixture at the edge and no dramatic angle.",
+      "prompt_2": "Phone photo: an indoor detention-unit storage area with lockers and shelving; functional and unoccupied. Visible worktop, elevated view. contemporary mobile camera, restrained sharpening and realistic indoor color. low winter daylight from a high window with practical ceiling fixtures switched on. touched edges are smoother while recesses retain duller paint.",
+      "negative_prompt": "person, hand, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned building, ruin, rubble, demolition",
+      "negative_prompt_2": "person, human, silhouette, outdoor, street, landscape, abandoned, ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, CGI, render, text, logo, watermark",
+      "guidance_scale": 4.6
+    },
+    {
+      "scene_name": "communal_day_room",
+      "selected_candidate_id": "bg_prompt_05_surface",
+      "selected_arm": "surface",
+      "reason": "Accessible communal tabletop; evaluate context variation at new seeds.",
+      "selection_status": "post_review_candidate_for_new_seed_comparison_not_production_winner",
+      "prompt": "Candid correctional inspection photo. well-used day room with mixed molded chairs, two offset laminate tables, a wall radiator, and broad windows with muted daylight. An empty communal table fills the near foreground, with chairs behind rather than across its visible top. ordinary standing-height view with asymmetric furniture spacing and breathing room around the support.",
+      "prompt_2": "Phone photo: a correctional day room between scheduled activities; functional and unoccupied. Foreground table. 35 mm phone camera, modest dynamic range and neutral auto white balance. mixed cool window light and warmer corridor spill through the doorway. porous masonry, brushed metal, molded plastic and wood remain distinct.",
+      "negative_prompt": "person, hand, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned building, ruin, rubble, demolition",
+      "negative_prompt_2": "person, human, silhouette, outdoor, street, landscape, abandoned, ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone, laptop, CGI, render, text, logo, watermark",
+      "guidance_scale": 4.2
+    }
+  ],
+  "limitations": [
+    "One reference seed per scene; descriptive diagnostic, not general success-rate evidence.",
+    "The original accepted references include weak scene cues in some cases; exact reproduction does not validate scene fidelity.",
+    "Source-eligible means a suitable support patch was visually identified; object scale, readability, occlusion and final labels remain untested.",
+    "Same-seed derivatives/replays are not counted as independent source growth.",
+    "Six conditional variants are preserved, not deleted or automatically rejected."
+  ],
+  "next_step": "Freeze six scene-specific recipe candidates and check each at two unused seeds (12 images). This measures stability of selected recipes, not superiority over an unmatched historical seed. Revise washroom and utility prompts separately; retain working originals. No GPU job launched here."
+}

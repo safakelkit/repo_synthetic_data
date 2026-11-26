@@ -1,5 +1,30 @@
 # Experiment Log
 
+## 2026-11-26 — Review all sixteen prompt variants
+
+- Researcher completed 16 variants; total trial 24/24 (8 exact replays, 8 surface,
+  8 surface_camera). Frozen source/plan/output/adapter hashes and person metadata
+  pass; no automatic person flags. Inspected all eight four-way sheets plus
+  native crops for support, bed rails, ambiguous devices and containers.
+- Prospective v2 assessments: 10 source_eligible, 6 conditional; each variant arm
+  has 5 eligible / 3 conditional. These are source-pairing candidates, not final
+  composites, frozen placement boxes or new registered source instances.
+- Camera edit is not consistently helpful: workshop loses its workbench; storage
+  gains a long clear bench. Bed variants permit only lying-object patches avoiding
+  rails. Common-room surface variant provides accessible table but changes styling.
+  Inspection surface stays generic classroom/lab-like; surface_camera gives a
+  usable counter with weak inspection cues. Wash variants show bathtub/basin
+  without a separate verified dry ledge. Utility devices/vessels remain uncertain.
+- Keep original desk/workshop recipes as fallback. Freeze four modified candidates
+  (inspection, sleeping, storage, common) and the two original recipes for a
+  proposed 12-image stability check: two unused seeds each. This is post-review
+  selection, not proof of general prompt superiority. Wash/utility need separate
+  text work. No new GPU run launched and no old asset deleted or replaced.
+- Decisions: reviews/background_prompt_variant_review_20261126.json and output
+  v2_source_review.csv. Legacy review.csv is intentionally not promoted to
+  production/source registration: object-specific placement coordinates and final
+  composites remain unfrozen. Bank remains 94 backgrounds / 75 foregrounds.
+
 ## 2026-11-26 — Eight historical background recipes reproduced exactly
 
 - Researcher completed eight replay images. Frozen input/output hashes, PNG

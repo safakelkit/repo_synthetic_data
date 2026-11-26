@@ -25,10 +25,15 @@ placement approval remain separate gates.
   hash-bound reproduction approvals. Original source decisions remain unchanged.
 - [x] Handle unordered Diffusers metadata through separately frozen continuation
   adapter; original generator/plan/runtime retained; 69 tests passed.
-- [ ] Run 16 matched-seed variants using continue_fb2048_background_prompts.py
-  --stage compare --gpu 0 with CUDA_VISIBLE_DEVICES=1 as in the replay runtime.
-- [ ] Review scene, object-specific support and extra-target status under v2;
-  freeze selected prompts for new-seed stability tests before pool expansion.
+- [x] Run and audit all 16 matched-seed variants; full diagnostic 24/24.
+- [x] Assess all variants under v2: 10 eligible candidates / 6 conditional,
+  recorded separately without source registration or retrospective source changes.
+- [x] Record six recipe candidates: original desk/workshop; modified inspection,
+  sleeping, storage and common-room prompts. No universal winner established.
+- [ ] Prepare/run 12-image stability check at two unused seeds per selected scene.
+  Revise washroom/utility text separately; do not repeat unsuccessful camera arms.
+- [ ] Freeze object-specific support geometry and final review before registering
+  independent new-seed sources; correlated old-seed variants do not grow bank.
 
 ## Completed diagnostic / next joint placement check
 

@@ -209,3 +209,20 @@ runner, plan or runtime. Adapter preflight and fresh scheduler probe pass, along
 with all 69 tests. Evidence: background_prompt_replay_review_20261126.json and
 output execution_compatibility.json. Follow up by reviewing all 16 variants under
 v2, then plan new-seed stability tests; no broad pool expansion yet.
+
+
+### Latest checkpoint — all 16 prompt variants reviewed (2026-11-26)
+
+24/24 outputs verified, all eight four-way sheets and native support/ambiguity
+crops inspected. V2: 10 source_eligible / 6 conditional (5/3 in each arm).
+These are source-pairing candidates, no placement-coordinate freeze, registration
+or training release. See background_prompt_variant_review_20261126.json and
+output v2_source_review.csv; legacy review.csv is not promoted automatically.
+No universal camera benefit: workshop camera arm loses table; storage camera arm
+has useful long bench. Bed needs lying objects behind rails. Wash lacks separate
+dry support; utility has uncertain vessels/devices. Preserve original desk and
+workshop recipes. Four modified candidates for inspection/sleep/storage/common
+plus those two originals are proposed for 12-image new-seed stability check
+(2 unused seeds each), not a claim of superiority without matched new-seed controls.
+No new GPU job started; bank remains 94/75, original sources unchanged. Next work
+is prepare this stability plan and separately improve wash/utility text.
