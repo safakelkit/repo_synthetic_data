@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-26",
+  "status": "planned_cpu_preflight_passed_gpu_not_started",
+  "tests_passed": 74,
+  "plan_sha256": "79359d9b0834594b69f1875fa6625922eade52ad362189774e4643a606fd42fb",
+  "protected_files": 416,
+  "scenes": 6,
+  "images": 12,
+  "seeds_per_scene": 2,
+  "selected_recipes": [
+    {
+      "scene_name": "cell_desk_area",
+      "arm": "replay",
+      "parent": "bg_prompt_00_replay"
+    },
+    {
+      "scene_name": "property_inspection_station",
+      "arm": "surface_camera",
+      "parent": "bg_prompt_01_surface_camera"
+    },
+    {
+      "scene_name": "cell_sleeping_area",
+      "arm": "surface_camera",
+      "parent": "bg_prompt_02_surface_camera"
+    },
+    {
+      "scene_name": "correctional_workshop",
+      "arm": "replay",
+      "parent": "bg_prompt_03_replay"
+    },
+    {
+      "scene_name": "cell_storage_area",
+      "arm": "surface_camera",
+      "parent": "bg_prompt_04_surface_camera"
+    },
+    {
+      "scene_name": "communal_day_room",
+      "arm": "surface",
+      "parent": "bg_prompt_05_surface"
+    }
+  ],
+  "seed_schedule": [
+    2314000,
+    2314001,
+    2314002,
+    2314003,
+    2314004,
+    2314005,
+    2314006,
+    2314007,
+    2314008,
+    2314009,
+    2314010,
+    2314011
+  ],
+  "prompt_text_changes": 0,
+  "existing_sources_unchanged": true,
+  "training_use_forbidden": true,
+  "active_backgrounds": 94,
+  "quality_screened_foregrounds": 75,
+  "interpretation": "Assess new-seed stability of selected recipes only. Exact replay success is established for eight old seeds, not universal new-seed success."
+}

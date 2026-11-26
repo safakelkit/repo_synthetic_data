@@ -30,7 +30,10 @@ placement approval remain separate gates.
   recorded separately without source registration or retrospective source changes.
 - [x] Record six recipe candidates: original desk/workshop; modified inspection,
   sleeping, storage and common-room prompts. No universal winner established.
-- [ ] Prepare/run 12-image stability check at two unused seeds per selected scene.
+- [x] Prepare 12-image stability trial with frozen text/runtime, unused seeds,
+  isolated output, provenance and CPU preflight; all 74 tests pass.
+- [ ] Researcher: run pilot_fb2048_background_stability.py --stage generate.
+- [ ] Review both new seeds per selected recipe and report actual retained yield.
   Revise washroom/utility text separately; do not repeat unsuccessful camera arms.
 - [ ] Freeze object-specific support geometry and final review before registering
   independent new-seed sources; correlated old-seed variants do not grow bank.

@@ -1,5 +1,27 @@
 # Experiment Log
 
+## 2026-11-26 — Prepare twelve-image new-seed recipe stability check
+
+- Researcher requested continuation and confirmation that early successes remain
+  reproducible. Confirmed the existing evidence precisely: all eight old-seed
+  replays are pixel-identical; general new-seed success has not been established.
+- Prepared isolated background_prompt_stability_v1: six reviewed recipes, two
+  unused seeds each (2314000–2314011). Original desk/workshop text retained;
+  selected inspection/sleeping/storage camera variants and common-room surface
+  variant frozen verbatim, including negative prompts and guidance. No new text
+  edits, model/control methods, resolution or step changes in this trial.
+- Guarded source banks, parent diagnostic assets/decisions and replay runtime.
+  Seeds checked against retained/pruned manifests; output seeds excluded on resume.
+  Records preserve prompt-recipe lineage separately from independent new-seed
+  source identity. No automatic bank registration, quota completion or training.
+- CPU token/person-model/source preflight and all 74 tests pass. Added tests for
+  preserved text, seed collision/pruned reservations, setting drift, safe rerun
+  and output tampering. No GPU run launched; researcher command documented in
+  GENERATION_PIPELINE.md. Source counts remain 94 backgrounds / 75 foregrounds.
+- Evidence: reviews/background_prompt_stability_preflight_20261126.json. Two
+  seeds per recipe provide descriptive stability evidence, not production yield
+  guarantees or superiority over unpaired historical images.
+
 ## 2026-11-26 — Review all sixteen prompt variants
 
 - Researcher completed 16 variants; total trial 24/24 (8 exact replays, 8 surface,

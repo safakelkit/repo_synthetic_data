@@ -1,0 +1,13 @@
+format_version: 1
+experiment_id: background_prompt_stability_v1
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+source_inventory: docs/reviews/active_source_inventory_20261125.json
+selection_evidence: docs/reviews/background_prompt_variant_review_20261126.json
+parent_output: data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1
+output_root: data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1
+policy_id: fb2048_review_policy_v2
+training_use_forbidden: true
+seed: 2314000
+seeds_per_scene: 2
+# Original desk/workshop recipes are preserved; four others are post-review candidates.
+# This tests selected-recipe stability, not superiority against unmatched seeds.

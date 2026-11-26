@@ -226,3 +226,21 @@ plus those two originals are proposed for 12-image new-seed stability check
 (2 unused seeds each), not a claim of superiority without matched new-seed controls.
 No new GPU job started; bank remains 94/75, original sources unchanged. Next work
 is prepare this stability plan and separately improve wash/utility text.
+
+
+### Prepared researcher run — 12 new-seed backgrounds (2026-11-26)
+
+User requested continuation. Clarify: eight original-seed successes replayed
+pixel-identically; new-seed stability is still unknown. Prepared
+`pilot_fb2048_background_stability.py` and
+`fb2048_background_prompt_stability_v1.yaml`, own sibling output
+`data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1/`.
+Six recipes, two unused seeds each (2314000–2314011), selected texts/negatives/CFG
+unchanged. Original desk/workshop retained. Same pinned SDXL base, 1024 square,
+30 steps and replay runtime (physical GPU 1 mapped to logical 0). Source/parent
+hash guards, duplicate warnings and resumable output; manual v2 review required.
+74 tests and CPU preflight pass; no GPU generation started. Next user command:
+--stage plan, --stage preflight, CUDA_VISIBLE_DEVICES=1 --stage generate --gpu 0.
+Review six two-seed sheets afterwards. No source registration yet (94/75).
+Do not edit the parent prompt trial, its review records or frozen selection
+report while this run is active. Evidence: background_prompt_stability_preflight_20261126.json.

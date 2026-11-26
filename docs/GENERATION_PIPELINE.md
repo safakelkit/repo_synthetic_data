@@ -821,3 +821,29 @@ replay, surface and surface_camera in the same output review_sheets directory.
 The replay approvals certify reproducibility; they neither certify every inherited
 scene's fidelity nor add eight independent backgrounds. Review all new variants
 under v2 before selecting prompts for another plan with new seeds.
+
+
+### Selected recipe stability: two new seeds each (2026-11-26)
+
+Eight historical recipes replayed exactly. Six scene-specific recipes are now
+frozen for a 12-image new-seed stability check: original desk/workshop, reviewed
+surface_camera for inspection/sleeping/storage and surface for common room.
+No prompt, negative, guidance, model, step or size change occurs in this trial.
+This tests selected-recipe stability, not superiority over unmatched old seeds.
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/pilot_fb2048_background_stability.py --stage plan && \
+../env_sam3/bin/python src/generation/pilot_fb2048_background_stability.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/pilot_fb2048_background_stability.py --stage generate --gpu 0
+```
+
+Plan: configs/generation/fb2048_background_prompt_stability_v1.yaml.
+Output: data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1/.
+review_sheets contains six two-seed sheets; manifest retains the selected recipe
+parent, all text/settings, unused seeds, runtime and hashes. Review all twelve
+under v2 before registration. Near-duplicate warnings require review and do not
+automatically certify source suitability or independence. Production/training
+remain locked. Preserve the parent prompt trial and frozen selection report
+throughout this experiment. Repeating completed commands verifies/resumes safely.
