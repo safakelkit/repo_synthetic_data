@@ -847,3 +847,31 @@ under v2 before registration. Near-duplicate warnings require review and do not
 automatically certify source suitability or independence. Production/training
 remain locked. Preserve the parent prompt trial and frozen selection report
 throughout this experiment. Repeating completed commands verifies/resumes safely.
+
+
+### Stability trial complete: registered sources and historical audits (2026-11-27)
+
+Reviewed all 12 new seeds: nine source passes and three conditional. Registered
+nine independent new-seed sources using source_manifest.json/source_review.csv;
+active bank is now 103 backgrounds / 75 foregrounds. Support rectangles were
+observed on native images; some are shallow or bed-top and require suitable
+object/pose/scale or square reframing. Final mask/label/readability review remains
+mandatory. Legacy generic quota remains 86/128 with 42 gaps; it must not be used
+to reinterpret v2 source acceptance as production readiness.
+
+Both prompt trials are closed. Their exact launch inventory is archived; live
+source inventory is allowed to advance. Preserve original images/reviews/plans.
+For historical integrity checks use these read-only commands instead of rerunning
+the completed generator against a changed registry:
+
+```bash
+../env_sam3/bin/python src/maintenance/audit_closed_fb2048_trial.py \
+  --root data/synthetic/sdxl_fb2048_v2/background_prompt_ablation_v1
+../env_sam3/bin/python src/maintenance/audit_closed_fb2048_trial.py \
+  --root data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1
+../env_sam3/bin/python src/maintenance/audit_fb2048_sources.py
+```
+
+No further production or expansion job is implied by these audits. Further
+sampling needs a new isolated seed schedule. Desk/sleep/common were 2/2 in this
+small run; other scene candidates still need refinement/conditional trials.

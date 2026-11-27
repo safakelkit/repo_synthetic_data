@@ -244,3 +244,26 @@ hash guards, duplicate warnings and resumable output; manual v2 review required.
 Review six two-seed sheets afterwards. No source registration yet (94/75).
 Do not edit the parent prompt trial, its review records or frozen selection
 report while this run is active. Evidence: background_prompt_stability_preflight_20261126.json.
+
+
+### Latest checkpoint — 2026-11-27: 103 registered backgrounds
+
+Researcher completed all 12 new-seed backgrounds. Inspected all six sheets,
+native scenes and support/ambiguity crops. Nine accepted sources registered,
+three retained conditional (distant inspection ledge, uncertain workshop objects,
+distant locker-aisle ledge). Counts by scene: desk 2/2, inspection 1/2, sleeping
+2/2, workshop 1/2, storage 1/2, common 2/2. No auto-person/dHash<=4 warnings.
+Active bank now 103 backgrounds / 75 foregrounds / 16 accepted pilot masks.
+Some supports need small objects/lying poses/reframing; no final-composite release.
+Generic rectangle/class-scene quota remains 86/128, 42 gaps, seven latest source
+passes excluded by generic composer size (not source QC rejection).
+
+Both prompt diagnostics are closed; exact launch inventory (94 backgrounds) is
+archived. Do NOT rerun their mutable-state GPU runners/audits against the updated
+registry. Use src/maintenance/audit_closed_fb2048_trial.py --root <trial directory>
+for frozen historical evidence; use audit_fb2048_sources.py for the current bank.
+All 76 tests pass. Evidence: background_prompt_stability_review_20261127.json;
+source subset/receipts live in background_prompt_stability_v1. No images deleted.
+Next priority: separately frozen new-seed expansion of desk/sleep/common recipes,
+shallow support composition and additional foreground masks; do not claim a
+universal 9/12 yield from only two seeds per scene. Wash/utility unresolved.

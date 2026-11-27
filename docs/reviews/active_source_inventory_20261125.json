@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-25",
+  "date": "2026-11-27",
   "status": "registered_source_pools_hash_verified",
-  "retained_backgrounds": 94,
+  "retained_backgrounds": 103,
   "retained_foregrounds": 75,
   "source_quality_pending": 0,
   "foreground_pilot_selected": 16,
@@ -14,7 +14,14 @@
   "background_eligible_quota_slots": 86,
   "background_missing_slots": 42,
   "legacy_support_excluded": [
-    "bg_c08_0001"
+    "bg_c08_0001",
+    "bg_stability_00_00",
+    "bg_stability_01_00",
+    "bg_stability_02_01",
+    "bg_stability_03_00",
+    "bg_stability_04_00",
+    "bg_stability_05_00",
+    "bg_stability_05_01"
   ],
   "class_scene_quotas": [
     {
@@ -26,7 +33,7 @@
     {
       "class_id": 0,
       "scene_name": "cell_desk_area",
-      "eligible": 3,
+      "eligible": 4,
       "missing": 0
     },
     {
@@ -44,7 +51,7 @@
     {
       "class_id": 1,
       "scene_name": "cell_sleeping_area",
-      "eligible": 2,
+      "eligible": 3,
       "missing": 0
     },
     {
@@ -464,18 +471,49 @@
         "scene_valid",
         "surface_geometry_valid"
       ]
+    },
+    {
+      "pool_id": "background_prompt_stability_v1",
+      "manifest": "data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1/source_manifest.json",
+      "review": "data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1/source_review.csv",
+      "required_extra_checks": [
+        "scene_valid",
+        "surface_geometry_valid"
+      ]
     }
   ],
   "last_source_registration": "2026-11-25 background_layout_pilot_v1 reviewed selection",
   "background_counts_by_source_experiment": {
     "pilot/backgrounds": 88,
     "background_completion_v1": 2,
-    "background_layout_pilot_v1": 4
+    "background_layout_pilot_v1": 4,
+    "background_prompt_stability_v1": 9
   },
   "registered_pool_lineage_and_duplicates_passed": true,
-  "diagnostic_background_candidates_retained_outside_active_bank": 12,
+  "diagnostic_background_candidates_retained_outside_active_bank": 39,
   "latest_layout_selection_by_arm": {
     "uncontrolled": 3,
     "tabletop_canny": 1
-  }
+  },
+  "last_registered_pool": "background_prompt_stability_v1",
+  "last_registration_added_backgrounds": 9,
+  "generic_composer_excluded": [
+    "bg_c08_0001",
+    "bg_stability_00_00",
+    "bg_stability_01_00",
+    "bg_stability_02_01",
+    "bg_stability_03_00",
+    "bg_stability_04_00",
+    "bg_stability_05_00",
+    "bg_stability_05_01"
+  ],
+  "generic_quota_note": "86/128 and 42 gaps are unchanged under inherited class assignments and legacy rectangle gate. Shallow/bed source passes need object-specific composition; source growth is not quota completion.",
+  "diagnostic_background_candidates_by_experiment": {
+    "background_layout_pilot_v1": 12,
+    "background_prompt_ablation_v1": 24,
+    "background_prompt_stability_v1": 3
+  },
+  "background_conditional_in_latest_batch": 3,
+  "background_unreviewed_in_latest_batch": 0,
+  "source_quality_pending_scope": "Unreviewed source-quality rows; reviewed conditional diagnostics are counted separately."
 }

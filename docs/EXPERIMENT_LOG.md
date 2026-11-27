@@ -1,5 +1,33 @@
 # Experiment Log
 
+## 2026-11-27 — Review twelve new seeds and register nine sources
+
+- Researcher finished all 12 stability images. Hash/PNG/runtime/source guards
+  passed; no automatic person flags or dHash<=4 collisions. Reviewed six sheets,
+  native scenes, uncertain equipment and cropped observed support regions.
+- Source decisions: desk 2/2, inspection 1/2, sleeping 2/2, workshop 1/2, storage
+  1/2, common room 2/2: nine source-quality passes, three conditional, no deletions.
+  Conditions: distant shallow inspection ledge/readability, uncertain workshop
+  equipment/vessels, and distant locker-aisle ledge. Some passes require small
+  objects, lying bed-top poses or validated reframing; none is a final composite.
+- Registered the nine new-seed source realizations through a selected manifest/
+  review subset and lineage validation. Old assets unchanged; active bank 94 to
+  103 backgrounds, foregrounds 75 and accepted masks 16. No held-out metrics used.
+- Legacy class-scene/rectangle accounting remains 86/128 eligible quota slots,
+  42 gaps. Seven new passes are excluded by that generic rectangle gate. This
+  is a composer/coverage limitation, not reversal of object-specific source QC;
+  source growth must not be reported as quota completion or production readiness.
+- Closed both completed prompt diagnostics before advancing the live registry;
+  archived exact 94-source launch inventory. New read-only audit verifies frozen
+  trial artifacts/inputs against snapshots without requiring the live registry to
+  remain old. Historical counts remain labelled. All 76 tests passed.
+- Evidence: reviews/background_prompt_stability_review_20261127.json, updated
+  active_source_inventory_20261125.json (date/last registration 2026-11-27), and
+  source_manifest/source_review/experiment_closed.json in the stability directory.
+- Next: prioritize new-seed source expansion with the three 2/2 recipes, object-
+  specific use of shallow supports, and remaining foreground selection/masks.
+  Wash/utility source problems remain unresolved; no new GPU generation started.
+
 ## 2026-11-26 — Prepare twelve-image new-seed recipe stability check
 
 - Researcher requested continuation and confirmation that early successes remain

@@ -9,10 +9,11 @@ values are in `METHODOLOGY_TRACEABILITY.md`.
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
 training is forbidden, and no FB2048 detector result exists. Historical entries
-below retain earlier milestones. Active registered sources: 94 backgrounds,
+below retain earlier milestones. Active registered sources: 103 backgrounds,
 75 quality-screened foregrounds, 16 selected foregrounds and 16 accepted masks.
-There are no pending source-quality decisions. New-batch selection and final
-placement approval remain separate gates.
+All sources in the active bank are reviewed. Three latest-batch conditional
+backgrounds remain outside the bank; new-batch selection and final placement
+approval remain separate gates.
 
 ## Current priority — replay-first prompt development (D040)
 
@@ -32,9 +33,15 @@ placement approval remain separate gates.
   sleeping, storage and common-room prompts. No universal winner established.
 - [x] Prepare 12-image stability trial with frozen text/runtime, unused seeds,
   isolated output, provenance and CPU preflight; all 74 tests pass.
-- [ ] Researcher: run pilot_fb2048_background_stability.py --stage generate.
-- [ ] Review both new seeds per selected recipe and report actual retained yield.
-  Revise washroom/utility text separately; do not repeat unsuccessful camera arms.
+- [x] Researcher completed all 12 stability images; original source guards pass.
+- [x] Review both seeds: 9 source passes / 3 conditional, with nine independent
+  new-seed sources registered; active background bank is 103.
+- [x] Close both prompt trials with launch-inventory snapshots and read-only
+  closed-trial integrity audits; old assets unchanged.
+- [ ] Extend desk/sleep/common recipes (2/2 here) in a separately frozen seed
+  schedule; treat this tiny sample as descriptive, not guaranteed success.
+- [ ] Revise washroom/utility text separately; resolve shallow-support placement
+  before counting those sources toward production class-scene coverage.
 - [ ] Freeze object-specific support geometry and final review before registering
   independent new-seed sources; correlated old-seed variants do not grow bank.
 

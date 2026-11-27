@@ -43,3 +43,20 @@ predeclared acceptance-rate experiment. No categorical advantage of mild matchin
 was established, no detector was trained, and active source counts remain 94/75.
 All composites remain forbidden for training. Decisions and hashes are recorded
 in `docs/reviews/relaxed_composition_review_20261125.json`.
+
+
+### New-seed follow-up — 27 November 2026
+
+Six selected recipes were sampled at two unused seeds each, with text, model,
+CFG, resolution, inference steps and replay-verified runtime held fixed. Nine of
+12 passed object-specific source review; three remain conditional. Desk, sleeping
+and common-room recipes passed both samples; inspection, workshop and storage
+passed one each. This is a small descriptive sample after recipe selection, not
+an unbiased success-rate estimate or evidence of downstream detector gain.
+Nine new-seed source realizations were registered, increasing backgrounds from
+94 to 103 while preserving 75 foreground sources and all accepted masks. Several
+supports are shallow or bed-top; final placement/label review is still required.
+The inherited generic class-scene quota remains 86/128 (42 gaps), so source-bank
+growth is not production readiness. No image was deleted, no detector trained,
+and uncertain workshop equipment was not certified target-free. Evidence:
+`docs/reviews/background_prompt_stability_review_20261127.json`.
