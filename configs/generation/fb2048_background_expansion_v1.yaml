@@ -1,0 +1,13 @@
+format_version: 1
+experiment_id: background_source_expansion_v1
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+source_inventory: docs/reviews/active_source_inventory_20261125.json
+parent_output: data/synthetic/sdxl_fb2048_v2/background_prompt_stability_v1
+review_evidence: docs/reviews/background_prompt_stability_review_20261127.json
+output_root: data/synthetic/sdxl_fb2048_v2/background_source_expansion_v1
+policy_id: fb2048_review_policy_v2
+training_use_forbidden: true
+scenes: [cell_desk_area, cell_sleeping_area, communal_day_room]
+per_scene: 32
+checkpoint_per_scene: 8
+seed: 2514000

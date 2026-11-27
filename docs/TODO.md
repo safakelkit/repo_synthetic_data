@@ -15,6 +15,24 @@ All sources in the active bank are reviewed. Three latest-batch conditional
 backgrounds remain outside the bank; new-batch selection and final placement
 approval remain separate gates.
 
+## Current priority — staged expansion with object/missing-scene queues
+
+- [x] Prepare 96 desk/sleep/common candidates, 32 each, exact retained texts and
+  settings, with first 24 (8 each) as a mandatory review boundary; 80 tests pass.
+- [ ] Researcher: run expand_fb2048_background_sources.py --stage checkpoint.
+- [ ] Review all first 24 and record hash-bound scene continuation decisions.
+- [x] Prepare isolated additional-mask source plan: 59 candidates, 16 old masks
+  protected; mask geometry/identity review required before additional cutout use.
+- [ ] Implement isolated additional-mask GPU runner and run/review masks after
+  checkpoint, before waiting for all remaining 72 backgrounds.
+- [x] Prepare two-scene / 8-image washroom/utility prompt draft and CPU token check.
+- [ ] Implement/run missing-scene GPU diagnostic after checkpoint/mask queue;
+  production and automatic registration remain locked.
+- [ ] Continue only approved scene recipes for up to 72 remaining candidates;
+  keep source registry unchanged while this frozen experiment is active.
+- [ ] Review/register new sources after trial completion; plan targeted foreground
+  source generation for remaining class deficits (masking does not add raw objects).
+
 ## Current priority — replay-first prompt development (D040)
 
 - [x] Recover eight original accepted reference recipes and validate historical

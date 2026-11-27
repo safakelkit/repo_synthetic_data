@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-27",
+  "status": "cpu_preflight_passed_gpu_not_launched",
+  "tests_passed": 80,
+  "total_candidates": 96,
+  "initial_checkpoint": 24,
+  "remaining_maximum": 72,
+  "protected_files": 404,
+  "plan_sha256": "9cab2b608eda2ed22949bfc260098e033df80d25be4f1d2f1c1260cc0367c91c",
+  "source_bank_backgrounds": 103,
+  "quality_screened_foregrounds": 75,
+  "preserved_pilot_masks": 16,
+  "checkpoint_by_scene": {
+    "cell_desk_area": 8,
+    "cell_sleeping_area": 8,
+    "communal_day_room": 8
+  },
+  "seed_min": 2514000,
+  "seed_max": 2514095,
+  "prompt_changes": 0,
+  "automatic_registration": false,
+  "mask_queue_candidates": 59,
+  "missing_scene_draft_jobs": 8
+}

@@ -267,3 +267,24 @@ source subset/receipts live in background_prompt_stability_v1. No images deleted
 Next priority: separately frozen new-seed expansion of desk/sleep/common recipes,
 shallow support composition and additional foreground masks; do not claim a
 universal 9/12 yield from only two seeds per scene. Wash/utility unresolved.
+
+
+### Current plan — staged 96 expansion, masks and missing scenes (2026-11-27)
+
+User accepted 96 candidates (desk/sleep/common 32 each), checkpoint first 24 (8
+each). Prepared expand_fb2048_background_sources.py/config, CPU preflight and all
+80 tests pass. First researcher command --stage checkpoint stops after 24; a
+separate --stage continue requires hash-bound review and explicit scene approval,
+then generates up to 72 only for approved scenes. No GPU run started. Own output:
+data/synthetic/sdxl_fb2048_v2/background_source_expansion_v1/.
+
+Do not postpone object readiness/missing scenes until 96 complete. Source plan
+additional_foreground_mask_plan_20261127.json lists 59 candidates, preserves 16
+pilot masks, and specifies isolated additional_foreground_masks_v1 output. GPU
+runner is pending. fb2048_missing_scenes_prompt_draft_v1.yaml defines 8 draft jobs
+(wash/utility x 2 unused seeds x baseline/revised positive bundle), token checked;
+GPU runner pending. After first 24 review prioritize those two GPU queues before
+remaining 72, or use another GPU if available. Keep existing foreground selection,
+source quality records, masks and registry unchanged while expansion is active.
+New masks/small diagnostics must be isolated. Bank still 103/75/16. No automatic
+registration; eight foreground sources/class still needs 53 additional raw sources.

@@ -875,3 +875,34 @@ the completed generator against a changed registry:
 No further production or expansion job is implied by these audits. Further
 sampling needs a new isolated seed schedule. Desk/sleep/common were 2/2 in this
 small run; other scene candidates still need refinement/conditional trials.
+
+
+### Staged 96-background source expansion (current, 2026-11-27)
+
+Keep the reviewed desk/sleep/common recipes verbatim; generate 32 new seeds each.
+The first command stops at 8 per scene (24). GPU runtime remains the verified
+physical GPU 1 mapped to logical 0; source registration stays manual.
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+../env_sam3/bin/python src/generation/expand_fb2048_background_sources.py --stage plan && \
+../env_sam3/bin/python src/generation/expand_fb2048_background_sources.py --stage preflight && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/expand_fb2048_background_sources.py --stage checkpoint --gpu 0
+```
+
+Output: data/synthetic/sdxl_fb2048_v2/background_source_expansion_v1/.
+Review sheets contain eight candidates each. checkpoint_review.csv must contain
+24 accepted/conditional/rejected decisions bound to image hashes. Continuation
+requires checkpoint_decision.json with approved=true, approved_scenes (explicit
+subset), plan_sha256, review_sha256 and image_hashes matching the checkpoint.
+The --stage continue command then processes only remaining jobs in approved
+scenes; it cannot bypass review. Keep the registry and frozen parent unchanged
+until completion/closure. No source can be automatically admitted to training.
+
+After first 24 review prioritize the additional foreground-mask queue and the
+small missing-scene test before the remaining 72. Plans are recorded in
+additional_foreground_mask_plan_20261127.json (59 candidates, 16 masks protected)
+and fb2048_missing_scenes_prompt_draft_v1.yaml (8 draft jobs); their isolated GPU
+runners are still pending. Another available GPU may allow separate jobs to
+overlap, but do not concurrently mutate the frozen pilot selections or registry.

@@ -1,0 +1,187 @@
+date: '2026-11-27'
+status: cpu_text_preflight_passed_gpu_runner_pending
+experiment_id: background_missing_scenes_prompt_v1
+output_root: data/synthetic/sdxl_fb2048_v2/background_missing_scenes_prompt_v1
+training_use_forbidden: true
+protocol: Two scenes x two unused seeds x original/revised positive text bundle =
+  eight candidates. Negatives, guidance and inference settings fixed. This does not
+  isolate the two positive encoder fields from one another.
+run_order: After first 24 checkpoint and additional-mask queue, before or alongside
+  approved 72 subject to GPU availability.
+jobs:
+- candidate_id: missing_scene_0_0_baseline
+  scene_name: cell_wash_area
+  seed: 2614000
+  arm: baseline
+  prompt: Candid correctional inspection photo. small bathroom alcove with a steel
+    sink, painted blockwork, ventilation grille, water marks, and an unobstructed
+    side table. a waist-high institutional sorting table sits close to camera, with
+    a visible edge and realistic surface abrasion. eye-level doorway composition with
+    an off-center vanishing point and layered depth.
+  prompt_2: 'Phone photo: an indoor detention wash area with a basin and fixed plumbing;
+    functional and unoccupied. Foreground table. 35 mm phone camera, modest dynamic
+    range and neutral auto white balance. low winter daylight from a high window with
+    practical ceiling fixtures switched on. mixed material ages create restrained
+    variation without decorative styling.'
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.6
+- candidate_id: missing_scene_0_0_positive_bundle_rewrite
+  scene_name: cell_wash_area
+  seed: 2614000
+  arm: positive_bundle_rewrite
+  prompt: Documentary interior photograph of a secure institutional handwashing room.
+    A ceramic hand basin is fixed to the rear tiled wall. Beside it, a separate dry
+    laminate counter stands close to the camera, with a broad horizontal top and a
+    clearly visible front edge. No people.
+  prompt_2: Indoor detention-facility handwashing alcove, tiled wall and fixed plumbing.
+    The camera looks slightly downward onto the empty dry side counter. The basin
+    is behind the placement surface. Neutral practical light, realistic worn materials,
+    documentary phone photograph.
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.6
+- candidate_id: missing_scene_0_1_baseline
+  scene_name: cell_wash_area
+  seed: 2614001
+  arm: baseline
+  prompt: Candid correctional inspection photo. small bathroom alcove with a steel
+    sink, painted blockwork, ventilation grille, water marks, and an unobstructed
+    side table. a waist-high institutional sorting table sits close to camera, with
+    a visible edge and realistic surface abrasion. eye-level doorway composition with
+    an off-center vanishing point and layered depth.
+  prompt_2: 'Phone photo: an indoor detention wash area with a basin and fixed plumbing;
+    functional and unoccupied. Foreground table. 35 mm phone camera, modest dynamic
+    range and neutral auto white balance. low winter daylight from a high window with
+    practical ceiling fixtures switched on. mixed material ages create restrained
+    variation without decorative styling.'
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.6
+- candidate_id: missing_scene_0_1_positive_bundle_rewrite
+  scene_name: cell_wash_area
+  seed: 2614001
+  arm: positive_bundle_rewrite
+  prompt: Documentary interior photograph of a secure institutional handwashing room.
+    A ceramic hand basin is fixed to the rear tiled wall. Beside it, a separate dry
+    laminate counter stands close to the camera, with a broad horizontal top and a
+    clearly visible front edge. No people.
+  prompt_2: Indoor detention-facility handwashing alcove, tiled wall and fixed plumbing.
+    The camera looks slightly downward onto the empty dry side counter. The basin
+    is behind the placement surface. Neutral practical light, realistic worn materials,
+    documentary phone photograph.
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.6
+- candidate_id: missing_scene_1_0_baseline
+  scene_name: maintenance_service_area
+  seed: 2614010
+  arm: baseline
+  prompt: Candid correctional inspection photo. aging utility room with a painted
+    steel bench, exposed pipes, electrical cabinets without readable labels, and a
+    worn concrete floor. a scratched timber-look desk occupies the lower foreground,
+    showing grain and rounded edge wear. restrained handheld framing with one cropped
+    fixed fixture at the edge and no dramatic angle.
+  prompt_2: 'Phone photo: a functioning indoor correctional maintenance service room;
+    functional and unoccupied. Foreground table. 35 mm phone camera, modest dynamic
+    range and neutral auto white balance. warm older ceiling lamps mixed with cool
+    service-area light in the distance. floor seams, wall texture and furniture edges
+    show realistic construction.'
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.2
+- candidate_id: missing_scene_1_0_positive_bundle_rewrite
+  scene_name: maintenance_service_area
+  seed: 2614010
+  arm: positive_bundle_rewrite
+  prompt: Documentary photograph inside an institutional maintenance room. Exposed
+    service pipes and closed steel storage cabinets line the rear wall. One empty
+    solid workbench stands near the camera. Its horizontal top and front edge are
+    clearly visible. The clear bench occupies the lower foreground. No people.
+  prompt_2: Functioning utility service room between maintenance tasks. A close view
+    of an empty workbench with pipework and storage behind it. Practical overhead
+    lighting, realistic worn materials, ordinary phone camera perspective. Clear horizontal
+    surface and no loose equipment.
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.2
+- candidate_id: missing_scene_1_1_baseline
+  scene_name: maintenance_service_area
+  seed: 2614011
+  arm: baseline
+  prompt: Candid correctional inspection photo. aging utility room with a painted
+    steel bench, exposed pipes, electrical cabinets without readable labels, and a
+    worn concrete floor. a scratched timber-look desk occupies the lower foreground,
+    showing grain and rounded edge wear. restrained handheld framing with one cropped
+    fixed fixture at the edge and no dramatic angle.
+  prompt_2: 'Phone photo: a functioning indoor correctional maintenance service room;
+    functional and unoccupied. Foreground table. 35 mm phone camera, modest dynamic
+    range and neutral auto white balance. warm older ceiling lamps mixed with cool
+    service-area light in the distance. floor seams, wall texture and furniture edges
+    show realistic construction.'
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.2
+- candidate_id: missing_scene_1_1_positive_bundle_rewrite
+  scene_name: maintenance_service_area
+  seed: 2614011
+  arm: positive_bundle_rewrite
+  prompt: Documentary photograph inside an institutional maintenance room. Exposed
+    service pipes and closed steel storage cabinets line the rear wall. One empty
+    solid workbench stands near the camera. Its horizontal top and front edge are
+    clearly visible. The clear bench occupies the lower foreground. No people.
+  prompt_2: Functioning utility service room between maintenance tasks. A close view
+    of an empty workbench with pipework and storage behind it. Practical overhead
+    lighting, realistic worn materials, ordinary phone camera perspective. Clear horizontal
+    surface and no loose equipment.
+  negative_prompt: person, hand, lighter, matches, scissors, pliers, knife, razor,
+    hammer, cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle,
+    phone, laptop, text, logo, watermark, floating object, outdoor, exterior, abandoned
+    building, ruin, rubble, demolition
+  negative_prompt_2: person, human, silhouette, outdoor, street, landscape, abandoned,
+    ruin, rubble, demolition, lighter, matches, scissors, pliers, knife, razor, hammer,
+    cigarettes, saw, screwdriver, wrench, aerosol can, battery, alcohol bottle, phone,
+    laptop, CGI, render, text, logo, watermark
+  guidance_scale: 4.2

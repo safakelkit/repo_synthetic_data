@@ -1,5 +1,34 @@
 # Experiment Log
 
+## 2026-11-27 — Prepare staged 96-background expansion and parallel work queues
+
+- Researcher accepted 96 candidates on three stronger recipes, with a hard review
+  boundary after 24, and requested timing for missing scenes and object readiness.
+  These queues are not deferred until all 96 complete.
+- Prepared background_source_expansion_v1: desk/sleep/common 32 seeds each,
+  checkpoint 8 each (24), remainder 24 each (72). All prompt/negative/CFG text,
+  model, size, steps and replay runtime retained. New seeds 2514000–2514095 are
+  checked against retained/pruned manifests; output isolated and resumable.
+- Continue stage requires all 24 hash-bound source decisions plus a hash-bound
+  explicit approved-scene decision. It generates remaining candidates only for
+  approved scenes. No auto source registration or numerical success claim.
+- Independently prepared 59 additional-foreground mask candidates from 75 retained
+  quality passes minus the 16 frozen pilot selections; source/mask/RGBA hashes
+  verified. Additional masks must go to a separate pool and be visually reviewed.
+  GPU runner for this queue remains to be implemented; no SAM3 job launched.
+- Prepared missing-scene draft: washroom and utility, two unused seeds each,
+  original versus revised positive text bundles (8 images). Negatives/guidance
+  unchanged; token checks pass. GPU runner remains to be implemented. Combined
+  positive rewrites do not isolate the two encoder fields from one another.
+- Schedule: first 24 backgrounds; inspect them, then prioritize additional masks
+  and the small missing-scene experiment before the approved remainder. If another
+  GPU is available, separate jobs may overlap; this session schedules no GPU jobs.
+  Keep all extra masks isolated so frozen source/16-mask records stay unchanged.
+- All 80 tests pass, including 24/72 separation, per-scene continuation, missing
+  checkpoint refusal, hash-bound approvals and human-screen safeguard. Current
+  bank remains 103 backgrounds / 75 foregrounds / 16 pilot masks. Masking alone
+  does not close the 53-source deficit to eight foreground sources per class.
+
 ## 2026-11-27 — Review twelve new seeds and register nine sources
 
 - Researcher finished all 12 stability images. Hash/PNG/runtime/source guards

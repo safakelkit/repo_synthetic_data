@@ -1,0 +1,472 @@
+{
+  "date": "2026-11-27",
+  "status": "cpu_source_plan_prepared_gpu_runner_pending",
+  "output_root": "data/synthetic/sdxl_fb2048_v2/additional_foreground_masks_v1",
+  "training_use_forbidden": true,
+  "existing_masks_preserved": 16,
+  "additional_candidates": 59,
+  "by_class": {
+    "0": 3,
+    "1": 2,
+    "3": 6,
+    "4": 6,
+    "5": 6,
+    "6": 2,
+    "7": 3,
+    "9": 3,
+    "10": 2,
+    "11": 5,
+    "13": 5,
+    "14": 4,
+    "15": 6,
+    "2": 3,
+    "8": 3
+  },
+  "segmentation_settings": {
+    "model_id": "facebook/sam3",
+    "class_text_prompts": {
+      "0": "a pocket lighter",
+      "1": "a box of matches",
+      "2": "a pair of scissors",
+      "3": "pliers",
+      "4": "a knife",
+      "5": "razor",
+      "6": "a hammer",
+      "7": "a pack of cigarettes",
+      "8": "a hacksaw with a toothed blade",
+      "9": "a screwdriver",
+      "10": "a wrench",
+      "11": "an aerosol spray can",
+      "12": "a battery",
+      "13": "a glass bottle",
+      "14": "a smartphone",
+      "15": "a laptop computer"
+    },
+    "score_threshold": 0.3,
+    "mask_threshold": 0.5,
+    "min_mask_area_ratio": 0.03,
+    "max_mask_area_ratio": 0.8,
+    "border_clearance_px": 8
+  },
+  "source_manifest_sha256": "0fe619ea6aa442a9f38d63b022f48690025c3031edbcfef5a90194a3809f0d7c",
+  "source_quality_review_sha256": "f1f044cc5725eb68531d5d13b5ee28b8aae2649a1028b971f1ed4524450e5f81",
+  "preserved_segment_manifest_sha256": "873ac1dbdbbae4aee3cbbd20998721116eae13ebc19616ae66a8b23f4568ebe3",
+  "records": [
+    {
+      "candidate_id": "fg_c00_0147",
+      "class_id": 0,
+      "class_name": "Lighter",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c00_0147.png",
+      "sha256": "afb55f44c1ca72d6cf94b312c68c5d00bf060cf463e4ac155250639fb873d3f0"
+    },
+    {
+      "candidate_id": "fg_c00_0045",
+      "class_id": 0,
+      "class_name": "Lighter",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c00_0045.png",
+      "sha256": "0cdf189be3c1443aff68db567918c16e5867ca5acc1dd402f95bb33a926ca390"
+    },
+    {
+      "candidate_id": "fg_c00_0143",
+      "class_id": 0,
+      "class_name": "Lighter",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c00_0143.png",
+      "sha256": "38dd108d02265d2a03cff2ed3a38ad6bbe718dce35b50ed34ddeff31d011fc46"
+    },
+    {
+      "candidate_id": "fg_c01_0080",
+      "class_id": 1,
+      "class_name": "Matches",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c01_0080.png",
+      "sha256": "00f72a57ebe28112a15f81b85b1b178753c56b42290f229f4e11c27477f64148"
+    },
+    {
+      "candidate_id": "fg_c01_0129",
+      "class_id": 1,
+      "class_name": "Matches",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c01_0129.png",
+      "sha256": "8425bf2366662d6e4b314489a677b5b2444edd853e0e7a0e515ff029a42167a3"
+    },
+    {
+      "candidate_id": "fg_c03_0010",
+      "class_id": 3,
+      "class_name": "Pliers",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c03_0010.png",
+      "sha256": "4b756749ebd609b6dbda6bf4830837d8c070a3cb0ed1c2c271e0280c3437afc1"
+    },
+    {
+      "candidate_id": "fg_c03_0059",
+      "class_id": 3,
+      "class_name": "Pliers",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c03_0059.png",
+      "sha256": "81ee30f452243a0d34cf00cf9f97f93270d4612fc61a7d80600fef04aa8a8dc0"
+    },
+    {
+      "candidate_id": "fg_c03_0157",
+      "class_id": 3,
+      "class_name": "Pliers",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c03_0157.png",
+      "sha256": "fec3a64b3ae5a7ea920f759282529790cf8f1c366547d5395dd45bbf9817dd29"
+    },
+    {
+      "candidate_id": "fg_c03_0006",
+      "class_id": 3,
+      "class_name": "Pliers",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c03_0006.png",
+      "sha256": "f1b2289dad5558181dbdcba7ef37cf65dae9b3a2daf5b5c4c973979bfe35c747"
+    },
+    {
+      "candidate_id": "fg_c04_0004",
+      "class_id": 4,
+      "class_name": "Knife",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c04_0004.png",
+      "sha256": "ba4df569b69b05504a96a43f9b0e87b473668b241cccbd93e821ddfa04dc0283"
+    },
+    {
+      "candidate_id": "fg_c04_0102",
+      "class_id": 4,
+      "class_name": "Knife",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c04_0102.png",
+      "sha256": "4f850e3bb34d18bdafa354a27c91d6ac70f18cd89f0546e15792388753d6c129"
+    },
+    {
+      "candidate_id": "fg_c04_0151",
+      "class_id": 4,
+      "class_name": "Knife",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c04_0151.png",
+      "sha256": "a5451470daceed1175f4115e5d372b9266e1bdaf6b103cd506233c56b902076b"
+    },
+    {
+      "candidate_id": "fg_c04_0032",
+      "class_id": 4,
+      "class_name": "Knife",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c04_0032.png",
+      "sha256": "dee4a7d5975906f156d27954c976c6a8dc6932ed7a5ba15d405507d3b0a22665"
+    },
+    {
+      "candidate_id": "fg_c04_0041",
+      "class_id": 4,
+      "class_name": "Knife",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c04_0041.png",
+      "sha256": "574eaacb9f04347207c8c9eb2992599aa5edb0f2572867be5c819e9802aa45ae"
+    },
+    {
+      "candidate_id": "fg_c04_0139",
+      "class_id": 4,
+      "class_name": "Knife",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c04_0139.png",
+      "sha256": "7823930a5a2b68a533e136d3aed480fe9626a42729f5e2b719cb11c9d27e0ec4"
+    },
+    {
+      "candidate_id": "fg_c05_0047",
+      "class_id": 5,
+      "class_name": "Shaver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c05_0047.png",
+      "sha256": "4adc2fa0877a63ae858cfbb2b1cdb5e25b7990f9f85678a276130d6a8a07ab72"
+    },
+    {
+      "candidate_id": "fg_c05_0137",
+      "class_id": 5,
+      "class_name": "Shaver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c05_0137.png",
+      "sha256": "2e582d3f708ab8bf6c97c657617ca6610d08b9141cc2faf3dac49688742dcb2c"
+    },
+    {
+      "candidate_id": "fg_c05_0075",
+      "class_id": 5,
+      "class_name": "Shaver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c05_0075.png",
+      "sha256": "ed20fb690b27cc898643a82b210458bd6bc330d51a31669fa105617db268be4b"
+    },
+    {
+      "candidate_id": "fg_c05_0084",
+      "class_id": 5,
+      "class_name": "Shaver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c05_0084.png",
+      "sha256": "c2aec29282953cfd847103a5da25685b97cdd0673c543b3e662877e481254983"
+    },
+    {
+      "candidate_id": "fg_c05_0133",
+      "class_id": 5,
+      "class_name": "Shaver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c05_0133.png",
+      "sha256": "cbc05b0e820b45998d2d9bff9a0d025872778b7371a3d8aac032f0df7b062bd9"
+    },
+    {
+      "candidate_id": "fg_c05_0022",
+      "class_id": 5,
+      "class_name": "Shaver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c05_0022.png",
+      "sha256": "12cfaa3b004ce285f68a951fa420f35676731d01528d2924a0a1f7a562320d5d"
+    },
+    {
+      "candidate_id": "fg_c06_0020",
+      "class_id": 6,
+      "class_name": "Hammer",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c06_0020.png",
+      "sha256": "30a5b3a00aaf105c548101e4c5754ff977be808f256e408795961916db89bd1e"
+    },
+    {
+      "candidate_id": "fg_c06_0008",
+      "class_id": 6,
+      "class_name": "Hammer",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c06_0008.png",
+      "sha256": "1254fccac046d264e6b88b341e40b9836ba78a8065e5b7d5feec0bea2f0d3d24"
+    },
+    {
+      "candidate_id": "fg_c07_0153",
+      "class_id": 7,
+      "class_name": "Cigarettes",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c07_0153.png",
+      "sha256": "f410a9b83cfb4c59334a563f8bf329e51c1b468a88cafbdb1ba43c48a7f8c7be"
+    },
+    {
+      "candidate_id": "fg_c07_0002",
+      "class_id": 7,
+      "class_name": "Cigarettes",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c07_0002.png",
+      "sha256": "8c1c4f64a9f262762ace4de5a1d5788ad907813d31976dca6f1b21a9846d5680"
+    },
+    {
+      "candidate_id": "fg_c07_0051",
+      "class_id": 7,
+      "class_name": "Cigarettes",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c07_0051.png",
+      "sha256": "1b079b839980cf1e5f3b695210fad77b4683f27e12c6475a4eba0b21b5f80ab1"
+    },
+    {
+      "candidate_id": "fg_c09_0030",
+      "class_id": 9,
+      "class_name": "Screwdriver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c09_0030.png",
+      "sha256": "be8b78eeef085814cd294a69dd083ff22f321819164568a2801ea920d0c106bf"
+    },
+    {
+      "candidate_id": "fg_c09_0079",
+      "class_id": 9,
+      "class_name": "Screwdriver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c09_0079.png",
+      "sha256": "7e2e32a467749d1a8163be0eec40834a3eb8323086a61a2d5db5606d20191451"
+    },
+    {
+      "candidate_id": "fg_c09_0018",
+      "class_id": 9,
+      "class_name": "Screwdriver",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c09_0018.png",
+      "sha256": "ef5d6cb04143de38ea161814cfdfe4751af2c99530a744c2537a4f291cf75409"
+    },
+    {
+      "candidate_id": "fg_c10_0114",
+      "class_id": 10,
+      "class_name": "Wrench",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c10_0114.png",
+      "sha256": "b05e81b2e87787e8fb550da69329e9b81e81b8ff29fd06f0cf186024a62ccf2f"
+    },
+    {
+      "candidate_id": "fg_c10_0123",
+      "class_id": 10,
+      "class_name": "Wrench",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c10_0123.png",
+      "sha256": "a335fb39b906655f320cc14b773f4b09120cc2d58826ca946accc115848f4425"
+    },
+    {
+      "candidate_id": "fg_c11_0145",
+      "class_id": 11,
+      "class_name": "Aerosol can",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c11_0145.png",
+      "sha256": "bec1737a7093a610866e1d78f292587dbc182148ddcaba68360381d5ddc4474f"
+    },
+    {
+      "candidate_id": "fg_c11_0067",
+      "class_id": 11,
+      "class_name": "Aerosol can",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c11_0067.png",
+      "sha256": "4b6a0ae4df52facc80cf705db5b6d1eceb112ea4ec2af8ea3c5224c34d56bca6"
+    },
+    {
+      "candidate_id": "fg_c13_0047",
+      "class_id": 13,
+      "class_name": "Alcohol",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c13_0047.png",
+      "sha256": "9bcc0985bf493d3472d0b3357cce6c967ea75766c62952aeccc02d46f31b6174"
+    },
+    {
+      "candidate_id": "fg_c13_0137",
+      "class_id": 13,
+      "class_name": "Alcohol",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c13_0137.png",
+      "sha256": "1b7b60fc882476f2ffd206134260281efd747d721a56a78f2417991a92f85fa6"
+    },
+    {
+      "candidate_id": "fg_c13_0084",
+      "class_id": 13,
+      "class_name": "Alcohol",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c13_0084.png",
+      "sha256": "bbfb7b4c2faa2a8be320510fa13769bb012f01bc5ddff43a32e0868d4f4f9720"
+    },
+    {
+      "candidate_id": "fg_c13_0133",
+      "class_id": 13,
+      "class_name": "Alcohol",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c13_0133.png",
+      "sha256": "b95280c122f6ea886457700552a24abba0a9f0002d3b01636df17693ba6679b9"
+    },
+    {
+      "candidate_id": "fg_c13_0022",
+      "class_id": 13,
+      "class_name": "Alcohol",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c13_0022.png",
+      "sha256": "160fb8c739a8c0ed886c517d899004ccda44b3a55fcd7d508968aa1237b00a7e"
+    },
+    {
+      "candidate_id": "fg_c14_0082",
+      "class_id": 14,
+      "class_name": "Mobile phone",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c14_0082.png",
+      "sha256": "080cc455ddeb4cae69032c9d89da2816aa86d2addabab26e88e4afff6b86f414"
+    },
+    {
+      "candidate_id": "fg_c14_0131",
+      "class_id": 14,
+      "class_name": "Mobile phone",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c14_0131.png",
+      "sha256": "fc90f6e6fc076b6d92b1c88fc62bbe8240f086f5e32a58eec52f41cd7f35eb64"
+    },
+    {
+      "candidate_id": "fg_c14_0020",
+      "class_id": 14,
+      "class_name": "Mobile phone",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c14_0020.png",
+      "sha256": "d5834225fc8efca0f1e624c42ab9b68492bc6e1bc1fdf5b1c67f7cb81d2c438c"
+    },
+    {
+      "candidate_id": "fg_c14_0057",
+      "class_id": 14,
+      "class_name": "Mobile phone",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c14_0057.png",
+      "sha256": "27a7481eb8d6ce2e366cd7e86b116c5a0d976be3e9f369b07cf1a6d9f442b184"
+    },
+    {
+      "candidate_id": "fg_c15_0125",
+      "class_id": 15,
+      "class_name": "Laptop",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c15_0125.png",
+      "sha256": "4c60c1f4ec14043780f89a1256e95ceef266db358e071fa5caa7ef2f15cb4b3a"
+    },
+    {
+      "candidate_id": "fg_c15_0014",
+      "class_id": 15,
+      "class_name": "Laptop",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c15_0014.png",
+      "sha256": "f5af69cd34633696650b279bc37d6dc8fd691dbc99401a7cedd0867e056e6c80"
+    },
+    {
+      "candidate_id": "fg_c15_0063",
+      "class_id": 15,
+      "class_name": "Laptop",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c15_0063.png",
+      "sha256": "96c54a76ca0f00d37ab4856d12b6852bda44c29525cf4e7dc97c45368ca4e6c2"
+    },
+    {
+      "candidate_id": "fg_c15_0153",
+      "class_id": 15,
+      "class_name": "Laptop",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c15_0153.png",
+      "sha256": "646b16e66db0e3c248742308ec59245ecd73251accaa4f426fe4dac36154a1b7"
+    },
+    {
+      "candidate_id": "fg_c15_0051",
+      "class_id": 15,
+      "class_name": "Laptop",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c15_0051.png",
+      "sha256": "7bb3fe48e01c85779bbe568029b8e106be04b3520d81f95466185f79e3adead8"
+    },
+    {
+      "candidate_id": "fg_c15_0100",
+      "class_id": 15,
+      "class_name": "Laptop",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c15_0100.png",
+      "sha256": "1c2b2ddb2b78f906aacc4b7717bc26d520f67a1a4584d4dc1bf21a66ecb0a15d"
+    },
+    {
+      "candidate_id": "fg_c02_control_0000",
+      "class_id": 2,
+      "class_name": "Scissors",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c02_control_0000.png",
+      "sha256": "0e22ccc896f60b177acf57289542e150d2efd59f63e12c8c0815b2159c2a9071"
+    },
+    {
+      "candidate_id": "fg_c02_control_0001",
+      "class_id": 2,
+      "class_name": "Scissors",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c02_control_0001.png",
+      "sha256": "02b26f9838112afe1491f99e50da27ec8cabe71cae79c68fccf0c59457a6fd05"
+    },
+    {
+      "candidate_id": "fg_c02_control_0003",
+      "class_id": 2,
+      "class_name": "Scissors",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c02_control_0003.png",
+      "sha256": "e5253b87b9dadc890bd0d32f750c617aa325352f8eda02d569aae7f3bbeab6d5"
+    },
+    {
+      "candidate_id": "fg_c03_control_0002",
+      "class_id": 3,
+      "class_name": "Pliers",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c03_control_0002.png",
+      "sha256": "685261a1a009806ccf1ab0ac8b27b6009ac8172bbe6ba2bb4419e582fcc1681f"
+    },
+    {
+      "candidate_id": "fg_c03_control_0003",
+      "class_id": 3,
+      "class_name": "Pliers",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c03_control_0003.png",
+      "sha256": "1fa662382eec2b9db93756fc452b682d1546f54aa47e13d76a326ef38dc5512b"
+    },
+    {
+      "candidate_id": "fg_c11_control_0001",
+      "class_id": 11,
+      "class_name": "Aerosol can",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c11_control_0001.png",
+      "sha256": "6f438a4061607108d3aaa0c171edd77c93e47b5ede54bd4471eb2a414c8ba72f"
+    },
+    {
+      "candidate_id": "fg_c11_control_0003",
+      "class_id": 11,
+      "class_name": "Aerosol can",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c11_control_0003.png",
+      "sha256": "baa589b2b078bc618bba2aef1a05663f13bfa0184d2967a1f27551102345a11b"
+    },
+    {
+      "candidate_id": "fg_c11_retry_0012",
+      "class_id": 11,
+      "class_name": "Aerosol can",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c11_retry_0012.png",
+      "sha256": "de24c3381b876c14f8437d5626e2dd8f7553652a7a94b6449a2c62f02798cfcd"
+    },
+    {
+      "candidate_id": "fg_c08_control_0005",
+      "class_id": 8,
+      "class_name": "Saw",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c08_control_0005.png",
+      "sha256": "b4c04a353a0033f722be319cef567c6392945a9f8521a7c8088d0780fe331cfe"
+    },
+    {
+      "candidate_id": "fg_c08_control_0006",
+      "class_id": 8,
+      "class_name": "Saw",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c08_control_0006.png",
+      "sha256": "5d89220f24d502e9394b65b901434ad59095ffc6c30e8fee3769cd1b3b151550"
+    },
+    {
+      "candidate_id": "fg_c08_control_0007",
+      "class_id": 8,
+      "class_name": "Saw",
+      "image_path": "data/synthetic/sdxl_fb2048_v2/pilot/foregrounds/images/fg_c08_control_0007.png",
+      "sha256": "b7c6646ef163785da692d317584ff184167b5ad4260629d4aad445f755106207"
+    }
+  ],
+  "execution_order": "After first 24 background checkpoint, before approved remaining 72; use isolated mask output, no changes to the 16 frozen pilot selections.",
+  "review_requirement": "Inspect native boundaries, identity, missing parts, background leakage and cutouts; geometry scores alone do not accept a mask.",
+  "foreground_source_shortfall_at_8_per_class": 53
+}
