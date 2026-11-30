@@ -1,0 +1,6 @@
+experiment_id: additional_foreground_masks_v1
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+source_plan: docs/reviews/additional_foreground_mask_plan_20261127.json
+output_root: data/synthetic/sdxl_fb2048_v2/additional_foreground_masks_v1
+model_revision: 3c879f39826c281e95690f02c7821c4de09afae7
+training_use_forbidden: true

@@ -906,3 +906,38 @@ additional_foreground_mask_plan_20261127.json (59 candidates, 16 masks protected
 and fb2048_missing_scenes_prompt_draft_v1.yaml (8 draft jobs); their isolated GPU
 runners are still pending. Another available GPU may allow separate jobs to
 overlap, but do not concurrently mutate the frozen pilot selections or registry.
+
+
+### First 24 reviewed; mask and missing-scene queue ready (2026-11-30)
+
+Checkpoint decisions: 16 provisional source passes, 7 conditional, 1 sketch
+rejection. Desk/sleep are approved for 48 remaining candidates; common-room 24
+remain deferred. Source bank stays 103/75 and all 16 pilot masks remain frozen.
+The separate mask and missing-scene plans/preflights are already prepared.
+Run this sequential GPU queue inside your tmux session:
+
+```bash
+cd /data/skelkit/repo_synthetic_data && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/segment_fb2048_additional_foregrounds.py --stage segment --gpu 0 && \
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
+  src/generation/pilot_fb2048_missing_scenes.py --stage generate --gpu 0
+```
+
+For a clean first setup, both scripts support --stage plan followed by --stage
+preflight. The additional-mask config is fb2048_additional_masks_v1.yaml; the
+missing-scene config is fb2048_missing_scenes_prompt_v1.yaml (the older draft is
+historical). Mask source sets are uneven by class, so do not use the old balanced
+16-pilot segment command or modify its selections. New output is isolated:
+
+- additional_foreground_masks_v1/items/<candidate_id>/review.jpg: source, boundary
+  and cutout comparison. Item also holds mask.png, rgba.png and record.json.
+- background_missing_scenes_prompt_v1/review_sheets/: baseline/revised positive
+  pairs at two seeds per scene. Negatives/CFG/model/steps/runtime fixed.
+
+All new masks need visual review; area/border scores do not certify correct
+identity or intact thin parts. Discarded connected-component fraction is recorded.
+An empty mask is saved as a warning, never auto-accepted. Completed items/reviews
+are preserved on rerun; interrupted metadata publication recovers from sidecars.
+Pinned model/cache/source hashes are verified before work. No source registry or
+accepted pilot mask is modified. Source growth and detector release remain separate.

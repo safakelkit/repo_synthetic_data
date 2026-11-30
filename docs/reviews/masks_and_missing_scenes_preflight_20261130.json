@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-30",
+  "status": "cpu_preflights_passed_gpu_not_launched",
+  "tests_passed": 88,
+  "plans": {
+    "additional_foreground_masks_v1": {
+      "planned": 59,
+      "plan_sha256": "ad529d51891d33241d42d9fb35ade12bd342985ead4943ecb32e848e3333af06",
+      "protected_files": 108
+    },
+    "background_missing_scenes_prompt_v1": {
+      "planned": 8,
+      "plan_sha256": "3937d8b08c993e49c32fdb2cd5af608101ac0fbe52820abd85e5fa02119b2d56",
+      "protected_files": 431
+    }
+  },
+  "sam3_processor_cpu_smoke_passed": true,
+  "sam3_model_revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+  "execution_order": [
+    "59 additional masks",
+    "8 missing-scene backgrounds",
+    "review then optional 48 approved expansion remainder"
+  ],
+  "current_backgrounds": 103,
+  "current_quality_screened_foregrounds": 75,
+  "preserved_pilot_masks": 16,
+  "all_new_outputs_need_visual_review": true
+}

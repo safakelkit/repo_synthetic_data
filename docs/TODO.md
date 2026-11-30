@@ -19,17 +19,21 @@ approval remain separate gates.
 
 - [x] Prepare 96 desk/sleep/common candidates, 32 each, exact retained texts and
   settings, with first 24 (8 each) as a mandatory review boundary; 80 tests pass.
-- [ ] Researcher: run expand_fb2048_background_sources.py --stage checkpoint.
-- [ ] Review all first 24 and record hash-bound scene continuation decisions.
+- [x] Researcher completed first 24; verified hashes, source guards and screenshots.
+- [x] Review first 24: 16 candidate passes / 7 conditional / 1 sketch rejection.
+  Desk/sleep continuation approved (48), common-room remainder deferred (24).
 - [x] Prepare isolated additional-mask source plan: 59 candidates, 16 old masks
   protected; mask geometry/identity review required before additional cutout use.
-- [ ] Implement isolated additional-mask GPU runner and run/review masks after
-  checkpoint, before waiting for all remaining 72 backgrounds.
+- [x] Implement/preflight isolated 59-source SAM3 runner, pin cached model revision
+  and verify processor/native-size inputs; 16 pilot masks protected.
+- [ ] Researcher: run segment_fb2048_additional_foregrounds.py --stage segment;
+  inspect all new cutouts before merging accepted masks into any training release.
 - [x] Prepare two-scene / 8-image washroom/utility prompt draft and CPU token check.
-- [ ] Implement/run missing-scene GPU diagnostic after checkpoint/mask queue;
-  production and automatic registration remain locked.
-- [ ] Continue only approved scene recipes for up to 72 remaining candidates;
-  keep source registry unchanged while this frozen experiment is active.
+- [x] Implement/preflight paired 8-image missing-scene GPU runner.
+- [ ] Researcher: run pilot_fb2048_missing_scenes.py --stage generate after masks;
+  review all paired outputs. No automatic source registration or training release.
+- [ ] After mask/missing-scene queue continue approved desk/sleep for 48 images;
+  common-room 24 remain deferred. Keep source registry unchanged while active.
 - [ ] Review/register new sources after trial completion; plan targeted foreground
   source generation for remaining class deficits (masking does not add raw objects).
 

@@ -1,5 +1,36 @@
 # Experiment Log
 
+## 2026-11-30 — Review first 24; prepare additional masks and missing scenes
+
+- Completed artifacts confirm first 24 expansion candidates, not all 96. Tmux
+  socket was unavailable in this tool environment; completion verified from
+  manifests/images/audit. All hashes/PNG/runtime/source guards pass, no automatic
+  person flags or dHash<=4 collisions. Inspected three eight-image sheets and
+  native ambiguous equipment, bed/glass, empty-space and sketch outputs.
+- Checkpoint: desk 7 accepted candidates / 1 conditional; sleeping 5 / 2 / 1
+  rejected photographic-style failure (architectural line drawing); common 4 / 4.
+  Total 16 source candidates / 7 conditional / 1 rejected. No image deletion or
+  source registration: current bank remains 103 backgrounds / 75 foregrounds.
+- Hash-bound continuation decision approves desk/sleep only (48 remainder images)
+  and defers common-room remainder (24). This is a post-review resource allocation,
+  not a predeclared numerical gate. Prioritize masks/missing-scene test before
+  remaining expansion. Frozen recipes/model/runtime unchanged; old exact replay
+  evidence remains valid and does not guarantee success at arbitrary new seeds.
+- Implemented isolated 59-source SAM3 runner. Pinned cached revision, processor,
+  settings and model hashes; existing 16 masks/source selections protected. Each
+  source publishes mask/RGBA/preview/record atomically; item-sidecar recovery and
+  journaled manifest/review preserve completed work and manual decisions. Largest
+  component removal is recorded, empty masks become warnings; no auto-acceptance.
+- Implemented eight-candidate washroom/utility baseline versus positive-bundle
+  rewrite diagnostic. Same paired seeds, negatives/guidance/settings/runtime; at
+  most one arm per pair can enter source bank. Positive encoders not separately
+  attributed. Both isolated runners pass CPU preflight; SAM3 processor smoke test
+  verifies native-size inputs. All 88 tests pass. No GPU jobs started by assistant.
+- Evidence: reviews/background_expansion_checkpoint_review_20261130.json and
+  reviews/masks_and_missing_scenes_preflight_20261130.json; source plan now marks
+  additional-mask runner ready. Next researcher queue: 59 masks, then 8 missing
+  scene backgrounds, preserving registry/16 pilot masks while 96-plan remains open.
+
 ## 2026-11-27 — Prepare staged 96-background expansion and parallel work queues
 
 - Researcher accepted 96 candidates on three stronger recipes, with a hard review

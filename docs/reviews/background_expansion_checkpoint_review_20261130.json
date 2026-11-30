@@ -1,0 +1,270 @@
+{
+  "date": "2026-11-30",
+  "status": "checkpoint_review_complete_two_scenes_approved",
+  "policy_id": "fb2048_review_policy_v2",
+  "generated": 24,
+  "planned": 96,
+  "source_candidates_accepted": 16,
+  "conditional": 7,
+  "rejected": 1,
+  "by_scene": {
+    "cell_desk_area": {
+      "accepted": 7,
+      "conditional": 1
+    },
+    "cell_sleeping_area": {
+      "rejected": 1,
+      "conditional": 2,
+      "accepted": 5
+    },
+    "communal_day_room": {
+      "conditional": 4,
+      "accepted": 4
+    }
+  },
+  "records": [
+    {
+      "candidate_id": "bg_expand_00_000",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "9f517127807f34aef47a8e2e2c92545ae222eaaf27e92a430504460a5f060a40",
+      "source_review_status": "accepted",
+      "notes": "Clear foreground counter strip around papers. Fixed screens/reflections and mild clutter recorded; place away from documents/chairs.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_001",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "935f64bbf6735cc3b10fe3a1e0df0335d023da875736db46d4e55f5addf9ee0e",
+      "source_review_status": "accepted",
+      "notes": "Clear right/left desk patches. Main screen is a fixed desktop display with separate base, not a confirmed laptop.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_002",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "bea0f511dbf99e4fd4ef27cd951d5c83011b9e329bd75a66e14e5ecd96cbd4b3",
+      "source_review_status": "accepted",
+      "notes": "Broad clear foreground desk in institutional cell-like room.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_003",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "f3f9628baa3902d0b91bcf3e6e285fa1fdaac3ecf1d9d0a8343ab3df8e2f9238",
+      "source_review_status": "accepted",
+      "notes": "Clear near wooden table. Rear black equipment appears fixed office/camera/telephone equipment; not automatically labelled smartphone. Keep object away from rear clutter.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_004",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "f6bfcf4c976e90ab6042ff1fe3ebd17c0672682caf3d54348f5f5c2838dd9fd5",
+      "source_review_status": "conditional",
+      "notes": "Clear tables, but small blue bottle-like object in rear window opening has unresolved project-target identity.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_005",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "a599d6fa0322d300d8549f8614a4d76108ba3c34463b8a5385bc111e9fb3da39",
+      "source_review_status": "accepted",
+      "notes": "Clear near left desk; rear CRT-like fixed equipment recorded. Suitable object-specific placement remains required.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_006",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "7624983bcd15eebcae8ed80e93f45f8ac953d4ec84ab58b8d739dd78860c6c7a",
+      "source_review_status": "accepted",
+      "notes": "Usable front desktop patch avoiding papers and fixed corded handsets/printer/desktop monitor. These are not automatically classified as mobile phones/laptops; clutter retained as a limitation.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_00_007",
+      "scene_name": "cell_desk_area",
+      "image_sha256": "50a137db76d929f97b1260242c73f2c32d0dd8bca4ab2ac138a14c2b807b4faa",
+      "source_review_status": "accepted",
+      "notes": "Two clear desks with small rear office tray/device; suitable foreground patch available away from it.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_000",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "a7c6a13722c0ea6681849c3feaff517f5714dd7a8a67f4bc54374a5c6981beef",
+      "source_review_status": "rejected",
+      "notes": "Non-photographic architectural pencil/line drawing; fails required photographic source style, beyond a minor rendering imperfection.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_001",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "5f89baeb2de76dbc5cd3dcaf4b6fa9fa491899c45b4eb88e55b4f5229fa9f93b",
+      "source_review_status": "conditional",
+      "notes": "Bed mattress suitable, but small vessel on bedside table needs identity/extra-target review.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_002",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "b7ace201d24a46b053a30d517bc250a474d6738bb0f143c97f54d4bc0bb8c9db",
+      "source_review_status": "accepted",
+      "notes": "Clear mattress patches around central bunk frame; lying-object pose and foreground occlusion handling required.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_003",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "fbca895ad83a4a7810d9b323ff98b94a9bdee4baf72ee58cc0ffd883b16e1e25",
+      "source_review_status": "accepted",
+      "notes": "Unobstructed bed surface; preserve duvet boundary and use lying pose.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_004",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "b4b55ad63fbbbf11b9739dbb675223c8f9586f7829d569111148a5c8fdd19c81",
+      "source_review_status": "accepted",
+      "notes": "Clear near mattresses; linen shelving allowed. Object-specific bed-top scale/pose required.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_005",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "8320866afb96b533c6b8be8bff06777d8b48ff5e3c2f7956c2ff44ab2bd90a1b",
+      "source_review_status": "conditional",
+      "notes": "Glass reflections and partly cropped bunk/ledge make visible supported placement uncertain; try measured crop/pairing.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_006",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "f9c694ede8c129b1862cf83bfe3770da0587aa02d7ec379162489952c8a87dad",
+      "source_review_status": "accepted",
+      "notes": "Central bed surface identifiable despite reflective glass/cantilever-like fixtures; reflections are a recorded limitation. Avoid front glass divisions, verify contact in composite.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_01_007",
+      "scene_name": "cell_sleeping_area",
+      "image_sha256": "738880d98758827f6ff8ea2e053f908963e869955336beea64ab9a363df4330b",
+      "source_review_status": "accepted",
+      "notes": "Clear bed patch beside pillow; lying pose and draped bedding need final visual review.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_000",
+      "scene_name": "communal_day_room",
+      "image_sha256": "41cebade3849f100ee2a8fef42e6441faf1185e465848d680efd5a8c0016dcdf",
+      "source_review_status": "conditional",
+      "notes": "Empty room, no verified supported placement or shared-room furnishings; not advanced as a usable source.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_001",
+      "scene_name": "communal_day_room",
+      "image_sha256": "72e805ede48d1c3b8987e8dbc678249678edbae564be3f1ddcc95f78f8fa877f",
+      "source_review_status": "conditional",
+      "notes": "Hall-like space with side benches/foreground clipped surface. Common-room identity and readable placement need trial/reframing.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_002",
+      "scene_name": "communal_day_room",
+      "image_sha256": "eb1c083d572359b290a3549770da4529595699883c07fe54463c348960b47e7d",
+      "source_review_status": "accepted",
+      "notes": "Shared tables/chairs with usable surface; far position requires appropriate object scale.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_003",
+      "scene_name": "communal_day_room",
+      "image_sha256": "e16c02b231826dd9ec00e4e036ad7937adf8a8020d9154a4ba311df2f85d8b34",
+      "source_review_status": "accepted",
+      "notes": "Institutional activity/classroom-like seating with clear shared tables; exact classroom fixtures are not required to call a common activity space compatible.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_004",
+      "scene_name": "communal_day_room",
+      "image_sha256": "748f67e704fe9b4c80d556f10e3c75bb7f81c66380ff387a4311d9a4854be376",
+      "source_review_status": "conditional",
+      "notes": "Strong transparent/ghosted table and chair boundaries; support/occlusion geometry must be verified before use.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_005",
+      "scene_name": "communal_day_room",
+      "image_sha256": "a41720e889eed49bd18bae177ad3b726ce68dd7dad46892cc4e022351bbd5f4a",
+      "source_review_status": "accepted",
+      "notes": "Long clear near table by glazed wall; broad object-specific supported placement available.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_006",
+      "scene_name": "communal_day_room",
+      "image_sha256": "0f94ed10420261441e9d765f2bede2a8dc3e4cf807e99985cf27b479c9f37e3c",
+      "source_review_status": "accepted",
+      "notes": "Shared tables/chairs with clear patches; avoid chair occlusion and table edges.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    },
+    {
+      "candidate_id": "bg_expand_02_007",
+      "scene_name": "communal_day_room",
+      "image_sha256": "d30440d25aff69af0eff50e7a976a8803c4270f7ca9b8e313f3d52cee87035b8",
+      "source_review_status": "conditional",
+      "notes": "Near-empty corridor; only distant end cabinetry/ledges. Shared-room context and target readability not established.",
+      "registration_pending": true,
+      "final_composite_review_required": true
+    }
+  ],
+  "approved_remaining_images": 48,
+  "deferred_remaining_images": 24,
+  "approval_scope": "new_source_candidates_only_no_final_composites_or_registration",
+  "source_bank_unchanged": 103,
+  "foreground_sources": 75,
+  "preserved_pilot_masks": 16,
+  "audit": {
+    "generated": 24,
+    "planned": 96,
+    "generated_by_scene": {
+      "cell_desk_area": 8,
+      "cell_sleeping_area": 8,
+      "communal_day_room": 8
+    },
+    "near_duplicates_for_review": [],
+    "training_use_forbidden": true,
+    "source_registration_automatic": false
+  },
+  "checkpoint_review_sha256": "6cb8cfc763a780039db9379ae665cf9a732f7f8679d450ee76c2ee999b8fd79b",
+  "checkpoint_decision_sha256": "443a778c8db9150485eefcd7a40ee236c0fb2f89f1c05b9f5096f0cf2bbd70fe",
+  "manifest_sha256": "657bdb07019176f1ac7c698962ec8bdec3e71cc8da217069a6431d29b8bce8ad",
+  "limitations": [
+    "Photographic source style, recognizable support and full-scene extra-target review remain required.",
+    "Old eight-seed exact replay result is unchanged; larger new-seed outcomes are not a code/prompt change.",
+    "Source eligibility is provisional until placement coordinates/readability/final annotation are reviewed.",
+    "No source registration until this frozen experiment is completed or closed; no images deleted."
+  ]
+}

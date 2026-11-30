@@ -288,3 +288,28 @@ remaining 72, or use another GPU if available. Keep existing foreground selectio
 source quality records, masks and registry unchanged while expansion is active.
 New masks/small diagnostics must be isolated. Bank still 103/75/16. No automatic
 registration; eight foreground sources/class still needs 53 additional raw sources.
+
+
+### Latest — 2026-11-30: checkpoint reviewed; two isolated runners ready
+
+First 24 verified; NOT all 96. Desk 7/8, sleeping 5/8, common 4/8 provisional
+source passes (16 total), 7 conditional, one rejected line drawing. Full sources
+remain 103 / 75 / 16 masks; none of this checkpoint registered yet. Hash-bound
+checkpoint_decision.json approves desk/sleep only (48 remainder) and defers
+common-room 24. Run mask + missing-scene queue before that continuation.
+
+segment_fb2048_additional_foregrounds.py: 59 retained non-pilot foregrounds,
+pinned offline SAM3 revision 3c879f39826c281e95690f02c7821c4de09afae7, per-item atomic
+mask/RGBA/review.jpg/record sidecar under additional_foreground_masks_v1/items/.
+Journaled publication/recovery, no manual review overwrite or visual auto-pass;
+empty/disconnected/edge masks require native review. All old 16 source masks and
+selections remain frozen. CPU hash/model/processor preflight passed.
+
+pilot_fb2048_missing_scenes.py: 8 paired washroom/utility baseline vs rewritten
+positive bundles, pinned SDXL/runtime/negatives/CFG; separate output
+background_missing_scenes_prompt_v1. CPU tokenizer/hash preflight passed.
+All 88 tests passed. Next GPU commands: mask --stage segment --gpu 0, then missing
+--stage generate --gpu 0, both CUDA_VISIBLE_DEVICES=1. No GPU task started locally.
+Keep source registry and original source/mask records unchanged while expansion
+is active; new results live in isolated pools. Inspect these next outputs before
+production use or changing the common-room allocation.
