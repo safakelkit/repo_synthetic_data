@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "scope": "current_retained_FB_sources_and_completed_experiment_status",
+  "counts": {
+    "background_candidate_files": 174,
+    "unique_decoded_background_images": 166,
+    "registered_backgrounds": 103,
+    "foreground_source_images": 75,
+    "accepted_pilot_masks": 16,
+    "additional_mask_outputs": 59,
+    "additional_geometry_passes": 58,
+    "additional_empty_masks": 1,
+    "accepted_final_pilot_images": 16,
+    "FB2048_full_dataset_generated": false,
+    "completed_detector_runs": 11,
+    "cut_paste_training_images": 2048,
+    "cut_paste_labels": 2048
+  },
+  "latest_jobs": {
+    "additional_masks": "59/59_generated_pending_visual_review",
+    "missing_scene_backgrounds": "8/8_generated_pending_visual_review",
+    "source_expansion": "24/96_generated_and_reviewed; 48 approved remainder ungenerated, 24 deferred"
+  },
+  "mask_warning": {
+    "candidate_id": "fg_c07_0051",
+    "empty": true
+  },
+  "production_policy": {
+    "current_config": "configs/generation/sdxl_fb2048_v2.yaml",
+    "accepted_backgrounds": 2048,
+    "accepted_foregrounds_per_class": 128,
+    "intermediate_TODO_background_slots": 128,
+    "intermediate_TODO_foregrounds_per_class": 8,
+    "source_count_shortfall_to_intermediate_8_per_class": 53,
+    "requires_explicit_alignment_before_production": true
+  },
+  "historical_SDXL": {
+    "base_scene_count": 2048,
+    "clean_and_degraded_versions_share_sources": true,
+    "raw_training_data_retained_here": false,
+    "completed_results_retained": true
+  },
+  "notes": [
+    "Additional masks and degradations do not count as new independent foreground source images.",
+    "Background file count includes 8 pixel-identical replay copies; all-time generation including deleted trials is not asserted.",
+    "Remaining 48 background samples are not a substitute for reviewing masks, class diversity, composing or training.",
+    "No production policy or frozen source registry changed in this status audit."
+  ]
+}

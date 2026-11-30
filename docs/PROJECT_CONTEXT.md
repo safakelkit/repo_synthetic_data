@@ -313,3 +313,24 @@ All 88 tests passed. Next GPU commands: mask --stage segment --gpu 0, then missi
 Keep source registry and original source/mask records unchanged while expansion
 is active; new results live in isolated pools. Inspect these next outputs before
 production use or changing the common-room allocation.
+
+
+### Latest status audit — 2026-11-30
+
+Both newest jobs are already complete: 59/59 additional masks (58 geometry passes,
+empty fg_c07_0051) and 8/8 missing-scene backgrounds. Audits pass; visual review
+is pending. Do not ask user to rerun completed jobs. Current retained backgrounds:
+174 candidate files / 166 unique decoded RGB images, 103 registered. Foreground
+sources 75, mask outputs 16 accepted + 59 pending, final accepted pilot 16; no
+FB2048 full dataset or detector run. CP has verified 2,048 image/label pairs;
+11 old detector runs complete. Prior SDXL 2,048 base scenes were produced and
+used, but raw retired training dataset is no longer present; results retained.
+
+User prioritizes finishing. Important unresolved planning mismatch: intermediate
+TODO aims for 128 background slots and 8 foreground sources/class (53 shortage),
+but production config still requires 2,048 distinct backgrounds and 128 foreground
+sources/class. Do not claim 75 sources suffice or that only 53 new objects finish
+the original unique-source protocol. Need explicit source-reuse policy alignment,
+then registry/composer integration, 128 composition QA, 2,048 final generation,
+final labels/degradations/QC and FB detector evaluation/paper update. No policy
+changed by status audit. Evidence: project_progress_snapshot_20261130.json.

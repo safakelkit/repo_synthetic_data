@@ -15,6 +15,14 @@ All sources in the active bank are reviewed. Three latest-batch conditional
 backgrounds remain outside the bank; new-batch selection and final placement
 approval remain separate gates.
 
+## Release planning alignment required
+
+The intermediate 128-background-slot / 8-foregrounds-per-class plan and the
+current production config (2,048 distinct backgrounds / 128 foregrounds per
+class) are different milestones. Confirm the intended source-reuse policy and
+align the implementation/docs before promising remaining generation counts or
+unlocking production. Do not silently weaken the unique-source requirement.
+
 ## Current priority — staged expansion with object/missing-scene queues
 
 - [x] Prepare 96 desk/sleep/common candidates, 32 each, exact retained texts and
@@ -26,12 +34,13 @@ approval remain separate gates.
   protected; mask geometry/identity review required before additional cutout use.
 - [x] Implement/preflight isolated 59-source SAM3 runner, pin cached model revision
   and verify processor/native-size inputs; 16 pilot masks protected.
-- [ ] Researcher: run segment_fb2048_additional_foregrounds.py --stage segment;
-  inspect all new cutouts before merging accepted masks into any training release.
+- [x] Researcher generated all 59 additional masks; source/model audits pass.
+  58 automatic geometry passes, one empty mask fg_c07_0051.
+- [ ] Inspect all 59 new cutouts and repair/exclude the empty mask before release.
 - [x] Prepare two-scene / 8-image washroom/utility prompt draft and CPU token check.
 - [x] Implement/preflight paired 8-image missing-scene GPU runner.
-- [ ] Researcher: run pilot_fb2048_missing_scenes.py --stage generate after masks;
-  review all paired outputs. No automatic source registration or training release.
+- [x] Researcher generated all 8 washroom/utility candidates; source/runtime audit passes.
+- [ ] Review all 8 missing-scene outputs; no automatic registration/training release.
 - [ ] After mask/missing-scene queue continue approved desk/sleep for 48 images;
   common-room 24 remain deferred. Keep source registry unchanged while active.
 - [ ] Review/register new sources after trial completion; plan targeted foreground
@@ -141,7 +150,7 @@ approval remain separate gates.
   in the experiment log.
   See `reviews/active_source_inventory_20261125.json` for current quotas.
 - [ ] Build a new selection from the 75 source-quality passes for 8/class:
-  minimum count shortage 53; 59 retained additional candidates still need masks.
+  minimum count shortage 53; 59 additional mask outputs now need visual review.
   Preserve the exact existing 16 pilot selections/masks. Failed v1/v2 completion
   schedules are retired after pruning; replan from active inventories.
 - [ ] Implement/review source-specific support placement and assemble 128
