@@ -65,6 +65,7 @@ class FinalReleaseTests(unittest.TestCase):
         self.assertEqual(Counter(j['scene_name'] for j in backgrounds),Counter(c['background_candidate_counts']))
         self.assertEqual(Counter(j['kind'] for j in jobs),Counter(background=32,foreground=118))
         self.assertEqual(len({j['seed'] for j in jobs}),150)
+        self.assertEqual(summary,json.loads(json.dumps(summary)))
         self.assertEqual(jobs,sources.schedule(c,catalog,self.scenes)[0])
         for j in backgrounds:
             profile=catalog['background_profiles'][j['scene_name']]

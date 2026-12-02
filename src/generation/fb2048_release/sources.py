@@ -82,7 +82,9 @@ def schedule(c,catalog,scenes):
                 job.update(control_path=recipe['control_path'],control_sha256=recipe['control_sha256'],controlnet_conditioning_scale=recipe['controlnet_conditioning_scale'])
             jobs.append(job)
     for i,j in enumerate(jobs):j['seed']=int(c['seed'])+i
-    return jobs,dict(background_needs=need,foreground_needs=deficits,existing_usable_cutouts=sum(fcount.values()),existing_background_quality_candidates=len(catalog['backgrounds']))
+    # JSON object keys are strings. Keep the regenerated and saved plans equal.
+    return jobs,dict(background_needs=need,foreground_needs={str(cid): gap for cid, gap in deficits.items()},
+                     existing_usable_cutouts=sum(fcount.values()),existing_background_quality_candidates=len(catalog['backgrounds']))
 
 
 def build_plan(path,c,base,output):
