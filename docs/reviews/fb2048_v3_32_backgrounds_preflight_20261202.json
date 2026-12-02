@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "status": "cpu_preflight_passed_not_generated",
+  "config": "configs/generation/fb2048_final_reuse_v3.yaml",
+  "background_candidates_by_scene": {
+    "cell_sleeping_area": 4,
+    "cell_desk_area": 4,
+    "cell_storage_area": 4,
+    "cell_wash_area": 12,
+    "communal_day_room": 4,
+    "maintenance_service_area": 4
+  },
+  "background_candidates": 32,
+  "foreground_candidates": 118,
+  "total_raw_candidates": 150,
+  "tests_passed": 107,
+  "generated": 0,
+  "gpu_jobs_started": false,
+  "training_started": false,
+  "automatic_training": false,
+  "training_use_forbidden": true,
+  "source_plan_sha256": "875ef2f00fcef2af59f486fbfa738e668eb3b25456bd8b200d84637ef066a09b"
+}

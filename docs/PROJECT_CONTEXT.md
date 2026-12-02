@@ -1,5 +1,19 @@
 # Project Context
 
+## Current v3 batch — 2026-12-02
+
+User explicitly requested 32 new backgrounds. Active config:
+`configs/generation/fb2048_final_reuse_v3.yaml`; output `final_reuse_v3`.
+Fixed allocation: washroom12, sleeping4, maintenance4, storage4, common4, desk4.
+Foreground candidates remain118, plus pinned masks and the old empty-mask repair.
+New seed range starts2814000; retained successful scene recipes remain unchanged.
+Use explicit v3 `--config` in `FB2048_FINAL_PIPELINE.md`. Earlier 8-background
+v2 and 32-background v1 counts below are historical. The engine now supports
+explicit per-scene counts; earlier frozen plans detect the code change and stop,
+without overwriting their files. No GPU generation or training launched.
+Training still requires separate explicit user approval; no training stage.
+
+
 ## Current source review update — 2026-12-02
 
 User-directed reassessment accepted 14 further backgrounds at source-quality

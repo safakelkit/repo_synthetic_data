@@ -46,11 +46,20 @@ def schedule(c,catalog,scenes):
     need['cell_sleeping_area']=max(need['cell_sleeping_area'],c['minimum_sleep_tabletop_backgrounds']-tabletop)
     while len(catalog['backgrounds'])+sum(need.values())<c['minimum_backgrounds']:
         scene=min(need,key=lambda s:(counts[s]+need[s],s));need[scene]+=1
+    explicit=c.get('background_candidate_counts')
+    if explicit is not None:
+        if not isinstance(explicit,dict) or set(explicit)-set(need) or any(type(n) is not int or n<0 for n in explicit.values()):
+            raise ValueError('Background candidate counts must be nonnegative integers for known scenes')
+        if any(explicit.get(scene,0)<gap for scene,gap in need.items()):
+            raise ValueError('Explicit background batch cannot undershoot nominal source deficits')
     jobs=[]
     for scene,deficit in need.items():
-        if not deficit:continue
-        multiplier=c['washroom_candidate_multiplier'] if scene=='cell_wash_area' else c['background_candidate_multiplier']
-        n=max(c['minimum_candidates_per_deficit'],math.ceil(deficit*multiplier))
+        if explicit is None:
+            if not deficit:continue
+            multiplier=c['washroom_candidate_multiplier'] if scene=='cell_wash_area' else c['background_candidate_multiplier']
+            n=max(c['minimum_candidates_per_deficit'],math.ceil(deficit*multiplier))
+        else:n=explicit.get(scene,0)
+        if not n:continue
         recipe=catalog['background_profiles'][scene]
         for i in range(n):
             jobs.append(dict(candidate_id=f'release_bg_{scene}_{i:03d}',kind='background',scene_name=scene,class_id=-1,class_name='',

@@ -57,6 +57,21 @@ class FinalReleaseTests(unittest.TestCase):
                 if j['class_id'] in [2,3,8,12]:self.assertEqual(j['engine'],'control')
         self.assertTrue(all(j['requested_support_type']=='tabletop' for j in jobs if j['kind']=='background'))
 
+    def test_v3_explicit_32_backgrounds_preserve_recipe_and_foreground_counts(self):
+        _,c,base,_=sources.load('configs/generation/fb2048_final_reuse_v3.yaml')
+        catalog=json.loads(sources.fb.repo_path(c['source_catalog']).read_text())
+        jobs,summary=sources.schedule(c,catalog,self.scenes)
+        backgrounds=[j for j in jobs if j['kind']=='background']
+        self.assertEqual(Counter(j['scene_name'] for j in backgrounds),Counter(c['background_candidate_counts']))
+        self.assertEqual(Counter(j['kind'] for j in jobs),Counter(background=32,foreground=118))
+        self.assertEqual(len({j['seed'] for j in jobs}),150)
+        self.assertEqual(jobs,sources.schedule(c,catalog,self.scenes)[0])
+        for j in backgrounds:
+            profile=catalog['background_profiles'][j['scene_name']]
+            for k in sources.prompt.CONDITIONING:self.assertEqual(j[k],profile[k])
+        for invalid in [{'unknown_scene':32},{'cell_wash_area':-1},{'cell_wash_area':1},{'cell_wash_area':2.5}]:
+            with self.assertRaises(ValueError):sources.schedule(dict(c,background_candidate_counts=invalid),catalog,self.scenes)
+
     def test_training_policy_cannot_be_enabled_by_config(self):
         c=copy.deepcopy(self.config);c['release']['automatic_training']=True
         with patch.object(sources.fb,'load_yaml',side_effect=[c,self.base]):

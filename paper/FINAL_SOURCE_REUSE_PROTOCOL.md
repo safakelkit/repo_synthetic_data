@@ -1,5 +1,12 @@
 # Final FB2048 source-reuse method — prepared 2 December 2026
 
+Latest prospective allocation: the user requested exactly32 new background
+candidates. V3 plans12 washroom and4 each sleeping, maintenance, storage,
+common-room and desk candidates, alongside118 foreground candidates. These are
+planned counts, not generated or accepted outputs; previous v1/v2 counts below
+remain historical. The current import is still134 background quality candidates
+(31 geometry-pending) and74 cutouts. No detector result or GPU launch is implied.
+
 Subsequent source-review update on the same date: user-authorized relaxed review
 added 14 source-quality passes, producing a v2 catalog of 134 distinct candidates,
 31 still awaiting support geometry. V2 plans eight washroom and 118 foreground
