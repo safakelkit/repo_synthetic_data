@@ -1,5 +1,17 @@
 # Project Context
 
+## Current preparation checkpoint — 2026-12-02
+
+The final source-reuse runner is prepared separately under D041. It imports 120
+background quality candidates (17 still need observed support geometry) and 74
+accepted cutouts, and schedules 32 new backgrounds plus 118 foreground candidates
+and one empty-mask repair. No new raw generation, final composition or detector
+training was started during preparation. Source review, quotas and final visual
+review remain mandatory. Training needs explicit user approval, even after a
+clean quality release. See [final pipeline](FB2048_FINAL_PIPELINE.md).
+
+Historical locked unique-source settings and detector results remain unchanged.
+
 ## Objective
 
 The INSP-MOT-DET project within MAIJA evaluates whether class-balanced

@@ -531,3 +531,32 @@ This file records decisions that Codex must preserve unless the researcher expli
   equality is measured, not promised. Further stability testing uses new seeds
   only after visual review, in another frozen plan. No target-test tuning or
   automatic source registration; D039 governs object-specific visual review.
+
+## D041 - Prepare a finite source-reuse FB2048 production method
+
+- **Status:** Prepared 2026-12-02 under the user's request to finish the pipeline;
+  generation and training have not been started. Training explicitly requires
+  separate user approval; no training stage is implemented.
+- **Revision:** For `fb2048_source_reuse_release_v1` only, replace D031's distinct
+  source-per-final-image design with an explicitly reused generated-source pool.
+  The historical unique-source config remains locked and its results unchanged.
+- **Sources:** Import 120 background quality candidates (17 need support geometry)
+  and 74 accepted cutouts; target >=128 accepted backgrounds, >=8 per scene,
+  >=8 cutouts per class and >=2 non-bed sleeping-area supports. Freeze the finite
+  batch of 32 background / 118 foreground candidates and one old empty-mask
+  repair. Acceptance yields may require a separate targeted supplement.
+- **Method:** Reuse successful prompt/settings and exact synthetic controls with
+  new seeds. No real source pixels. Compose without diffusion: deterministic
+  color matching/contact shadows, observed supports and approximate physical
+  scale. Exact background/foreground pair reuse <=2; distinct final RGB required.
+  Log actual source/pair frequencies; do not describe the 2048 set as containing
+  2048 independent source objects/backgrounds.
+- **Review:** D039 remains in force. New sources and observed supports require
+  review; first128 covers all64 class/scene pairs twice, plus all flagged final
+  composites and ambiguous native-size cases. Hash-bound acceptance gates the
+  final quality release, which remains training-forbidden. The experimental
+  75/25 light derivative requires its own visibility review.
+- **Scope:** Nested prefixes remain class/scene balanced with unchanged taxonomy.
+  Source/pair correlation and approximate 2D placement are disclosed. This is a
+  prepared method, not a proven ideal generator or a new detector result.
+  See `FB2048_FINAL_PIPELINE.md`; no target-test tuning.

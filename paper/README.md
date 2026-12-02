@@ -20,6 +20,10 @@ Yazar/kurum bilgisi ve funding bilgisi eklenmemiştir.
 - `build_assets.py`: tablo, grafik ve kanıt dosyalarını yeniden üretir;
   model, eğitim veya görüntü üretimi başlatmaz.
 
+2 Aralık 2026 ek notu: `FINAL_SOURCE_REUSE_PROTOCOL.md`, hazırlanan FB2048
+üretim yöntemini ve kaynak tekrarını kayıt altına alır. Üretim veya eğitim sonucu
+değildir; mevcut 11 deneyin sonuç tablolarını değiştirmez.
+
 ## Overleaf ve derleme
 
 `overleaf_draft_v01.zip` dosyasını yeni bir Overleaf projesine yükleyip

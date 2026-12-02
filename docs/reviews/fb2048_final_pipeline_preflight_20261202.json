@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "status": "pipeline_prepared_cpu_verified_not_generated",
+  "tests": {
+    "command": "../env_sam3/bin/python -m unittest discover -s tests -v",
+    "passed": 106,
+    "failed": 0
+  },
+  "cpu_preflight": "passed",
+  "source_plan_path": "data/synthetic/sdxl_fb2048_v2/final_reuse_v1/source_plan.json",
+  "source_plan_sha256": "b9e49dd5fd23ce81912f34ddd21279a1d76e9ad028d25c9f0f554ffc328895cc",
+  "source_review_sha256": "a2f20be7afac9ef5a782d90517bf625e24a4663c8eec08dde6e5e6d0a37951c9",
+  "planned_raw_candidates": {
+    "background": 32,
+    "foreground": 118
+  },
+  "planned_raw_total": 150,
+  "planned_maximum_new_masks": 119,
+  "imported_background_quality_candidates": 120,
+  "imported_backgrounds_with_accepted_supports": 103,
+  "pending_background_support_geometry": 17,
+  "imported_accepted_cutouts": 74,
+  "generated_new_raw_sources": 0,
+  "generated_final_composites": 0,
+  "assistant_started_gpu_jobs": false,
+  "assistant_started_detector_training": false,
+  "source_gate_smoke_test": "Refused incomplete quotas before creating clean output",
+  "existing_geometry_probe": {
+    "seed": 42,
+    "class_scene_pairs_checked": 64,
+    "zero_fit_pairs": 0,
+    "scope": "Existing accepted supports/cutouts; geometric fit only, not composite visual acceptance"
+  },
+  "invalid_train_stage_cli": "rejected by argparse (exit 2)",
+  "training_use_forbidden": true,
+  "automatic_training": false,
+  "training_requires_explicit_user_approval": true,
+  "source_reuse_policy": "D041",
+  "source_plan_fingerprint": "a11a3b5c155fd7b98481cefeb6a5a5e9eb5a1aa938d47f8dd6fb3c789a64f670",
+  "notes": "Candidate yields are not guaranteed. Source and final visual reviews remain required. No target-test metrics used."
+}

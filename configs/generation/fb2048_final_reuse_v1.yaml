@@ -1,0 +1,36 @@
+format_version: 1
+experiment_id: fb2048_source_reuse_release_v1
+policy_id: fb2048_source_reuse_release_v1
+base_config: configs/generation/sdxl_fb2048_v2.yaml
+source_catalog: docs/reviews/fb2048_release_import_20261130.json
+output_root: data/synthetic/sdxl_fb2048_v2/final_reuse_v1
+seed: 2714000
+final_images: 2048
+images_per_class: 128
+minimum_foregrounds_per_class: 8
+minimum_backgrounds: 128
+minimum_backgrounds_per_scene: 8
+minimum_sleep_tabletop_backgrounds: 2
+foreground_candidate_multiplier: 2
+aerosol_candidate_multiplier: 3
+background_candidate_multiplier: 2
+washroom_candidate_multiplier: 4
+minimum_candidates_per_deficit: 4
+model_revision_sam3: 3c879f39826c281e95690f02c7821c4de09afae7
+source_reuse_allowed: true
+maximum_pair_reuse: 2
+composition:
+  method: deterministic_color_match_and_contact_shadow_no_diffusion
+  color_match_strength: 0.18
+  shadow_opacity: 0.16
+  minimum_crop_side: 512
+  support_width_m_prior: 0.5
+  minimum_long_side_px: 24
+  minimum_thin_side_px: 6
+release:
+  training_use_forbidden_until_review: true
+  final_visual_review: stratified_first_128_plus_all_auto_flags
+  target_test_used: false
+  training_requires_explicit_user_approval: true
+  automatic_training: false
+light_degradation_policy: configs/generation/fb_light25_experimental.yaml

@@ -15,13 +15,22 @@ All sources in the active bank are reviewed. Three latest-batch conditional
 backgrounds remain outside the bank; new-batch selection and final placement
 approval remain separate gates.
 
-## Release planning alignment required
+## Final pipeline preparation — 2026-12-02
 
-The intermediate 128-background-slot / 8-foregrounds-per-class plan and the
-current production config (2,048 distinct backgrounds / 128 foregrounds per
-class) are different milestones. Confirm the intended source-reuse policy and
-align the implementation/docs before promising remaining generation counts or
-unlocking production. Do not silently weaken the unique-source requirement.
+- [x] Isolated source-reuse protocol D041 and final runner prepared; see
+  [FB2048_FINAL_PIPELINE.md](FB2048_FINAL_PIPELINE.md).
+- [x] Import 74 accepted cutouts (16 pilot + 58 additional); old empty cigarette
+  mask excluded and scheduled for isolated repair. Existing pilot unchanged.
+- [x] Plan 32 background and 118 foreground candidates, pinned SAM3 masks,
+  deterministic 2048 composition, review-gated clean release and 75/25 derivative.
+- [ ] Researcher chooses when to run the finite source batch; assistant has not
+  started it. Review new sources and 17 imported background support geometries.
+- [ ] Fulfil accepted quotas, compose, inspect final samples/flags, release quality.
+- [ ] Obtain explicit user approval before any detector training. There is no
+  training stage; dataset-quality release retains the training prohibition.
+
+The earlier staged queues below are historical/preparatory. Do not launch them
+alongside the new frozen batch; existing successful artifacts remain preserved.
 
 ## Current priority — staged expansion with object/missing-scene queues
 

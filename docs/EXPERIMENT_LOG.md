@@ -1,5 +1,33 @@
 # Experiment Log
 
+## 2026-12-02 — Complete final source-reuse pipeline preparation (no GPU launch)
+
+- Prepared D041 as a separate source-reuse method; original unique-source config
+  remains locked. Imported 120 background quality candidates (103 with accepted
+  support geometry, 17 pending geometry) and 74 accepted cutouts (16 + 58).
+  The empty cigarette-package mask remains excluded and gets an isolated repair.
+- Frozen finite batch: 32 backgrounds (28 washroom/four sleeping tabletop),
+  118 foreground candidates, pinned SAM3 masks plus one repair. Successful recipes
+  and exact synthetic controls are preserved. Washroom dry-counter prompt is a
+  prospective fix, not a validated success. Source acceptance may need supplements.
+- Implemented atomic/resumable sources, people screen, masks, manual review table,
+  deterministic 2048 composition, visible-mask labels, standard YOLO export and
+  balanced prefixes. Pair reuse <=2 and unique final RGB checks are enforced.
+  Reviewed final quality release remains training-forbidden. Optional 75/25 light
+  derivative preserves labels and requires a separate visibility review.
+- CPU-only verification: 106 tests passed; pinned model/source/config/hash and
+  prompt-token preflight passed. A fixed-seed geometry probe found a fitting
+  existing source pair for every one of 64 class/scene combinations; it is not
+  visual approval. Actual source validator refused incomplete quotas before any
+  clean output. CLI rejects a training stage. All stages share one pipeline lock.
+- No new raw generation, final composition generation, or detector training was
+  started. The user explicitly requires approval before training. No data removed;
+  zero-output preparation plan revisions were retained as local metadata history.
+- Handoff: `FB2048_FINAL_PIPELINE.md`; evidence:
+  `reviews/fb2048_final_pipeline_preflight_20261202.json`. Prospective manuscript
+  note: `paper/FINAL_SOURCE_REUSE_PROTOCOL.md`; existing detector results unchanged.
+
+
 ## 2026-11-30 — Review first 24; prepare additional masks and missing scenes
 
 - Completed artifacts confirm first 24 expansion candidates, not all 96. Tmux
