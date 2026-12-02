@@ -15,7 +15,20 @@ All sources in the active bank are reviewed. Three latest-batch conditional
 backgrounds remain outside the bank; new-batch selection and final placement
 approval remain separate gates.
 
-## Final pipeline preparation — 2026-12-02
+## Source review update — 2026-12-02
+
+User permits backgrounds without obvious defects; do not reject solely for a
+small surface, bed-only support, mild reflection or missing ideal prompt fixture.
+Reassessed 54 images outside the v1 catalog: 14 additional sources qualify; v2
+catalog now has 134 distinct quality candidates, of which 31 need observed support
+geometry. Three further images pass image quality but lack verified compatible
+support and are not counted in the composition source pool. Original reviews,
+images and v1 plans remain unchanged. V2 CPU preflight plans 8 washroom background
+candidates plus 118 foregrounds, not the superseded v1 32+118 plan below. No GPU
+jobs or training started. Use `configs/generation/fb2048_final_reuse_v2.yaml`
+explicitly; commands are in `FB2048_FINAL_PIPELINE.md`.
+
+## Historical v1 pipeline preparation — 2026-12-02
 
 - [x] Isolated source-reuse protocol D041 and final runner prepared; see
   [FB2048_FINAL_PIPELINE.md](FB2048_FINAL_PIPELINE.md).

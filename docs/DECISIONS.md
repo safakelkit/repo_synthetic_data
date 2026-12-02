@@ -560,3 +560,15 @@ This file records decisions that Codex must preserve unless the researcher expli
   Source/pair correlation and approximate 2D placement are disclosed. This is a
   prepared method, not a proven ideal generator or a new detector result.
   See `FB2048_FINAL_PIPELINE.md`; no target-test tuning.
+
+### D041 source review update — 2026-12-02
+
+User explicitly permits previously unaccepted backgrounds without obvious defects.
+Reassessment adds 14 quality candidates in a new v2 catalog/config, preserving all
+historical reviews. Pool becomes 134 quality candidates (31 geometry-pending),
+74 cutouts. V2 plans 8 washroom/118 foreground candidates; earlier 32/118 figures
+remain the v1 checkpoint. Surface size or lack of ideal prompt fixtures alone
+cannot reject a source. Image-quality-only passes lacking compatible supports
+are retained but do not count toward usable composition quotas; duplicate replay
+and correlated alternative families do not count as additional independent sources.
+This changes source selection, not the no-training directive or final label checks.

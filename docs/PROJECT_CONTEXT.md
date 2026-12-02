@@ -1,6 +1,15 @@
 # Project Context
 
-## Current preparation checkpoint — 2026-12-02
+## Current source review update — 2026-12-02
+
+User-directed reassessment accepted 14 further backgrounds at source-quality
+level. V2 imports 134 distinct background quality candidates (31 support-geometry
+reviews pending) and 74 cutouts. Its finite batch plans 8 washroom backgrounds
+and 118 foreground candidates plus masks/repair. V1 and historical reviews remain
+preserved. Use the explicit v2 configuration in `FB2048_FINAL_PIPELINE.md`.
+No generation or training started; source/final review and training approval remain.
+
+## Historical v1 preparation checkpoint — 2026-12-02
 
 The final source-reuse runner is prepared separately under D041. It imports 120
 background quality candidates (17 still need observed support geometry) and 74

@@ -7,23 +7,28 @@ user authorization.** There is no training stage in this runner.
 ## Frozen scope
 
 Entry point: `src/generation/run_fb2048_final_pipeline.py`.
-Configuration: `configs/generation/fb2048_final_reuse_v1.yaml`.
-Output: `data/synthetic/sdxl_fb2048_v2/final_reuse_v1/`.
+Configuration: `configs/generation/fb2048_final_reuse_v2.yaml`.
+Output: `data/synthetic/sdxl_fb2048_v2/final_reuse_v2/`.
 
 D041 records the new source-reuse method. The earlier unique-source production
 config remains locked and unchanged; earlier detector results are historical
 experiments, not results from this method. Existing successful images, recipes,
 controls and masks are reused without overwriting their files.
 
-The import catalog contains 120 background quality candidates: 103 registered
-sources and 17 additional candidates that still need observed support geometry.
+The current v2 catalog contains 134 distinct background quality candidates: 103
+registered sources and 31 additional candidates that still need observed support
+geometry. User-directed reassessment accepted 14 further sources without obvious
+defects. The historical v1 catalog/plan and historical reviews are preserved;
+use the explicit v2 configuration in every command below. Do not run both plans.
 There are 74 accepted cutouts: 16 pilot masks plus 58 reviewed additional masks.
 One old cigarette-package source has an empty mask and is excluded pending repair.
 The selected successful foreground recipes and exact synthetic ControlNet maps
 are retained; new seeds provide variants, not independent source distributions.
 
-The finite source batch plans **32 backgrounds and 118 foreground candidates**.
-Backgrounds: 28 washroom candidates and four sleeping-area tabletop candidates.
+The current finite batch plans **8 backgrounds and 118 foreground candidates**.
+Backgrounds: eight washroom candidates for a remaining nominal gap of two.
+Previously excluded photographic basin surrounds/rims and small supports can
+qualify for compatible objects; a large ideal vanity is not required.
 Washroom's dry-counter prompt is a prospective repair, not a proven success.
 New masks cover the 118 foreground candidates without automatic person flags,
 plus an alternate-text repair of the old cigarette-package mask. Thus at most
@@ -32,7 +37,7 @@ plus an alternate-text repair of the old cigarette-package mask. Thus at most
 Source admission requires at least 128 distinct decoded background images,
 at least eight per each of eight scenes, eight cutouts per class, and two
 sleeping-area non-bed supports. These are **acceptance targets**, not guaranteed
-yields of the 150-candidate batch. Rejected/conditional sources never satisfy
+yields of the 126-candidate batch. Rejected/conditional sources never satisfy
 quotas. If yields fall short, retain completed work and prepare a versioned,
 targeted supplement rather than changing the frozen batch in place.
 
@@ -49,7 +54,7 @@ backgrounds and 2,048 independent objects. Actual source and pair usage is saved
 Run commands from `/data/skelkit/repo_synthetic_data`. Preparation-only command:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --stage preflight
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v2.yaml --stage preflight
 ```
 
 This checks cached model/config/source hashes and both text encoders without
@@ -62,7 +67,7 @@ GPU zero):
 
 ```bash
 CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
-  src/generation/run_fb2048_final_pipeline.py --stage all --gpu 0
+  src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v2.yaml --stage all --gpu 0
 ```
 
 `all` generates the finite source batch, screens for people, runs pinned SAM3
@@ -88,14 +93,14 @@ when uncertain. Record decisions in `source_review.csv`:
   geometry cannot be overridden by writing `accepted`. Source replacement needs
   a new version, not edits to an old immutable item.
 
-The 17 imported geometry-pending candidates are quality-screened but cannot be
+The 31 imported geometry-pending candidates are quality-screened but cannot be
 used for final composition until the support fields and acceptance are complete.
 `--stage source-status` refreshes reviews while preserving manual decisions.
 
 After source review and quotas pass:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --stage compose
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v2.yaml --stage compose
 ```
 
 CPU composition writes atomic `clean/items/<id>/image.png`, `mask.png`,
@@ -113,7 +118,7 @@ Record the actual inspected IDs, named reviewer, approval and resolution of all
 flags in `clean/final_review.json`; its plan hash must match. Then:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --stage finalize
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v2.yaml --stage finalize
 ```
 
 This validates all 2,048 output images/masks/labels and writes a dataset-quality
@@ -123,7 +128,7 @@ explicit user approval. Approval of source quality is not detector approval.
 Optional experimental mild corruption, after the clean quality release:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --stage derive-light
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v2.yaml --stage derive-light
 ```
 
 This preserves clean files, copies labels byte for byte, and creates 1,536 clean

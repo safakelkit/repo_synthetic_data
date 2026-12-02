@@ -1,5 +1,28 @@
 # Experiment Log
 
+## 2026-12-02 — User-directed relaxed background reassessment
+
+- Reviewed all 54 retained background records outside the v1 import catalog in
+  contact sheets, with native inspection of ambiguous equipment, vessels, glass,
+  bedding and tools. Do not treat lack of a large ideal tabletop or mild rendering
+  artifacts alone as a source-quality failure. D039 already allows this distinction.
+- Accepted 14 further source candidates. Three additional images pass image
+  quality but lack verified compatible support; kept outside composition quota.
+  Exact replays and correlated unselected alternatives do not inflate source count.
+  Obvious sketch style and unresolved extra-target cases remain outside admission.
+- One source originally prompted as maintenance is visibly a shared activity
+  room; corrected its prospective scene assignment to communal_day_room and
+  recorded the original assignment. This is not a successful maintenance prompt.
+- Wrote a new v2 catalog/config/output plan; old catalogs, reviews and all images
+  remain unchanged. Quality catalog: 134 backgrounds, 31 still need observed
+  support geometry; 74 accepted cutouts. Revised finite batch: 8 washroom
+  backgrounds / 118 foregrounds plus pinned masks and empty-mask repair.
+  Candidate yields and geometry-pending sources are not guaranteed usable outputs.
+- V2 CPU preflight passed. No raw generation, composition generation or training
+  launched; training remains forbidden. Evidence:
+  `reviews/background_relaxed_reassessment_20261202.json`.
+
+
 ## 2026-12-02 — Complete final source-reuse pipeline preparation (no GPU launch)
 
 - Prepared D041 as a separate source-reuse method; original unique-source config

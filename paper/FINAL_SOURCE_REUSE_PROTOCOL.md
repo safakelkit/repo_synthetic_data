@@ -1,5 +1,13 @@
 # Final FB2048 source-reuse method — prepared 2 December 2026
 
+Subsequent source-review update on the same date: user-authorized relaxed review
+added 14 source-quality passes, producing a v2 catalog of 134 distinct candidates,
+31 still awaiting support geometry. V2 plans eight washroom and 118 foreground
+candidates. Original 120-source/v1 figures below are historical preparation counts,
+not additional generated data. Full reassessment denominators are retained in
+`docs/reviews/background_relaxed_reassessment_20261202.json`. Minor artifacts and
+small/bed supports are not automatic failures; final placement checks remain.
+
 This note records prospective method D041 for later manuscript integration.
 It is not a new experimental result and does not replace the completed 11-run
 comparison in the current draft. No FB2048 production dataset or detector run
