@@ -1,111 +1,83 @@
 # FB2048 final source-reuse pipeline
 
-Prepared 2026-12-02. **No source generation, composition generation or detector
-training was started during preparation. Training requires separate explicit
-user authorization.** There is no training stage in this runner.
+Updated 2026-12-02. The reviewed source pool contains **268 backgrounds with
+marked placement surfaces and 168 masked foregrounds across 16 classes**.
+The researcher started the separate 512-foreground candidate batch. The 2,048
+final composites and their detector training are separate upcoming stages.
 
-## Frozen scope
+## Reviewed inputs
 
-Entry point: `src/generation/run_fb2048_final_pipeline.py`.
-Configuration: `configs/generation/fb2048_final_reuse_v3.yaml`.
-Output: `data/synthetic/sdxl_fb2048_v2/final_reuse_v3/`.
+The local composition snapshot is under
+`data/synthetic/sdxl_fb2048_v2/final_reuse_v3_background128_review/`.
+It contains the config, frozen source plan, reviewed catalog, and review table
+referencing the available images and masks. These data artifacts are local and
+ignored by Git. The earlier tracked v1–v3 configs document historical batches.
 
-D041 records the new source-reuse method. The earlier unique-source production
-config remains locked and unchanged; earlier detector results are historical
-experiments, not results from this method. Existing successful images, recipes,
-controls and masks are reused without overwriting their files.
+- Of the 128 new backgrounds, 114 passed source review and received manually
+  marked surface rectangles. Fourteen were rejected and deleted with recorded
+  decisions. CPU checks verified at least one compatible object placement for
+  every accepted background. Surface widths are approximate placement-scale
+  inputs. The first 154 backgrounds already had reviewed placement regions.
+- The 24-object diversity pilot contributed three scissors and four saws. The
+  12-candidate paired text comparison for hammer, screwdriver, and wrench
+  contributed zero accepted objects. Those three classes still have eight each.
+- The last full placement probe ran with 268 backgrounds and 161 foregrounds.
+  It fit 2,048 pairs using 168 backgrounds and all 161 foregrounds. Recompute
+  source usage for the 168-foreground catalog when planning the final composites.
 
-The current catalog contains 134 distinct background quality candidates: 103
-registered sources and 31 additional candidates that still need observed support
-geometry. User-directed reassessment accepted 14 further sources without obvious
-defects. Earlier catalogs/plans and historical reviews are preserved; use the explicit
-v3 configuration in every command below. Do not run the superseded plans.
-Generator input hashes changed to support explicit candidate counts, so earlier
-frozen source plans intentionally refuse this newer code rather than overwrite data.
-There are 74 accepted cutouts: 16 pilot masks plus 58 reviewed additional masks.
-One old cigarette-package source has an empty mask and is excluded pending repair.
-The selected successful foreground recipes and exact synthetic ControlNet maps
-are retained; new seeds provide variants, not independent source distributions.
+## 512-foreground batch
 
-The user-requested v3 batch plans **32 backgrounds and 118 foreground candidates**.
-An explicit allocation generates 12 washroom candidates and four each for sleeping,
-maintenance, storage, common-room and desk scenes. This broadens the pool beyond
-the nominal remaining source gaps, using retained per-scene recipes. New seeds
-start at 2814000; `background_candidate_counts` fixes exact candidate counts.
-Previously excluded photographic basin surrounds/rims and small supports can
-qualify for compatible objects; a large ideal vanity is not required.
-Washroom's dry-counter prompt is a prospective repair, not a proven success.
-New masks cover the 118 foreground candidates without automatic person flags,
-plus an alternate-text repair of the old cigarette-package mask. Thus at most
-119 masks are planned. Empty or geometrically invalid masks cannot be accepted.
-
-Source admission requires at least 128 distinct decoded background images,
-at least eight per each of eight scenes, eight cutouts per class, and two
-sleeping-area non-bed supports. These are **acceptance targets**, not guaranteed
-yields of the 150-candidate batch. Rejected/conditional sources never satisfy
-quotas. If yields fall short, retain completed work and prepare a versioned,
-targeted supplement rather than changing the frozen batch in place.
-
-Final composition uses fully generated sources, deterministic color matching
-and contact shadows, with no diffusion refinement. It writes 2,048 images,
-128 per each of 16 unchanged classes and 32 per compatible class/scene pair.
-Nested 128/512/1024/1536/2048 prefixes are class/scene balanced. Reusing an exact
-background/foreground pair is limited to twice; every rendered RGB image must
-be distinct. This is a finite source pool with reuse, not 2,048 independent
-backgrounds and 2,048 independent objects. Actual source and pair usage is saved.
-
-## Commands and review boundaries
-
-Run commands from `/data/skelkit/repo_synthetic_data`. Preparation-only command:
+The operator starts and resumes the job with the same GPU and command. From
+the GPU host, open a tmux session:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v3.yaml --stage preflight
+tmux new-session -s fg512 -c /data/skelkit/repo_synthetic_data
 ```
 
-This checks cached model/config/source hashes and both text encoders without
-loading a diffusion model onto a GPU. It writes metadata and the review table.
-Only this preparation stage was run by the assistant.
-
-After the researcher elects to start source generation, this is the single GPU
-source-batch command (choose an available physical GPU; the runner sees logical
-GPU zero):
+Inside tmux, run the following command for physical GPU 1:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python \
-  src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v3.yaml --stage all --gpu 0
+set -o pipefail
+CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python -u \
+  src/generation/run_fb2048_foregrounds_512.py --gpu 0 \
+  2>&1 | tee -a foreground_batch512_v1.log
 ```
 
-`all` generates the finite source batch, screens for people, runs pinned SAM3
-and writes review artifacts. It **stops at source review**. It does not silently
-accept new images, compose the final set, or start training. Completed items
-are checked and reused on rerun; hash mismatches fail instead of overwriting.
-The separate `generate-sources` and `segment` stages support diagnosis/recovery.
+The runner writes to `data/synthetic/sdxl_fb2048_v2/foreground_batch512_v1/`.
+The 512 candidates cover all 16 classes, with 56 each for hammer, screwdriver,
+and wrench and 24 for battery. The **294 SDXL Base** candidates run first.
+The **218 SDXL + ControlNet** candidates use procedural guides for scissors,
+hammer, saw, screwdriver, wrench, and battery. Both routes use SDXL for image
+generation. The terminal reports progress per route, followed by SAM3 progress.
+The route allocation is an engineering choice based on prior reviews.
 
-Inspect `raw/`, `review_sheets/`, and `masks/items/<id>/review.jpg` at native size
-when uncertain. Record decisions in `source_review.csv`:
+The frozen plan and atomic receipts support resume on the same GPU and software
+environment. Review the raw object and mask independently, looking for wrong
+identity, duplicate or disconnected tool parts, clipping, or missing essential
+parts. SAM3 also writes alternate padded-crop battery masks under
+`battery_mask_alternatives/`. Inspect the visible terminals before choosing
+a mask. Record decisions in `source_review.csv`; the batch stops at review,
+and import of accepted candidates is a separate step. The runner reads no
+target-test images and has no training stage.
 
-- Background: `review_status=accepted`, `target_free=yes`, `no_human=yes`,
-  `photorealistic=yes`, observed `support_type`, normalized
-  `support_x1,support_y1,support_x2,support_y2`. Do not fill guessed coordinates
-  just to satisfy a quota. Reject unresolved extra targets or wrong scenes.
-- Foreground: correct identity and retained essential parts, mask boundary and
-  RGBA review; set `identity_correct=yes`, `mask_correct=yes`, `no_human=yes`,
-  `photorealistic=yes`, and `review_status=accepted` only after inspection.
-- `support_width_m` is an approximate physical prior, default 0.5 m, not a scene
-  measurement. The supported surfaces are `tabletop`, `dry_counter`, `shelf`,
-  and `bed_top`. Upright aerosol/battery/alcohol placements do not use bedding.
-- Keep provenance fields and artifact hashes unchanged. Person flags and invalid
-  geometry cannot be overridden by writing `accepted`. Source replacement needs
-  a new version, not edits to an old immutable item.
+## Final composition and review
 
-The 31 imported geometry-pending candidates are quality-screened but cannot be
-used for final composition until the support fields and acceptance are complete.
-`--stage source-status` refreshes reviews while preserving manual decisions.
+Use the reviewed local snapshot when the accepted pool is frozen and the user
+authorizes composition. Import any approved additions into that snapshot and
+refresh its frozen source plan before composing. The minimum source requirements
+are 128 distinct backgrounds, at least eight per scene, eight cutouts per class,
+and two sleeping-area supports other than a bed.
 
-After source review and quotas pass:
+D041 composition uses deterministic 2D placement, color matching and contact
+shadows. It allocates 2,048 images, 128 per class and 32 per compatible
+class/scene pair, with balanced 128/512/1024/1536/2048 prefixes. An exact
+background/foreground pair can occur at most twice. Report actual source and
+pair usage along with the total number of composites.
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v3.yaml --stage compose
+cd /data/skelkit/repo_synthetic_data
+fb2048_config=data/synthetic/sdxl_fb2048_v2/final_reuse_v3_background128_review/config.yaml
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config "$fb2048_config" --stage compose
 ```
 
 CPU composition writes atomic `clean/items/<id>/image.png`, `mask.png`,
@@ -123,7 +95,7 @@ Record the actual inspected IDs, named reviewer, approval and resolution of all
 flags in `clean/final_review.json`; its plan hash must match. Then:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v3.yaml --stage finalize
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config "$fb2048_config" --stage finalize
 ```
 
 This validates all 2,048 output images/masks/labels and writes a dataset-quality
@@ -133,7 +105,7 @@ explicit user approval. Approval of source quality is not detector approval.
 Optional experimental mild corruption, after the clean quality release:
 
 ```bash
-../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config configs/generation/fb2048_final_reuse_v3.yaml --stage derive-light
+../env_sam3/bin/python src/generation/run_fb2048_final_pipeline.py --config "$fb2048_config" --stage derive-light
 ```
 
 This preserves clean files, copies labels byte for byte, and creates 1,536 clean

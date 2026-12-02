@@ -1,11 +1,19 @@
 # Final FB2048 source-reuse method — prepared 2 December 2026
 
-Latest prospective allocation: the user requested exactly32 new background
-candidates. V3 plans12 washroom and4 each sleeping, maintenance, storage,
-common-room and desk candidates, alongside118 foreground candidates. These are
-planned counts, not generated or accepted outputs; previous v1/v2 counts below
-remain historical. The current import is still134 background quality candidates
-(31 geometry-pending) and74 cutouts. No detector result or GPU launch is implied.
+The current reviewed input pool has 268 generated backgrounds with manually
+marked placement rectangles and 168 masked foreground objects across 16 classes.
+The 128-background expansion retained 114 and rejected 14. Background surfaces
+were annotated visually, and the placement code checked fit. SAM3 segmented the
+foreground objects, with manual inspection of their masks. The 24-foreground
+pilot contributed seven accepted objects, and the 12-candidate paired prompt
+comparison on hammer, screwdriver and wrench contributed none.
+
+The researcher started a separate batch of 512 foreground candidates spanning
+all classes. It uses SDXL Base for 294 and SDXL + ControlNet for 218. The latter
+use synthetic shape guides. SAM3 segmentation and cropped battery mask
+alternatives are followed by visual review. Report actual accepted counts after
+review. The 2,048-image composition and detector results are still pending.
+Earlier v1–v3 allocations below are historical.
 
 Subsequent source-review update on the same date: user-authorized relaxed review
 added 14 source-quality passes, producing a v2 catalog of 134 distinct candidates,

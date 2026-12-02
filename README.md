@@ -7,6 +7,12 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
 
 ## Current status
 
+The latest FB2048 source snapshot has 268 placement-ready backgrounds and 168
+masked objects. A separate 512-foreground candidate batch is in progress.
+Current commands, source review, and composition status are documented in
+[FB2048_FINAL_PIPELINE.md](docs/FB2048_FINAL_PIPELINE.md).
+
+
 - E000, four cut-paste runs, four mixed-degradation SDXL runs, and two
   clean-only SDXL ablations are complete for detector seed 0.
 - The historical accepted SDXL dataset contained 2,048 class-balanced

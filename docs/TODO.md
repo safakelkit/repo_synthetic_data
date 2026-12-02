@@ -4,21 +4,42 @@ This file contains the active queue and milestone summary only. Run history is
 in `EXPERIMENT_LOG.md`; accepted methodology is in `DECISIONS.md`; exact paper
 values are in `METHODOLOGY_TRACEABILITY.md`.
 
-## Current v3 batch — 2026-12-02
+## Current FB2048 checkpoint — 2026-12-02
 
-User explicitly requested 32 new backgrounds. Active config:
+The reviewed pool contains **268 placement-ready backgrounds and 168 masked
+objects** across 16 classes. The 128-background expansion retained 114 after
+deleting 14 clear failures. Placement surfaces were marked by visual inspection,
+and CPU geometry checks verified compatible placements. Seven foregrounds from
+the small diversity pilot were imported. The later 12-candidate prompt comparison
+added none. The 2,048-image composition has yet to run.
+
+The researcher started a separate **512-candidate foreground batch**. It plans
+294 SDXL Base images followed by 218 SDXL + ControlNet images, then SAM3 masks
+and alternate cropped battery masks. Candidate acceptance and import remain
+after visual review. The exact command and local output paths are in
+[FB2048_FINAL_PIPELINE.md](FB2048_FINAL_PIPELINE.md). Training requires the
+user's explicit approval.
+
+- [ ] Finish the 512-candidate job and review RGB, SAM3 masks, and battery alternatives.
+- [ ] Import accepted specimens and recompute the 2,048-image placement plan.
+- [ ] Produce the composites when authorized and complete the final visual review.
+- [ ] Obtain explicit user approval before detector training.
+
+## Historical v3 batch preparation — 2026-12-02
+
+User explicitly requested 32 new backgrounds. Batch config:
 `configs/generation/fb2048_final_reuse_v3.yaml`; output `final_reuse_v3`.
 Fixed allocation: washroom12, sleeping4, maintenance4, storage4, common4, desk4.
 Foreground candidates remain118, plus pinned masks and the old empty-mask repair.
 New seed range starts2814000; retained successful scene recipes remain unchanged.
-Use explicit v3 `--config` in `FB2048_FINAL_PIPELINE.md`. Earlier 8-background
+Earlier 8-background
 v2 and 32-background v1 counts below are historical. The engine now supports
 explicit per-scene counts; earlier frozen plans detect the code change and stop,
-without overwriting their files. No GPU generation or training launched.
+without overwriting their files. This entry describes preparation before the researcher ran the batch.
 Training still requires separate explicit user approval; no training stage.
 
 
-## Verified current checkpoint — 2026-11-25
+## Historical checkpoint — 2026-11-25
 
 The v4 16-image pilot is finalized as `pilot_accepted` after assistant visual
 screening. This is not researcher production approval; production is locked,
