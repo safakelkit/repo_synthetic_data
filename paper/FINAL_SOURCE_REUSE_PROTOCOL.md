@@ -1,19 +1,37 @@
-# Final FB2048 source-reuse method — prepared 2 December 2026
+# FB2048 source-reuse method — updated 4 December 2026
 
-The current reviewed input pool has 268 generated backgrounds with manually
-marked placement rectangles and 168 masked foreground objects across 16 classes.
-The 128-background expansion retained 114 and rejected 14. Background surfaces
-were annotated visually, and the placement code checked fit. SAM3 segmented the
-foreground objects, with manual inspection of their masks. The 24-foreground
-pilot contributed seven accepted objects, and the 12-candidate paired prompt
-comparison on hammer, screwdriver and wrench contributed none.
+The current source snapshot contains 480 generated, placement-ready backgrounds
+across eight scene families and 471 masked foregrounds across 16 classes. The
+latest 256-background batch retained 212. The latest 512-foreground batch
+retained 303 after visual RGB and primary SAM3-mask review. That foreground
+batch used SDXL Base for 294 candidates and SDXL + ControlNet for 218. Controls
+used synthetic shape guides.
 
-The researcher started a separate batch of 512 foreground candidates spanning
-all classes. It uses SDXL Base for 294 and SDXL + ControlNet for 218. The latter
-use synthetic shape guides. SAM3 segmentation and cropped battery mask
-alternatives are followed by visual review. Report actual accepted counts after
-review. The 2,048-image composition and detector results are still pending.
-Earlier v1–v3 allocations below are historical.
+The first full-coverage set rendered 2,048 unique background/foreground pairs
+using the entire reviewed pool. All items passed structural checks. Visual
+review examined 128 stratified images plus 32 additional risk-selected images.
+Placement/contact and readability failures kept the set pending visual approval.
+The 25-item repair pilot improved 21 cases. All four targeted follow-up cases
+passed visual checks after revising surface boundaries or contact placement.
+
+For the repaired v2 run, source images are generated independently. CPU
+composition uses observed support rectangles, edge insets, approximate scale,
+class-specific foreshortening and readability checks, a local contrast check, and
+contact shadows constrained to the support. YOLO boxes derive from the
+transformed alpha mask. The v2 plan contains 2,048 unique pairs with 128 per
+class and 32 per compatible class/scene pair. The repaired v2 run preceded the full-v3 render.
+
+Full v3 rerendered 2,048 unique pairs from the approved sources, preserving
+25 verified placements and replanning the 60 unresolved cases. The researcher
+accepted the clean set. The separate training derivative uses 25% clean,
+37.5% light, 25% medium, and 12.5% heavy degradation. The 512, 1,024, 1,532,
+and 2,048 subsets completed the frozen seed-0 detector protocol. FBM1024
+scored 0.70001, 0.42916, and 0.15986 mAP50–95 on clean, easy, and hard,
+respectively. The full matrix is recorded in the
+[experiment log](../docs/EXPERIMENT_LOG.md). See the
+[FB2048 runbook](../docs/FB2048_FINAL_PIPELINE.md) for reproduction.
+
+## Historical preparation — 2 December 2026
 
 Subsequent source-review update on the same date: user-authorized relaxed review
 added 14 source-quality passes, producing a v2 catalog of 134 distinct candidates,

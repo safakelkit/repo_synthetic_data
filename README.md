@@ -7,11 +7,11 @@ Stable Diffusion + ControlNet, and Qwen + ControlNet.
 
 ## Current status
 
-The latest FB2048 source snapshot has 268 placement-ready backgrounds and 168
-masked objects. A separate 512-foreground candidate batch is in progress.
-Current commands, source review, and composition status are documented in
-[FB2048_FINAL_PIPELINE.md](docs/FB2048_FINAL_PIPELINE.md).
-
+Full v3 renders 2,048 unique compositions from 480 approved backgrounds and
+471 masked foregrounds. All four seed-0 YOLO11s runs are complete. They use
+the same 2,215 real training images plus 512, 1,024, 1,532, or 2,048 full-v3
+images with the cut-paste degradation recipe. The 1,024-image run improved
+clean, easy, and hard mAP50–95 over E000. See the [FB2048 runbook](docs/FB2048_FINAL_PIPELINE.md).
 
 - E000, four cut-paste runs, four mixed-degradation SDXL runs, and two
   clean-only SDXL ablations are complete for detector seed 0.
@@ -25,14 +25,10 @@ Current commands, source review, and composition status are documented in
 - SDXL improves Aerosol can across all three domains at several quantities, but
   does not resolve the hard-domain collapse for Matches, Pliers, Shaver, and
   Battery. Qwen remains pending.
-- The SDXL-FB2048 follow-up has an assistant-reviewed 16-image
-  `final_placement_v4` pilot. After source review and authorized cleanup,
-  **94 registered backgrounds and 75 quality-screened foreground candidates remain**.
-  The pilot keeps its original 16 selected foregrounds and 16 accepted masks;
-  59 additional source-quality passes still need selection and segmentation.
-  Eight prior background support rejections were corrected. Background quota
-  readiness is 86/128 slots (42 missing); foreground count shortage is at
-  least 53 before final placement review. Production remains locked.
+- The November 16-image `final_placement_v4` pilot remains available as historical
+  evidence. The December 25-image repair pilot improved 21 cases, left one
+  borderline case and found three that required further repair. The four targeted
+  follow-ups passed visual checks before the repaired v2 plan was prepared.
 - Cleanup removed 122 background images, 89 object images, 67 obsolete preview
   artifacts and 132 periodic training checkpoints: 410 files / 10.34 GB.
   Accepted pilot sources/finals, v3 provenance, all cut-paste data, evaluation
@@ -45,10 +41,6 @@ Current commands, source review, and composition status are documented in
   The paired 8-scene diagnostic is complete: uncontrolled 4/8 and Canny 1/8
   joint passes. It failed the controlled expansion gate; 4 independent sources
   were registered after review. Existing sources and detector results are unchanged.
-- The revised FB2048 workflow gates background generation on reviewed
-  foreground masks, checks background schedule diversity, and preserves a clean
-  final set before any optional 75% clean / 25% light degradation experiment.
-  That degradation policy is experimental and has no training result yet.
 
 | Run | Synthetic | Clean | Easy | Hard |
 |---|---:|---:|---:|---:|
@@ -63,12 +55,16 @@ Current commands, source review, and composition status are documented in
 | SDXL-M2048 | 2,048 | 0.6646 | 0.4281 | 0.0909 |
 | SDXL-C0512 | 512 | 0.6936 | 0.4326 | 0.1299 |
 | SDXL-C2048 | 2,048 | 0.6878 | 0.4331 | 0.1152 |
+| Full v3 · FBM0512 | 512 | 0.6969 | 0.4369 | 0.1367 |
+| Full v3 · FBM1024 | 1,024 | 0.7000 | 0.4292 | 0.1599 |
+| Full v3 · FBM1532 | 1,532 | 0.6896 | 0.4030 | 0.1350 |
+| Full v3 · FBM2048 | 2,048 | 0.6975 | 0.4190 | 0.1572 |
 
-## Figures and current pilot
+## Figures and historical pilot
 
 - Main completed-experiment comparison: [augmentation matrix](runs/evaluation/comparisons/augmentation_matrix_summary.png).
 - Per-run plots: `runs/evaluation/{baseline,cut_paste,sdxl/clean,sdxl/mixed_degradation}/*_results_plots/`.
-- Current 16-image pilot: [all images with boxes](data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review_sheets/all_16_with_boxes.jpg).
+- November 16-image pilot: [all images with boxes](data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review_sheets/all_16_with_boxes.jpg).
 - Four repaired classes: [detail review](data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/review_sheets/repaired_four_details.jpg).
 - Figure inventory and reporting boundaries: [results summary](docs/RESULTS_SUMMARY.md).
 

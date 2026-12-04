@@ -1,13 +1,24 @@
 # GenAI Generation Pipelines
 
-This file separates the executed SDXL baseline from the prospective
-foreground/background-separated follow-up. Planned work is not canonical data
-and has no detector result until generation, QC, release, and training finish.
+This file records the executed SDXL baseline and the separately generated
+foreground/background follow-up.
 
-## Current checkpoint — verified 2026-11-25
+## Current FB2048 checkpoint — 2026-12-03
 
-`data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/` is the current
-assistant-reviewed 16-image pilot, still `pilot_accepted` and training-forbidden.
+The source-reuse follow-up uses 480 generated backgrounds and 471 masked
+foregrounds. The first 2,048-image set completed structural checks and remains
+pending visual approval. The repaired v2 CPU renderer uses an inset support
+region, footprint-aware shadows and class-specific visibility checks. Its
+2,048-pair plan covers every approved source and its render is underway. No
+detector has been trained on this follow-up. See the
+[FB2048 runbook](FB2048_FINAL_PIPELINE.md) for the current command and review
+status.
+
+## Historical checkpoint — 2026-11-25
+
+`data/synthetic/sdxl_fb2048_v2/pilot/final_placement_v4/` records the
+assistant-reviewed 16-image pilot, with status `pilot_accepted` and training
+prohibited.
 After authorized review and cleanup, active registered pools hold 94 background images and
 75 source-quality accepted foregrounds. The exact 16 selected foregrounds and
 16 masks remain unchanged; 59 additional quality passes await new-batch selection
@@ -82,11 +93,12 @@ CUDA_VISIBLE_DEVICES=1 ../env_sam3/bin/python src/training/train_sdxl_baselines.
 
 Evaluation artifacts are grouped under `runs/evaluation/sdxl/mixed_degradation/`.
 
-## Active prospective method — SDXL-FB2048 v2
+## Historical unique-source design — SDXL-FB2048
 
-The next SDXL experiment will generate foregrounds and backgrounds separately,
-then compose them with exact masks. All final scene pixels originate from GenAI;
-real INSP-DET and Places365 pixels are not pasted into this method.
+The original design planned independently generated foregrounds and backgrounds
+with unique components per composite. It required generated source pixels.
+The current D041 source-reuse method is specified in the
+[FB2048 runbook](FB2048_FINAL_PIPELINE.md).
 
 ### Fixed construction
 
@@ -760,7 +772,7 @@ not a new evaluation of the historical cut-paste training method. Historical
 source rejection counts and the closed Canny trial remain unchanged.
 
 
-## Replay-first prompt diagnostic (D040, current priority)
+## Historical replay-first prompt diagnostic (D040)
 
 The reference bundle `docs/reviews/background_prompt_references_20261125.json`
 contains eight original accepted source recipes, one per scene. Historical git

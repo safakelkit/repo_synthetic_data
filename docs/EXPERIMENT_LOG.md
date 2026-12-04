@@ -1,20 +1,48 @@
 # Experiment Log
 
-## Current FB2048 checkpoint — 2026-12-02
+## 2026-12-04 — Full v3 training, evaluation and cleanup
 
-The reviewed pool contains **268 placement-ready backgrounds and 168 masked
-objects** across 16 classes. The 128-background expansion retained 114 after
-deleting 14 clear failures. Placement surfaces were marked by visual inspection,
-and CPU geometry checks verified compatible placements. Seven foregrounds from
-the small diversity pilot were imported. The later 12-candidate prompt comparison
-added none. The 2,048-image composition has yet to run.
+- Full v3 rendered all 2,048 composites from 480 approved backgrounds and
+  471 cutouts. It reproduced 25 visually approved placements and replanned
+  the 60 open cases. The researcher accepted all clean composites after
+  review of 204 images.
+- The derivative used the cut-paste recipe: 512 clean, 768 light, 512 medium,
+  and 256 heavy. The 1,532 subset has four classes with 95 images and twelve
+  with 96. Each run used 2,215 real training images and started from the same
+  pretrained YOLO11s weights, with 60 epochs, batch 16 and seed 0.
+- Clean/easy/hard mAP50–95: FBM0512 0.69689/0.43693/0.13674;
+  FBM1024 0.70001/0.42916/0.15986; FBM1532 0.68959/0.40297/0.13496;
+  FBM2048 0.69748/0.41903/0.15723. Local artifacts:
+  `runs/evaluation/fb2048_full_v3/`.
+- Researcher-approved cleanup removed 4,096 old v2/v3 RGB composites, their
+  4,096 YOLO hard links and 1,893 verified source copies, freeing about 5.57 GB.
+  The active source snapshot, full-v3 training data, and all four best
+  checkpoints passed post-cleanup hash checks. Local records:
+  `runs/maintenance/full_v3_cleanup_20261204/`.
 
-The researcher started a separate **512-candidate foreground batch**. It plans
-294 SDXL Base images followed by 218 SDXL + ControlNet images, then SAM3 masks
-and alternate cropped battery masks. Candidate acceptance and import remain
-after visual review. The exact command and local output paths are in
-[FB2048_FINAL_PIPELINE.md](FB2048_FINAL_PIPELINE.md). Training requires the
-user's explicit approval.
+## 2026-12-03 — FB2048 source review, full render and repaired v2
+
+- The foreground batch produced 512 candidates using 294 SDXL Base and 218
+  SDXL + ControlNet jobs. Review retained 303 primary SAM3 cutouts and rejected
+  209 candidates. The 256-background batch retained 212 and rejected 44.
+  Together with the previous snapshot, the accepted batches raised the pool
+  to **480 placement-ready backgrounds and 471 masked foregrounds**.
+- The first full-coverage render produced 2,048 unique image, mask and YOLO-label
+  triples using all 951 approved sources. Structural checks passed for all items.
+  Visual review of the first 128 balanced items yielded 53 suitable, 60 uncertain
+  and 15 requiring repair. A further 32 risk-selected items yielded 22 uncertain
+  and 10 requiring repair. The first render remains pending visual approval.
+  Output and review records are under `data/synthetic/sdxl_fb2048_v2/final_reuse_v3_ready480/full_source_coverage/`.
+- The isolated 25-case repair pilot improved 21 cases, left one borderline and
+  found three requiring further repair. Four targeted follow-ups passed after
+  checking observed surface boundaries and contact. The pilot and follow-ups
+  remain separate from the 2,048-image set.
+- Repaired v2 adds inset placement regions, visible-alpha readability checks,
+  a local contrast check and footprint-based contact shadows. Its frozen plan
+  covers 480 backgrounds and 471 foregrounds in 2,048 unique pairs with 32 per
+  compatible class/scene pair. The researcher started the CPU render.
+  The output is `data/synthetic/sdxl_fb2048_v2/final_reuse_v3_repaired_v2/clean/`. Final visual approval and detector training remain
+  pending. See the [FB2048 runbook](FB2048_FINAL_PIPELINE.md).
 
 ## Historical v3 batch preparation — 2026-12-02
 

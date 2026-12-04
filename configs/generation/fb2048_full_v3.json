@@ -1,0 +1,53 @@
+{
+  "surface_overrides": {
+    "bg256_release_bg_cell_sleeping_area_002": {"box": [0.06, 0.63, 0.18, 0.685], "width_m": 0.30, "type": "tabletop"},
+    "bg_c01_retry_0004": {"box": [0.77, 0.655, 0.96, 0.763], "width_m": 0.63, "type": "tabletop"},
+    "bg256_release_bg_cell_sleeping_area_028": {"box": [0.33, 0.68, 0.59, 0.78], "width_m": 0.55, "type": "bed_top"},
+    "bg_expand_01_004": {"box": [0.59, 0.78, 0.85, 0.835], "width_m": 0.56, "type": "bed_top"},
+    "bg256_release_bg_cell_sleeping_area_020": {"box": [0.08, 0.70, 0.21, 0.76], "width_m": 0.30, "type": "bed_top"},
+    "bg256_release_bg_cell_storage_area_035": {"box": [0.14, 0.60, 0.39, 0.66], "width_m": 0.55},
+    "bg_c08_retry_0008": {"box": [0.38, 0.615, 0.54, 0.662], "width_m": 0.45},
+    "bg256_release_bg_cell_storage_area_002": {"box": [0.54, 0.525, 0.69, 0.575], "width_m": 0.38},
+    "bg256_release_bg_cell_storage_area_027": {"box": [0.34, 0.81, 0.56, 0.866], "width_m": 0.47},
+    "release_bg_cell_wash_area_007": {"box": [0.51, 0.704, 0.67, 0.734], "width_m": 0.30},
+    "bg128_cell_wash_area_008": {"box": [0.40, 0.627, 0.55, 0.660], "width_m": 0.35},
+    "release_bg_cell_wash_area_011": {"box": [0.401, 0.531, 0.57, 0.550], "width_m": 0.28},
+    "bg256_release_bg_cell_wash_area_013": {"box": [0.54, 0.50, 0.66, 0.53], "width_m": 0.26},
+    "bg256_release_bg_property_inspection_station_005": {"box": [0.077, 0.745, 0.315, 0.797], "width_m": 0.49},
+    "bg256_release_bg_property_inspection_station_000": {"box": [0.47, 0.69, 0.62, 0.75], "width_m": 0.45},
+    "bg_c00_0003": {"box": [0.32, 0.697, 0.47, 0.74], "width_m": 0.40},
+    "bg_c11_retry_0006": {"box": [0.636, 0.75, 0.80, 0.795], "width_m": 0.45},
+    "bg256_release_bg_cell_desk_area_005": {"box": [0.49, 0.625, 0.78, 0.70], "width_m": 0.47},
+    "bg256_release_bg_cell_desk_area_027": {"box": [0.36, 0.611, 0.74, 0.645], "width_m": 0.65},
+    "bg128_cell_desk_area_000": {"box": [0.398, 0.676, 0.578, 0.722], "width_m": 0.46},
+    "bg256_release_bg_communal_day_room_012": {"box": [0.65, 0.592, 0.85, 0.65], "width_m": 0.47},
+    "bg_c14_retry_0010": {"box": [0.41, 0.655, 0.56, 0.705], "width_m": 0.43},
+    "bg128_communal_day_room_004": {"box": [0.684, 0.681, 0.917, 0.72], "width_m": 0.49},
+    "bg_c01_retry_0006": {"box": [0.59, 0.629, 0.79, 0.662], "width_m": 0.47},
+    "bg_layout_05_c04_uncontrolled": {"box": [0.40, 0.66, 0.54, 0.697], "width_m": 0.36},
+    "bg256_release_bg_communal_day_room_034": {"box": [0.51, 0.738, 0.74, 0.763], "width_m": 0.70, "type": "tabletop"},
+    "bg_c10_0002": {"box": [0.46, 0.75, 0.70, 0.831], "width_m": 0.54},
+    "bg_c03_retry_0006": {"box": [0.58, 0.651, 0.723, 0.682], "width_m": 0.40},
+    "bg_c02_retry_0011": {"box": [0.315, 0.574, 0.495, 0.62], "width_m": 0.42},
+    "bg_c02_0003": {"box": [0.595, 0.462, 0.752, 0.487], "width_m": 0.39},
+    "bg256_release_bg_maintenance_service_area_020": {"box": [0.44, 0.68, 0.667, 0.731], "width_m": 0.48},
+    "bg128_maintenance_service_area_012": {"box": [0.345, 0.604, 0.517, 0.638], "width_m": 0.40},
+    "bg256_release_bg_maintenance_service_area_000": {"box": [0.665, 0.688, 0.824, 0.72], "width_m": 0.40}
+    },
+  "background_overrides": {
+    "fb_00017": "release_bg_cell_wash_area_011",
+    "fb_00125": "bg128_maintenance_service_area_012"
+  },
+  "foreground_overrides": {
+    "fb_00004": "fgbatch512_v1_c03_011",
+    "fb_00019": "fgbatch512_v1_c03_011",
+    "fb_00038": "fgbatch512_v1_c14_004",
+    "fb_00052": "fgbatch512_v1_c14_004",
+    "fb_00062": "fgbatch512_v1_c03_011",
+    "fb_00066": "fg_c13_0137",
+    "fb_00095": "release_fg_c15_000",
+    "fb_00110": "release_fg_c01_009",
+    "fb_00127": "fgbatch512_v1_c03_011",
+    "fb_01505": "fgbatch512_v1_c08_000"
+  }
+}

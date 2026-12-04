@@ -116,6 +116,8 @@ def validate_training_preflight(
     data_yaml: str,
     train_cfg_path: str,
     run_name: str,
+    *,
+    require_clean_git: bool = True,
 ) -> dict[str, Any]:
     train_cfg = load_yaml(train_cfg_path)
     expected_version = str(train_cfg["ultralytics_version"])
@@ -151,12 +153,13 @@ def validate_training_preflight(
         raise FileExistsError(f"Run directory already exists: {run_dir}")
 
     revision, dirty = git_state()
-    if dirty:
+    if dirty and require_clean_git:
         raise RuntimeError("Git working tree is dirty; commit the experiment code before training")
 
     return {
         "status": "ready",
         "code_revision": revision,
+        "working_tree_dirty": dirty,
         "ultralytics": installed_version,
         "torch": torch.__version__,
         "cuda_device": device,
@@ -177,6 +180,8 @@ def train_yolo(
     epochs: int,
     run_name: str,
     resume: bool = False,
+    *,
+    require_clean_git: bool = True,
 ) -> dict[str, str]:
     train_cfg = load_yaml(train_cfg_path)
     missing_keys = [key for key in FROZEN_TRAIN_KEYS if key not in train_cfg]
@@ -198,6 +203,7 @@ def train_yolo(
             data_yaml=data_yaml,
             train_cfg_path=train_cfg_path,
             run_name=run_name,
+            require_clean_git=require_clean_git,
         )
         print(json.dumps(preflight, indent=2))
 

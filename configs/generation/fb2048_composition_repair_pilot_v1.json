@@ -1,0 +1,134 @@
+{
+  "pilot_id": "fb2048_composition_repair_pilot_v1",
+  "source_snapshot": "data/synthetic/sdxl_fb2048_v2/final_reuse_v3_ready480",
+  "original_run": "data/synthetic/sdxl_fb2048_v2/final_reuse_v3_ready480/full_source_coverage/clean",
+  "visual_review": "data/synthetic/sdxl_fb2048_v2/final_reuse_v3_ready480/full_source_coverage/composite_visual_review_2026-12-03.csv",
+  "output_root": "data/synthetic/sdxl_fb2048_v2/composition_repair_pilot_v1",
+  "cases": [
+    {
+      "candidate_id": "fb_00031",
+      "issue": "readability",
+      "notes_tr": "Tornavida sapı ve mili neredeyse ince yatay çizgiye inmiş."
+    },
+    {
+      "candidate_id": "fb_00043",
+      "issue": "surface_contact",
+      "notes_tr": "Bıçak iki masa arasındaki görünür birleşim çizgisinin üstüne yerleştirilmiş."
+    },
+    {
+      "candidate_id": "fb_00044",
+      "issue": "surface_contact",
+      "notes_tr": "Ayakta duran çakmak karanlık rafın kenarında havada asılı gibi."
+    },
+    {
+      "candidate_id": "fb_00049",
+      "issue": "readability",
+      "notes_tr": "Tıraş bıçağı başı ve sapı neredeyse iki çizgi gibi görünüyor."
+    },
+    {
+      "candidate_id": "fb_00051",
+      "issue": "readability",
+      "notes_tr": "Testere çerçevesi ve bıçağı yatay tezgâh çizgilerinden ayrışmıyor."
+    },
+    {
+      "candidate_id": "fb_00064",
+      "issue": "surface_contact",
+      "notes_tr": "Testere, masanın ön köşesini aşarak yüzeyin dışında kalıyor."
+    },
+    {
+      "candidate_id": "fb_00069",
+      "issue": "surface_contact",
+      "notes_tr": "Pil, masa üstünde durmak yerine havada eğik asılı gibi."
+    },
+    {
+      "candidate_id": "fb_00070",
+      "issue": "surface_contact",
+      "notes_tr": "Dizüstü bilgisayarın tabanı yatak kenarıyla uyuşmuyor ve havada gibi."
+    },
+    {
+      "candidate_id": "fb_00079",
+      "issue": "readability",
+      "notes_tr": "Tornavidanın ucu ve sapı neredeyse tek bir mavi çizgiye dönüşmüş."
+    },
+    {
+      "candidate_id": "fb_00087",
+      "issue": "readability",
+      "notes_tr": "Testere açık yeşil tezgahta çok düşük kontrastlı; ince çerçeve dışında sınıfı seçilemiyor."
+    },
+    {
+      "candidate_id": "fb_00098",
+      "issue": "readability",
+      "notes_tr": "Testere güneş yansımasına karışıyor; nesne ancak kutudan anlaşılıyor."
+    },
+    {
+      "candidate_id": "fb_00099",
+      "issue": "surface_contact",
+      "notes_tr": "Pil, yatay üst yüzey yerine orta dolabın dikey ön yüzünde duruyor gibi."
+    },
+    {
+      "candidate_id": "fb_00108",
+      "issue": "surface_contact",
+      "notes_tr": "Telefon, yatay masa yerine mobilyanın neredeyse dik yüzeyinde asılı gibi."
+    },
+    {
+      "candidate_id": "fb_00115",
+      "issue": "surface_contact",
+      "notes_tr": "Sigara paketi masanın ön çizgisini geçiyor ve ön yüzeyde asılı görünüyor."
+    },
+    {
+      "candidate_id": "fb_00116",
+      "issue": "surface_contact",
+      "notes_tr": "Testere tezgâhın üstünde değil, arka dolap hattında asılı gibi."
+    },
+    {
+      "candidate_id": "fb_00345",
+      "issue": "surface_contact",
+      "notes_tr": "Pil açık raf yüzeyinde değil, dolabın dik yüzeyi önünde havada görünüyor."
+    },
+    {
+      "candidate_id": "fb_00512",
+      "issue": "readability",
+      "notes_tr": "Bıçağın büyük bölümü beyaz yatakla birleşiyor; sınıf kimliği zor seçiliyor."
+    },
+    {
+      "candidate_id": "fb_00623",
+      "issue": "surface_contact",
+      "notes_tr": "Paket masanın ön yüzeyinde asılı gibi duruyor."
+    },
+    {
+      "candidate_id": "fb_00687",
+      "issue": "surface_contact",
+      "notes_tr": "Şişenin tabanı herhangi bir yatay yüzeye oturmuyor, masa kirişlerinin önünde havada."
+    },
+    {
+      "candidate_id": "fb_00900",
+      "issue": "readability",
+      "notes_tr": "Bıçak ağzı yatak dokusunda kaybolmuş; ağırlıklı olarak sap görünüyor."
+    },
+    {
+      "candidate_id": "fb_01260",
+      "issue": "surface_contact",
+      "notes_tr": "Şişe tabanı ile eğimli masa arasında görünür boşluk var."
+    },
+    {
+      "candidate_id": "fb_01326",
+      "issue": "surface_contact",
+      "notes_tr": "Paket dar masa aralığında asılı gibi duruyor."
+    },
+    {
+      "candidate_id": "fb_01809",
+      "issue": "readability",
+      "notes_tr": "Bıçak çok yassı ve masa rengine yakın; kontur belirgin değil."
+    },
+    {
+      "candidate_id": "fb_01899",
+      "issue": "surface_contact",
+      "notes_tr": "Şişe tezgâhın ön kenarında havada asılı duruyor."
+    },
+    {
+      "candidate_id": "fb_02041",
+      "issue": "readability",
+      "notes_tr": "Tornavida sapı ve mili çok ince, tek çizgi gibi."
+    }
+  ]
+}

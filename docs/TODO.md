@@ -4,26 +4,17 @@ This file contains the active queue and milestone summary only. Run history is
 in `EXPERIMENT_LOG.md`; accepted methodology is in `DECISIONS.md`; exact paper
 values are in `METHODOLOGY_TRACEABILITY.md`.
 
-## Current FB2048 checkpoint — 2026-12-02
+## Current FB2048 checkpoint — 2026-12-04
 
-The reviewed pool contains **268 placement-ready backgrounds and 168 masked
-objects** across 16 classes. The 128-background expansion retained 114 after
-deleting 14 clear failures. Placement surfaces were marked by visual inspection,
-and CPU geometry checks verified compatible placements. Seven foregrounds from
-the small diversity pilot were imported. The later 12-candidate prompt comparison
-added none. The 2,048-image composition has yet to run.
+- [x] Review the latest source batches. Freeze the 480-background and
+  471-foreground snapshot.
+- [x] Render, verify and accept all 2,048 full-v3 compositions.
+- [x] Generate the cut-paste degradation mixture and complete all four
+  YOLO11s quantity runs and three-domain evaluations.
+- [x] Remove approved obsolete composites and duplicate source copies.
+- [ ] Integrate the four full-v3 results into the manuscript.
 
-The researcher started a separate **512-candidate foreground batch**. It plans
-294 SDXL Base images followed by 218 SDXL + ControlNet images, then SAM3 masks
-and alternate cropped battery masks. Candidate acceptance and import remain
-after visual review. The exact command and local output paths are in
-[FB2048_FINAL_PIPELINE.md](FB2048_FINAL_PIPELINE.md). Training requires the
-user's explicit approval.
-
-- [ ] Finish the 512-candidate job and review RGB, SAM3 masks, and battery alternatives.
-- [ ] Import accepted specimens and recompute the 2,048-image placement plan.
-- [ ] Produce the composites when authorized and complete the final visual review.
-- [ ] Obtain explicit user approval before detector training.
+See the [FB2048 runbook](FB2048_FINAL_PIPELINE.md) for reproduction commands.
 
 ## Historical v3 batch preparation — 2026-12-02
 

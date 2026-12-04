@@ -1,20 +1,13 @@
 # Project Context
 
-## Current FB2048 checkpoint — 2026-12-02
+## Current FB2048 checkpoint — 2026-12-04
 
-The reviewed pool contains **268 placement-ready backgrounds and 168 masked
-objects** across 16 classes. The 128-background expansion retained 114 after
-deleting 14 clear failures. Placement surfaces were marked by visual inspection,
-and CPU geometry checks verified compatible placements. Seven foregrounds from
-the small diversity pilot were imported. The later 12-candidate prompt comparison
-added none. The 2,048-image composition has yet to run.
-
-The researcher started a separate **512-candidate foreground batch**. It plans
-294 SDXL Base images followed by 218 SDXL + ControlNet images, then SAM3 masks
-and alternate cropped battery masks. Candidate acceptance and import remain
-after visual review. The exact command and local output paths are in
-[FB2048_FINAL_PIPELINE.md](FB2048_FINAL_PIPELINE.md). Training requires the
-user's explicit approval.
+Full v3 contains 2,048 unique compositions from 480 placement-ready backgrounds
+and 471 masked foregrounds. The researcher accepted the clean set and trained
+the 512, 1,024, 1,532, and 2,048 cut-paste-recipe subsets with the frozen
+YOLO11s protocol. The 1,024 configuration improved all three domains over
+E000 and has the highest full-v3 hard score. See [the experiment log](EXPERIMENT_LOG.md)
+and [runbook](FB2048_FINAL_PIPELINE.md).
 
 ## Historical v3 batch preparation — 2026-12-02
 
